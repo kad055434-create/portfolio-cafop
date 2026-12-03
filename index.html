@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio CAFOP Pro — Élève-Maître (DELC / MENA)</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -138,8 +139,8 @@
             type="button"
             class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-bold transition inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <span>🧪</span>
-            <span>Mode Démo (Créateur)</span>
+            <span>🔐</span>
+            <span>Accès Créateur (Code)</span>
           </button>
         </div>
 
@@ -222,7 +223,7 @@
 
         <div class="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
           <span>💳 <strong>Tarif :</strong> Avant-propos + Remerciements + Rapport de stage (Annexe 3) = <strong>1 500 FCFA</strong> via Wave.</span>
-          <span class="text-emerald-700 font-semibold">📸 Caméra cahier : transcription directe en Avant-propos / Remerciements &amp; Annexes ailleurs</span>
+          <span class="text-emerald-700 font-semibold">📸 Caméra cahier : transcription OCR vers texte modifiable &amp; Annexes ailleurs</span>
         </div>
       </div>
     </div>
@@ -268,8 +269,8 @@
           type="button"
           class="px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-xs transition inline-flex items-center gap-1.5 cursor-pointer"
         >
-          <span>🧪</span>
-          <span id="header-demo-label">Mode Démo (Créateur)</span>
+          <span>🔐</span>
+          <span id="header-demo-label">Code Créateur</span>
         </button>
 
         <button
@@ -416,7 +417,7 @@
             <div>
               <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">Pages Liminaires (Guide p. 10)</span>
               <h2 class="font-extrabold text-slate-900 text-base">Questionnaire Avant-propos &amp; Remerciements</h2>
-              <p class="text-[11px] text-slate-500">Les photos prises ici servent à transcrire le texte directement dans la rédaction (pas en annexe).</p>
+              <p class="text-[11px] text-slate-500">Les photos prises ici peuvent être transcrites automatiquement ou saisies directement dans la rédaction.</p>
             </div>
             <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 shrink-0">Pack 1 500 F</span>
           </div>
@@ -611,7 +612,7 @@
     <section id="panel-apercu-wave" class="tab-panel hidden space-y-5 anim-enter">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-        <!-- Colonne gauche : Facture, Wave & Mode Démo -->
+        <!-- Colonne gauche : Facture, Wave & Code Créateur -->
         <div class="lg:col-span-4 space-y-4">
           <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
             <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
@@ -686,14 +687,32 @@
                 </div>
               </div>
 
-              <div class="pt-2 border-t border-slate-100">
+              <div class="pt-2 border-t border-slate-100 space-y-2">
+                <label class="block font-semibold text-slate-700">
+                  Accès Créateur / Démo (mot d'activation) :
+                </label>
+                <div class="flex gap-2">
+                  <input
+                    id="kad-activation-input"
+                    type="password"
+                    autocomplete="off"
+                    placeholder="Entrer le mot d'activation"
+                    class="flex-1 px-3 py-2 border border-amber-300 rounded-xl bg-amber-50/40 focus:border-amber-500 outline-none"
+                  />
+                  <button
+                    id="btn-panel-demo-mode"
+                    type="button"
+                    class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold transition cursor-pointer shrink-0"
+                  >
+                    Activer
+                  </button>
+                </div>
                 <button
-                  id="btn-panel-demo-mode"
+                  id="btn-lock-demo-mode"
                   type="button"
-                  class="w-full py-2.5 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-extrabold transition flex items-center justify-center gap-1.5 cursor-pointer"
+                  class="hidden w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-bold transition cursor-pointer"
                 >
-                  <span>🧪</span>
-                  <span>Mode Démo (Créateur) — Débloquer PDF</span>
+                  Désactiver le mode démo
                 </button>
               </div>
             </div>
@@ -743,7 +762,7 @@
               <p class="text-[11px] text-slate-500">Times New Roman • 12pt • Interligne 1,5 • Marges 2,5 cm</p>
             </div>
             <span id="preview-mode-tag" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
-              En attente de validation / démo
+              En attente de validation / code
             </span>
           </div>
 
@@ -794,6 +813,7 @@
 
       const STORAGE_KEY = 'portfolio_cafop_pro_final_v1';
       const BASE_WAVE_URL = 'https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/';
+      const ACTIVATION_CODE = 'KAD';
 
       // Règles officielles par année issues du document "LE PORTFOLIO DE L'ÉLÈVE-MAÎTRE" (DELC/MENA)
       const YEAR_CONFIG = {
@@ -965,7 +985,9 @@
         btnCopyWaveMsg: document.getElementById('btn-copy-wave-msg'),
         waveTxRefInput: document.getElementById('wave-tx-ref-input'),
         btnConfirmWaveTx: document.getElementById('btn-confirm-wave-tx'),
+        kadActivationInput: document.getElementById('kad-activation-input'),
         btnPanelDemoMode: document.getElementById('btn-panel-demo-mode'),
+        btnLockDemoMode: document.getElementById('btn-lock-demo-mode'),
         btnTriggerPrintPdf: document.getElementById('btn-trigger-print-pdf'),
         btnPrintLabel: document.getElementById('btn-print-label'),
         btnDownloadOfflineDoc: document.getElementById('btn-download-offline-doc'),
@@ -1162,18 +1184,26 @@
         bindFieldInputs();
       }
 
-      // ==================== CAMÉRA : TRANSCRIPTION DIRECTE (AVANT-PROPOS / REMERCIEMENTS) VS ANNEXES ====================
+      // ==================== OCR RÉEL TESSERACT.JS + TRANSCRIPTION DIRECTE ====================
+      async function runOcrOnImage(dataUrl) {
+        if (!window.Tesseract || typeof window.Tesseract.recognize !== 'function') {
+          throw new Error('OCR indisponible');
+        }
+        const result = await window.Tesseract.recognize(dataUrl, 'fra');
+        return ((result && result.data && result.data.text) || '').trim();
+      }
+
       function renderTranscriptionZones() {
         const zones = [
           {
             target: 'avantPropos',
             transField: 'avantProposTranscription',
-            label: 'Transcription du texte de la photo dans l’Avant-propos (intégré à la rédaction, pas en annexe)'
+            label: 'Texte transcrit pour l’Avant-propos (modifiable avant insertion dans le portfolio)'
           },
           {
             target: 'remerciements',
             transField: 'remerciementsTranscription',
-            label: 'Transcription du texte de la photo dans les Remerciements (intégré à la rédaction, pas en annexe)'
+            label: 'Texte transcrit pour les Remerciements (modifiable avant insertion dans le portfolio)'
           }
         ];
 
@@ -1186,8 +1216,8 @@
           container.innerHTML = `
             <div class="pt-2 border-t border-slate-200/80 space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-[11px] font-bold text-emerald-900">📸 Photo du cahier à transcrire dans cette rédaction</span>
-                <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-bold text-emerald-900">📸 Photo du cahier &amp; Transcription automatique (OCR)</span>
+                <div class="flex items-center gap-1.5 flex-wrap">
                   <label class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold cursor-pointer transition">
                     <span>📷 Prendre en photo mon cahier</span>
                     <input type="file" accept="image/*" capture="environment" data-trans-cam="${z.target}" class="hidden" />
@@ -1196,8 +1226,19 @@
                     <span>Importer photo</span>
                     <input type="file" accept="image/*" data-trans-cam="${z.target}" class="hidden" />
                   </label>
+                  ${
+                    photos.length > 0
+                      ? `<button type="button" data-ocr-retranscribe="${z.target}" data-trans-field="${z.transField}" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold cursor-pointer transition">
+                           🔍 Relire la photo
+                         </button>`
+                      : ''
+                  }
                 </div>
               </div>
+
+              <p data-ocr-status="${z.target}" class="text-[11px] text-slate-500">
+                ${photos.length > 0 ? 'Photo prête. Vérifiez ou corrigez le texte transcrit ci-dessous.' : 'Prenez ou importez une photo de votre cahier pour lancer la transcription.'}
+              </p>
 
               ${
                 photos.length > 0
@@ -1216,8 +1257,8 @@
                 <label class="block text-[11px] font-semibold text-slate-700 mb-1">${escapeHtml(z.label)}</label>
                 <textarea
                   data-field="${z.transField}"
-                  rows="2"
-                  placeholder="Transcrivez ici le texte manuscrit lu sur votre photo afin qu'il soit rédigé directement dans cette partie..."
+                  rows="3"
+                  placeholder="Le texte détecté sur la photo apparaîtra ici : relisez et corrigez si nécessaire..."
                   class="pf-input w-full px-3 py-1.5 text-xs border border-emerald-300 rounded-xl bg-white focus:border-emerald-600 outline-none"
                 >${escapeHtml(transVal)}</textarea>
               </div>
@@ -1230,17 +1271,75 @@
             const file = e.target.files && e.target.files[0];
             const target = inp.getAttribute('data-trans-cam');
             if (!file) return;
-            readCompressedImage(file, (dataUrl) => {
+            const zoneCfg = zones.find((item) => item.target === target);
+            const statusEl = document.querySelector(`[data-ocr-status="${target}"]`);
+
+            readCompressedImage(file, async (dataUrl) => {
               state.transcriptionPhotos.push({
                 id: 'tp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
                 target,
                 dataUrl
               });
               saveState();
-              renderAll();
-              showToast('Photo ajoutée : transcrivez son texte dans la zone de rédaction juste en dessous.');
+              renderTranscriptionZones();
+              updatePhotosBadge();
+
+              const liveStatus = document.querySelector(`[data-ocr-status="${target}"]`) || statusEl;
+              if (liveStatus) liveStatus.textContent = '⏳ Lecture du texte sur la photo en cours...';
+
+              try {
+                const ocrText = await runOcrOnImage(dataUrl);
+                if (zoneCfg && ocrText) {
+                  const currentVal = (state.fields[zoneCfg.transField] || '').trim();
+                  state.fields[zoneCfg.transField] = currentVal ? `${currentVal}\n${ocrText}` : ocrText;
+                  saveState();
+                  renderTranscriptionZones();
+                  renderBillingAndWave();
+                  if (state.activeTab === 'apercu-wave') renderOfficialDocument();
+                  const afterStatus = document.querySelector(`[data-ocr-status="${target}"]`);
+                  if (afterStatus) afterStatus.textContent = '✅ Transcription terminée : relisez et corrigez si besoin.';
+                  showToast('Texte transcrit depuis la photo.');
+                } else {
+                  const afterStatus = document.querySelector(`[data-ocr-status="${target}"]`);
+                  if (afterStatus) afterStatus.textContent = '⚠️ Aucun texte clair détecté : saisissez ou corrigez manuellement.';
+                }
+              } catch (err) {
+                const afterStatus = document.querySelector(`[data-ocr-status="${target}"]`);
+                if (afterStatus) afterStatus.textContent = '⚠️ Transcription automatique indisponible : vous pouvez écrire le texte manuellement.';
+              }
             });
             e.target.value = '';
+          });
+        });
+
+        document.querySelectorAll('[data-ocr-retranscribe]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const target = btn.getAttribute('data-ocr-retranscribe');
+            const transField = btn.getAttribute('data-trans-field');
+            const latestPhoto = [...state.transcriptionPhotos].reverse().find((p) => p.target === target);
+            if (!latestPhoto) return;
+            const statusEl = document.querySelector(`[data-ocr-status="${target}"]`);
+            btn.disabled = true;
+            if (statusEl) statusEl.textContent = '⏳ Nouvelle lecture de la photo en cours...';
+            try {
+              const ocrText = await runOcrOnImage(latestPhoto.dataUrl);
+              if (ocrText) {
+                state.fields[transField] = ocrText;
+                saveState();
+                renderTranscriptionZones();
+                renderBillingAndWave();
+                if (state.activeTab === 'apercu-wave') renderOfficialDocument();
+                const afterStatus = document.querySelector(`[data-ocr-status="${target}"]`);
+                if (afterStatus) afterStatus.textContent = '✅ Nouvelle transcription effectuée.';
+                showToast('Photo relue et mise à jour.');
+              } else if (statusEl) {
+                statusEl.textContent = '⚠️ Texte peu lisible sur la photo.';
+              }
+            } catch (err) {
+              if (statusEl) statusEl.textContent = '⚠️ Impossible de relire automatiquement la photo.';
+            } finally {
+              btn.disabled = false;
+            }
           });
         });
 
@@ -1249,7 +1348,8 @@
             const id = btn.getAttribute('data-del-trans-photo');
             state.transcriptionPhotos = state.transcriptionPhotos.filter((p) => p.id !== id);
             saveState();
-            renderAll();
+            renderTranscriptionZones();
+            updatePhotosBadge();
           });
         });
 
@@ -1642,16 +1742,22 @@
           dom.waveTxRefInput.value = state.waveTxRef;
         }
 
+        if (state.isDemoMode) {
+          dom.btnLockDemoMode.classList.remove('hidden');
+        } else {
+          dom.btnLockDemoMode.classList.add('hidden');
+        }
+
         if (unlocked) {
-          dom.unlockStatusBadge.textContent = state.isDemoMode ? 'Mode Démo Actif' : 'Validé';
+          dom.unlockStatusBadge.textContent = state.isDemoMode ? 'Mode Démo (KAD)' : 'Validé';
           dom.unlockStatusBadge.className = 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950';
 
           dom.previewModeTag.textContent = state.isDemoMode
-            ? 'Mode Démo (Créateur) : PDF débloqué'
+            ? 'Mode Démo (KAD) : PDF débloqué'
             : 'Paiement validé : Export PDF disponible';
           dom.previewModeTag.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900';
 
-          dom.headerDemoLabel.textContent = state.isDemoMode ? 'Mode Démo Actif ✓' : 'Mode Démo (Créateur)';
+          dom.headerDemoLabel.textContent = state.isDemoMode ? 'Mode Démo (KAD) ✓' : 'Code Créateur';
 
           dom.btnTriggerPrintPdf.className = 'w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold shadow-sm transition flex items-center justify-center gap-2 cursor-pointer';
           dom.btnPrintLabel.textContent = 'Imprimer / Enregistrer en PDF';
@@ -1661,10 +1767,10 @@
           dom.unlockStatusBadge.textContent = 'En attente';
           dom.unlockStatusBadge.className = 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-900';
 
-          dom.previewModeTag.textContent = 'En attente de validation / démo';
+          dom.previewModeTag.textContent = 'En attente de validation / code';
           dom.previewModeTag.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900';
 
-          dom.headerDemoLabel.textContent = 'Mode Démo (Créateur)';
+          dom.headerDemoLabel.textContent = 'Code Créateur';
 
           dom.btnTriggerPrintPdf.className = 'w-full py-3 px-4 rounded-xl bg-slate-200 text-slate-500 font-extrabold transition flex items-center justify-center gap-2 cursor-not-allowed';
           dom.btnPrintLabel.textContent = `Imprimer / PDF (${inv.total.toLocaleString('fr-FR')} F Wave)`;
@@ -1675,7 +1781,7 @@
 
       function executePrintAction() {
         if (!state.isUnlocked && !state.isDemoMode) {
-          showToast('Activez le « Mode Démo (Créateur) » ou validez le paiement Wave pour exporter en PDF.', 'error');
+          showToast('Entrez le mot d’activation ou validez le paiement Wave pour exporter en PDF.', 'error');
           return;
         }
         renderOfficialDocument();
@@ -1689,7 +1795,7 @@
 
       function downloadStandaloneDocument() {
         if (!state.isUnlocked && !state.isDemoMode) {
-          showToast('Activez le « Mode Démo (Créateur) » ou validez le paiement Wave pour télécharger.', 'error');
+          showToast('Entrez le mot d’activation ou validez le paiement Wave pour télécharger.', 'error');
           return;
         }
         const safeName = (state.fields.fullName || 'Portfolio_Eleve_Maitre').trim().replace(/[^a-zA-Z0-9_-]+/g, '_');
@@ -1832,16 +1938,45 @@
         showToast('Exemple rempli selon votre année de formation !');
       }
 
+      function promptAndActivateKad(withSampleAndPreview = false) {
+        if (state.isDemoMode) {
+          switchMainTab('apercu-wave');
+          renderOfficialDocument();
+          renderBillingAndWave();
+          if (withSampleAndPreview) {
+            dom.printableModal.classList.remove('hidden');
+          }
+          return;
+        }
+        const typed = window.prompt('Entrez le mot d’activation créateur :');
+        if (typed === null) return;
+        if (typed.trim().toUpperCase() === ACTIVATION_CODE) {
+          state.isDemoMode = true;
+          if (!state.selectedYear) {
+            state.selectedYear = '1';
+          }
+          saveState();
+          dom.welcomeScreen.classList.add('hidden');
+          if (withSampleAndPreview) {
+            fillSampleData();
+            switchMainTab('apercu-wave');
+            executePrintAction();
+          } else {
+            renderAll();
+            switchMainTab('apercu-wave');
+            showToast('Mode Démo (KAD) activé : export PDF débloqué.');
+          }
+        } else {
+          showToast('Mot d’activation incorrect.', 'error');
+        }
+      }
+
       document.querySelectorAll('[data-select-year]').forEach((btn) => {
         btn.addEventListener('click', () => selectTrainingYear(btn.getAttribute('data-select-year')));
       });
 
       dom.btnWelcomeDemo.addEventListener('click', () => {
-        state.isDemoMode = true;
-        selectTrainingYear(state.selectedYear || '1');
-        fillSampleData();
-        switchMainTab('apercu-wave');
-        executePrintAction();
+        promptAndActivateKad(true);
       });
 
       dom.btnChangeYear.addEventListener('click', () => {
@@ -1850,23 +1985,39 @@
 
       dom.btnFillExample.addEventListener('click', fillSampleData);
 
-      function activateCreatorDemo() {
-        state.isDemoMode = true;
-        saveState();
-        switchMainTab('apercu-wave');
-        renderOfficialDocument();
-        renderBillingAndWave();
-        showToast('Mode Démo (Créateur) activé : document débloqué !');
-        dom.printableModal.classList.remove('hidden');
-      }
+      dom.btnHeaderDemoMode.addEventListener('click', () => {
+        promptAndActivateKad(false);
+      });
 
-      dom.btnHeaderDemoMode.addEventListener('click', activateCreatorDemo);
-      dom.btnPanelDemoMode.addEventListener('click', activateCreatorDemo);
+      dom.btnPanelDemoMode.addEventListener('click', () => {
+        const entered = (dom.kadActivationInput.value || '').trim().toUpperCase();
+        if (entered === ACTIVATION_CODE) {
+          state.isDemoMode = true;
+          dom.kadActivationInput.value = '';
+          saveState();
+          renderBillingAndWave();
+          renderOfficialDocument();
+          showToast('Mode Démo (KAD) activé sur cet appareil.');
+        } else {
+          showToast('Code d’activation incorrect.', 'error');
+        }
+      });
+
+      dom.btnLockDemoMode.addEventListener('click', () => {
+        state.isDemoMode = false;
+        saveState();
+        renderBillingAndWave();
+        showToast('Mode démo désactivé.');
+      });
 
       dom.btnResetData.addEventListener('click', () => {
         const keepYear = state.selectedYear;
+        const keepDemo = state.isDemoMode;
+        const keepUnlocked = state.isUnlocked;
         state = createDefaultState();
         state.selectedYear = keepYear;
+        state.isDemoMode = keepDemo;
+        state.isUnlocked = keepUnlocked;
         saveState();
         renderAll();
         showToast('Données réinitialisées.');
@@ -1917,7 +2068,7 @@
       dom.btnDownloadOfflineDoc.addEventListener('click', downloadStandaloneDocument);
       dom.btnOpenPrintableModal.addEventListener('click', () => {
         if (!state.isUnlocked && !state.isDemoMode) {
-          showToast('Activez le « Mode Démo (Créateur) » ou validez le paiement Wave.', 'error');
+          showToast('Entrez le mot d’activation ou validez le paiement Wave.', 'error');
           return;
         }
         renderOfficialDocument();
