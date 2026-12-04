@@ -323,21 +323,16 @@
   <!-- ==================== 3. CORPS PRINCIPAL ==================== -->
   <main class="no-print max-w-[1440px] mx-auto px-3 sm:px-6 py-5">
 
-    <!-- Rappel des règles de l'année + bouton Enregistrer pour la prochaine fois + compteur photos -->
+    <!-- Rappel des règles de l'année + compteur photos & transcriptions -->
     <div class="mb-4 rounded-2xl bg-white border border-emerald-200 px-4 py-3 shadow-2xs flex flex-wrap items-center justify-between gap-2 text-xs">
       <div class="flex items-center gap-2.5 min-w-0">
         <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-extrabold shrink-0">📌</span>
         <div id="year-scope-text" class="text-slate-700 leading-snug"></div>
       </div>
       <div class="flex items-center gap-2 flex-wrap">
-        <button
-          id="btn-save-next-time"
-          type="button"
-          class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold shadow-2xs transition inline-flex items-center gap-1.5 cursor-pointer"
-        >
-          <span>💾</span>
-          <span>Enregistrer pour la prochaine fois</span>
-        </button>
+        <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+          💾 Sauvegarde auto active
+        </span>
         <span id="photos-counter-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
           📸 0 photo jointe
         </span>
@@ -952,16 +947,11 @@
         }
       }
 
-      function saveState(notifyUser = false) {
+      function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          if (notifyUser) {
-            showToast('Enregistré pour la prochaine fois.');
-          }
-          return true;
         } catch (err) {
           showToast('Stockage local saturé : supprimez une photo ou utilisez le téléchargement direct.', 'error');
-          return false;
         }
       }
 
@@ -977,7 +967,6 @@
         btnHeaderDemoMode: document.getElementById('btn-header-demo-mode'),
         headerDemoLabel: document.getElementById('header-demo-label'),
         btnResetData: document.getElementById('btn-reset-data'),
-        btnSaveNextTime: document.getElementById('btn-save-next-time'),
         navPricePill: document.getElementById('nav-price-pill'),
         yearScopeText: document.getElementById('year-scope-text'),
         photosCounterBadge: document.getElementById('photos-counter-badge'),
@@ -1079,6 +1068,7 @@
           state.fields.stageNature = cfg.stageOptions[0];
         }
         dom.welcomeScreen.classList.add('hidden');
+        saveState();
         renderAll();
       }
 
@@ -1290,6 +1280,7 @@
                 target,
                 dataUrl
               });
+              saveState();
               renderTranscriptionZones();
               updatePhotosBadge();
 
@@ -1301,11 +1292,12 @@
                 if (zoneCfg && ocrText) {
                   const currentVal = (state.fields[zoneCfg.transField] || '').trim();
                   state.fields[zoneCfg.transField] = currentVal ? `${currentVal}\n${ocrText}` : ocrText;
+                  saveState();
                   renderTranscriptionZones();
                   renderBillingAndWave();
                   if (state.activeTab === 'apercu-wave') renderOfficialDocument();
                   const afterStatus = document.querySelector(`[data-ocr-status="${target}"]`);
-                  if (afterStatus) afterStatus.textContent = '✅ Transcription terminée : cliquez sur « Enregistrer pour la prochaine fois » pour la garder.';
+                  if (afterStatus) afterStatus.textContent = '✅ Transcription terminée : relisez et corrigez si besoin.';
                   showToast('Texte transcrit depuis la photo.');
                 } else {
                   const afterStatus = document.querySelector(`[data-ocr-status="${target}"]`);
@@ -1333,6 +1325,7 @@
               const ocrText = await runOcrOnImage(latestPhoto.dataUrl);
               if (ocrText) {
                 state.fields[transField] = ocrText;
+                saveState();
                 renderTranscriptionZones();
                 renderBillingAndWave();
                 if (state.activeTab === 'apercu-wave') renderOfficialDocument();
@@ -1354,6 +1347,7 @@
           btn.addEventListener('click', () => {
             const id = btn.getAttribute('data-del-trans-photo');
             state.transcriptionPhotos = state.transcriptionPhotos.filter((p) => p.id !== id);
+            saveState();
             renderTranscriptionZones();
             updatePhotosBadge();
           });
@@ -1426,8 +1420,9 @@
                 caption: zone === 'stage' ? 'Pièce justificative — Stage & Fiche' : 'Pièce justificative — Recherche-action',
                 dataUrl
               });
+              saveState();
               renderAll();
-              showToast('Photo ajoutée aux Annexes (cliquez sur « Enregistrer pour la prochaine fois » pour la garder).');
+              showToast('Photo ajoutée aux Annexes du portfolio.');
             });
             e.target.value = '';
           });
@@ -1439,9 +1434,8 @@
             const item = state.annexPhotos.find((p) => p.id === id);
             if (item) {
               item.caption = inp.value;
-              if (state.activeTab === 'apercu-wave') {
-                renderOfficialDocument();
-              }
+              saveState();
+              renderOfficialDocument();
             }
           });
         });
@@ -1450,6 +1444,7 @@
           btn.addEventListener('click', () => {
             const id = btn.getAttribute('data-del-annex-photo');
             state.annexPhotos = state.annexPhotos.filter((p) => p.id !== id);
+            saveState();
             renderAll();
           });
         });
@@ -1854,6 +1849,7 @@
       // ==================== NAVIGATION, EXEMPLE & ÉVÉNEMENTS ====================
       function switchMainTab(tabKey) {
         state.activeTab = tabKey;
+        saveState();
 
         document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
         const panel = document.getElementById(`panel-${tabKey}`);
@@ -1881,6 +1877,7 @@
           }
           el.oninput = () => {
             state.fields[key] = el.value;
+            saveState();
             renderBillingAndWave();
             if (state.activeTab === 'apercu-wave') {
               renderOfficialDocument();
@@ -1936,8 +1933,9 @@
           dpValuesAfter: 'Nouvelle posture engagée au service de l’éthique et de la qualité de l’enseignement.',
           generalConclusion: 'Ce portfolio synthétise mes progrès, mes engagements et mes perspectives pour l’avenir.'
         };
+        saveState();
         renderAll();
-        showToast('Exemple rempli (cliquez sur « Enregistrer pour la prochaine fois » pour le garder).');
+        showToast('Exemple rempli selon votre année de formation !');
       }
 
       function promptAndActivateKad(withSampleAndPreview = false) {
@@ -2010,10 +2008,6 @@
         saveState();
         renderBillingAndWave();
         showToast('Mode démo désactivé.');
-      });
-
-      dom.btnSaveNextTime.addEventListener('click', () => {
-        saveState(true);
       });
 
       dom.btnResetData.addEventListener('click', () => {
