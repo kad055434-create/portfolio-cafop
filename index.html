@@ -4,354 +4,395 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio CAFOP Pro — Élève-Maître (DELC / MENA)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Times New Roman"', 'Times', 'Georgia', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    * {
-      box-sizing: border-box;
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.3);
+      border-radius: 9999px;
     }
 
-    body {
-      margin: 0;
-      padding: 16px;
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .anim-enter {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+
+    /* Norme officielle du guide DELC/MENA (Page 15 & Annexe 2) :
+       Police Times New Roman, taille 12pt, interligne 1,5, marges 2,5 cm */
+    .official-portfolio-paper {
       font-family: "Times New Roman", Times, Georgia, serif;
       font-size: 12pt;
       line-height: 1.5;
-      color: #0f172a;
-      background: #f1f5f9;
-    }
-
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-    }
-
-    .card {
+      color: #000000;
       background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
     }
-
-    .header-card {
-      background: #065f46;
-      color: #ffffff;
-      border-color: #047857;
-    }
-
-    .header-card h1 {
-      margin: 0 0 6px 0;
-      font-size: 20pt;
-    }
-
-    .header-card p {
-      margin: 0;
-      font-size: 11pt;
-    }
-
-    h2 {
-      margin: 0 0 12px 0;
-      font-size: 14pt;
-      color: #065f46;
-      border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 6px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-    }
-
-    .field {
-      margin-bottom: 12px;
-    }
-
-    label {
-      display: block;
-      font-weight: bold;
-      font-size: 11pt;
-      margin-bottom: 4px;
-    }
-
-    input[type="text"],
-    input[type="password"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #94a3b8;
-      border-radius: 8px;
+    .official-portfolio-paper h1,
+    .official-portfolio-paper h2,
+    .official-portfolio-paper h3,
+    .official-portfolio-paper h4 {
       font-family: "Times New Roman", Times, Georgia, serif;
-      font-size: 12pt;
-      line-height: 1.45;
-      background: #ffffff;
-      color: #0f172a;
+      color: #000000;
     }
-
-    textarea {
-      min-height: 95px;
-      resize: vertical;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    button,
-    a.btn-link {
-      display: inline-block;
-      padding: 10px 16px;
-      border-radius: 8px;
-      border: none;
-      font-family: sans-serif;
-      font-size: 13px;
-      font-weight: bold;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: #047857;
-      color: #ffffff;
-    }
-
-    .btn-wave {
-      background: #0284c7;
-      color: #ffffff;
-    }
-
-    .btn-secondary {
-      background: #e2e8f0;
-      color: #0f172a;
-    }
-
-    .wave-box {
-      background: #f0f9ff;
-      border: 1px solid #7dd3fc;
-      border-radius: 10px;
-      padding: 14px;
-      margin-top: 10px;
-    }
-
-    .status-msg {
-      margin-top: 10px;
-      font-family: sans-serif;
-      font-size: 13px;
-      font-weight: bold;
-      color: #065f46;
+    .official-portfolio-paper p {
+      text-align: justify;
+      margin-bottom: 8pt;
     }
 
     @media print {
       @page {
         size: A4 portrait;
-        margin: 25mm;
+        margin: 25mm 25mm 25mm 25mm;
       }
 
-      body {
-        background: #ffffff;
-        padding: 0;
-        font-size: 12pt;
-        line-height: 1.5;
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
+        overflow: visible !important;
       }
 
       .no-print {
         display: none !important;
       }
 
-      .card {
-        border: none;
-        box-shadow: none;
-        padding: 0;
-        margin-bottom: 14pt;
+      #print-only-container {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+
+      .page-break-after {
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .avoid-break {
+        page-break-inside: avoid;
+        break-inside: avoid;
       }
     }
   </style>
 </head>
-<body>
-  <div class="container">
-    <div class="card header-card">
-      <h1>Portfolio CAFOP Pro — Élève-Maître</h1>
-      <p>Norme officielle : Times New Roman 12pt • Interligne 1,5 • Marges 2,5 cm • Forfait : 1 500 FCFA</p>
-    </div>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen">
 
-    <div class="card">
-      <h2>1. Identification &amp; Année de formation</h2>
-      <div class="grid-2">
-        <div class="field">
-          <label for="yearSelect">Année de formation</label>
-          <select id="yearSelect" name="yearSelect">
-            <option value="1ère Année">1ère Année (Examen de passage)</option>
-            <option value="2ème Année">2ème Année (Examen blanc DIAS)</option>
-            <option value="3ème Année">3ème Année (Examen du CEAP)</option>
-          </select>
+  <!-- ==================== 1. ÉCRAN D'ENTRÉE : CHOIX DE L'ANNÉE DE FORMATION ==================== -->
+  <div id="welcome-screen" class="no-print fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-xs overflow-y-auto flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-4xl overflow-hidden my-auto anim-enter">
+      <div class="bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-700 text-white px-5 sm:px-8 py-6">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+          <span class="text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-white/15 border border-white/20">
+            MENA • DELC — Recherche Pédagogique au CAFOP
+          </span>
+          <span class="text-xs font-semibold text-amber-200">🇨🇮 Référentiel Officiel Élève-Maître</span>
         </div>
-        <div class="field">
-          <label for="fullName">Nom et Prénoms</label>
-          <input id="fullName" name="fullName" type="text" placeholder="Ex. : KOUAME Ange Daniel" />
-        </div>
-        <div class="field">
-          <label for="cafopName">CAFOP d'origine</label>
-          <input id="cafopName" name="cafopName" type="text" placeholder="Ex. : CAFOP Supérieur de Man" />
-        </div>
-        <div class="field">
-          <label for="promotion">Promotion / Année scolaire</label>
-          <input id="promotion" name="promotion" type="text" placeholder="Ex. : 43ème Promotion — 2026-2027" />
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>2. Avant-propos &amp; Remerciements</h2>
-      <div class="field">
-        <label for="avantPropos">Avant-propos</label>
-        <textarea id="avantPropos" name="avantPropos" placeholder="Présentez vos motivations, le but du portfolio et vos remarques..."></textarea>
-      </div>
-      <div class="field">
-        <label for="remerciements">Remerciements</label>
-        <textarea id="remerciements" name="remerciements" placeholder="Remerciez vos encadreurs, maître d'application et pairs..."></textarea>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>3. Rapport de Stage (Annexe 3)</h2>
-      <div class="grid-2">
-        <div class="field">
-          <label for="stageNature">Nature du stage</label>
-          <input id="stageNature" name="stageNature" type="text" placeholder="Ex. : Stage d'immersion / Stage en tutelle" />
-        </div>
-        <div class="field">
-          <label for="stageSchool">École d'accueil / IEPP</label>
-          <input id="stageSchool" name="stageSchool" type="text" placeholder="Ex. : EPP Doyagoune — IEPP Man" />
-        </div>
-      </div>
-      <div class="field">
-        <label for="stageReport">Synthèse du rapport de stage</label>
-        <textarea id="stageReport" name="stageReport" placeholder="Activités observées ou menées, points positifs, points à améliorer et conclusion..."></textarea>
-      </div>
-    </div>
-
-    <div class="card no-print">
-      <h2>4. Tarif (1 500 FCFA), Wave &amp; Export PDF</h2>
-      <div class="wave-box">
-        <p><strong>Montant à régler :</strong> 1 500 FCFA (Avant-propos + Remerciements + Rapport de stage).</p>
-        <p>Veuillez Payer D.Ly Cash 1.500F avec Wave en cliquant sur ce lien https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/?amount=1500. Ajoutez cet expéditeur à vos contacts pour rendre le lien cliquable.</p>
-        <div class="btn-row">
-          <a class="btn-link btn-wave" href="https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/?amount=1500" target="_blank" rel="noopener noreferrer">
-            Payer 1 500 F Wave
-          </a>
-        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Portfolio CAFOP Pro</h1>
+        <p class="text-xs sm:text-sm text-emerald-50 mt-1.5 max-w-2xl leading-relaxed">
+          Répondez aux questionnaires guidés, photographiez votre cahier de recherche, puis obtenez votre portfolio structuré aux normes officielles (Times New Roman 12pt, interligne 1,5, marges 2,5 cm).
+        </p>
       </div>
 
-      <div class="grid-2" style="margin-top: 14px;">
-        <div class="field">
-          <label for="kadCode">Code créateur (optionnel)</label>
-          <input id="kadCode" name="kadCode" type="password" placeholder="Entrer le code" />
+      <div class="p-5 sm:p-8 space-y-5">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Sélectionnez votre année de formation :</h2>
+            <p class="text-xs text-slate-500">Les étapes de la recherche-action, les stages et les compétences s'adaptent automatiquement à votre niveau.</p>
+          </div>
+          <button
+            id="btn-welcome-demo"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-bold transition inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>🧪</span>
+            <span>Mode Démo (Créateur)</span>
+          </button>
         </div>
-        <div class="field">
-          <label for="waveRef">Référence ou confirmation Wave</label>
-          <input id="waveRef" name="waveRef" type="text" placeholder="Ex. : TX-12345 ou Payé" />
-        </div>
-      </div>
 
-      <div class="btn-row">
-        <button id="btnSaveManual" type="button" class="btn-primary">Enregistrer pour la prochaine fois</button>
-        <button id="btnPrintPage" type="button" class="btn-secondary">Imprimer / Enregistrer en PDF</button>
-        <button id="btnClearForm" type="button" class="btn-secondary">Effacer les champs</button>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- PREMIÈRE ANNÉE -->
+          <button
+            type="button"
+            data-select-year="1"
+            class="text-left rounded-2xl border-2 border-slate-200 hover:border-emerald-600 bg-white hover:bg-emerald-50/40 p-5 transition shadow-2xs flex flex-col justify-between group cursor-pointer"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">PREMIÈRE ANNÉE</span>
+                <span class="text-xs font-bold text-slate-400 group-hover:text-emerald-700">Examen de passage</span>
+              </div>
+              <h3 class="font-extrabold text-slate-900 text-base mb-1">1ère Année (45 min)</h3>
+              <p class="text-[11px] text-slate-500 mb-3">15 min d'exposé + 30 min d'échange avec le jury</p>
+              <ul class="space-y-1.5 text-xs text-slate-700 border-t border-slate-100 pt-3">
+                <li>• <strong>Recherche-action :</strong> étapes <strong>1 et 2</strong> (Problème + Plan d'action)</li>
+                <li>• <strong>Stages :</strong> Immersion, Tutelle &amp; Synthèse</li>
+                <li>• <strong>Dév. personnel :</strong> <strong>8 compétences</strong> théoriques</li>
+              </ul>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-emerald-700">
+              <span>Choisir Première Année</span>
+              <span>→</span>
+            </div>
+          </button>
+
+          <!-- DEUXIÈME ANNÉE -->
+          <button
+            type="button"
+            data-select-year="2"
+            class="text-left rounded-2xl border-2 border-slate-200 hover:border-amber-600 bg-white hover:bg-amber-50/40 p-5 transition shadow-2xs flex flex-col justify-between group cursor-pointer"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">DEUXIÈME ANNÉE</span>
+                <span class="text-xs font-bold text-slate-400 group-hover:text-amber-700">Examen blanc DIAS</span>
+              </div>
+              <h3 class="font-extrabold text-slate-900 text-base mb-1">2ème Année (60 min)</h3>
+              <p class="text-[11px] text-slate-500 mb-3">15 min d'exposé + 45 min d'échange avec le jury</p>
+              <ul class="space-y-1.5 text-xs text-slate-700 border-t border-slate-100 pt-3">
+                <li>• <strong>Recherche-action :</strong> étapes <strong>1, 2 et 3</strong> (Mise en œuvre &amp; résultats partiels)</li>
+                <li>• <strong>Stages :</strong> Tutelle (parties 1, 2, 3) &amp; Synthèse</li>
+                <li>• <strong>Dév. personnel :</strong> <strong>12 compétences</strong> classées &amp; justifiées</li>
+              </ul>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-amber-800">
+              <span>Choisir Deuxième Année</span>
+              <span>→</span>
+            </div>
+          </button>
+
+          <!-- TROISIÈME ANNÉE -->
+          <button
+            type="button"
+            data-select-year="3"
+            class="text-left rounded-2xl border-2 border-slate-200 hover:border-indigo-600 bg-white hover:bg-indigo-50/40 p-5 transition shadow-2xs flex flex-col justify-between group cursor-pointer"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-900 text-xs font-extrabold">TROISIÈME ANNÉE</span>
+                <span class="text-xs font-bold text-slate-400 group-hover:text-indigo-700">Examen du CEAP</span>
+              </div>
+              <h3 class="font-extrabold text-slate-900 text-base mb-1">3ème Année (60 min)</h3>
+              <p class="text-[11px] text-slate-500 mb-3">Après séquence de cours • 15 min exposé + 45 min jury</p>
+              <ul class="space-y-1.5 text-xs text-slate-700 border-t border-slate-100 pt-3">
+                <li>• <strong>Recherche-action :</strong> cycle complet <strong>étapes 1 à 5</strong> (Écrit réflexif)</li>
+                <li>• <strong>Stages :</strong> Stage en responsabilité &amp; Bilan général</li>
+                <li>• <strong>Dév. personnel :</strong> <strong>12 compétences</strong> + Valeurs, Éthique &amp; Déontologie</li>
+              </ul>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-indigo-700">
+              <span>Choisir Troisième Année</span>
+              <span>→</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+          <span>💳 <strong>Tarif :</strong> Avant-propos + Remerciements + Rapport de stage (Annexe 3) = <strong>1 500 FCFA</strong> via Wave.</span>
+          <span class="text-emerald-700 font-semibold">📸 Caméra cahier : transcription directe en Avant-propos / Remerciements &amp; Annexes ailleurs</span>
+        </div>
       </div>
-      <div id="statusBox" class="status-msg" aria-live="polite"></div>
     </div>
   </div>
 
-  <script>
-    (function () {
-      var KEY = "portfolio_cafop_simple_v1";
-      var ids = [
-        "yearSelect",
-        "fullName",
-        "cafopName",
-        "promotion",
-        "avantPropos",
-        "remerciements",
-        "stageNature",
-        "stageSchool",
-        "stageReport",
-        "waveRef"
-      ];
+  <!-- ==================== 2. EN-TÊTE & NAVIGATION PAR RUBRIQUES ==================== -->
+  <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-2xs">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-emerald-700 to-teal-600 text-white flex items-center justify-center font-extrabold text-sm shadow-xs shrink-0">
+          CAF
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-extrabold text-slate-900 text-sm sm:text-base truncate">Portfolio CAFOP Pro</h1>
+            <button
+              id="btn-change-year"
+              type="button"
+              title="Changer d'année de formation"
+              class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300 transition cursor-pointer"
+            >
+              <span id="header-year-badge">Première Année</span>
+              <span>▾</span>
+            </button>
+          </div>
+          <p id="header-exam-subtitle" class="text-[11px] text-slate-500 truncate">Examen de passage • Recherche-action : Étapes 1 à 2</p>
+        </div>
+      </div>
 
-      function setStatus(text) {
-        var box = document.getElementById("statusBox");
-        if (box) {
-          box.textContent = text;
-        }
-      }
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button
+          id="btn-fill-example"
+          type="button"
+          class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 border border-slate-200 text-xs font-semibold transition inline-flex items-center gap-1 cursor-pointer"
+        >
+          <span>✨</span>
+          <span class="hidden sm:inline">Remplir exemple</span>
+          <span class="sm:hidden">Exemple</span>
+        </button>
 
-      function loadSaved() {
-        try {
-          var raw = localStorage.getItem(KEY);
-          if (!raw) return;
-          var data = JSON.parse(raw);
-          for (var i = 0; i < ids.length; i++) {
-            var el = document.getElementById(ids[i]);
-            if (el && typeof data[ids[i]] === "string") {
-              el.value = data[ids[i]];
-            }
-          }
-          setStatus("Dernière version enregistrée chargée.");
-        } catch (err) {
-          setStatus("");
-        }
-      }
+        <button
+          id="btn-header-demo-mode"
+          type="button"
+          class="px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-xs transition inline-flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>🧪</span>
+          <span id="header-demo-label">Mode Démo (Créateur)</span>
+        </button>
 
-      function saveManual() {
-        try {
-          var payload = {};
-          for (var i = 0; i < ids.length; i++) {
-            var el = document.getElementById(ids[i]);
-            payload[ids[i]] = el ? el.value : "";
-          }
-          localStorage.setItem(KEY, JSON.stringify(payload));
-          setStatus("Enregistré pour la prochaine fois.");
-        } catch (err) {
-          setStatus("Impossible d'enregistrer dans ce navigateur.");
-        }
-      }
+        <button
+          id="btn-reset-data"
+          type="button"
+          title="Réinitialiser les champs"
+          class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl bg-white hover:bg-rose-50 text-slate-500 hover:text-rose-700 border border-slate-200 text-xs font-semibold transition cursor-pointer"
+        >
+          <span>↺</span>
+        </button>
+      </div>
+    </div>
 
-      function clearForm() {
-        for (var i = 0; i < ids.length; i++) {
-          var el = document.getElementById(ids[i]);
-          if (el) {
-            el.value = i === 0 ? "1ère Année" : "";
-          }
-        }
-        try {
-          localStorage.removeItem(KEY);
-        } catch (err) {}
-        setStatus("Champs effacés.");
-      }
+    <!-- Onglets dédiés -->
+    <nav class="bg-slate-50 border-t border-slate-200/80 px-2 sm:px-6 py-1.5 overflow-x-auto">
+      <div class="max-w-[1440px] mx-auto flex items-center gap-1.5 sm:gap-2 min-w-max">
+        <button
+          type="button"
+          data-main-tab="liminaires"
+          class="main-tab-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white shadow-2xs transition cursor-pointer"
+        >
+          1. Avant-propos, Remerciements &amp; Identité
+        </button>
+        <button
+          type="button"
+          data-main-tab="stage"
+          class="main-tab-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-200/70 transition cursor-pointer"
+        >
+          2. Rapport de Stage (Annexe 3)
+        </button>
+        <button
+          type="button"
+          data-main-tab="recherche"
+          class="main-tab-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-200/70 transition cursor-pointer"
+        >
+          3. Recherche-Action &amp; Compétences
+        </button>
+        <button
+          type="button"
+          data-main-tab="apercu-wave"
+          class="main-tab-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-200/70 transition inline-flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>4. Aperçu PDF &amp; Wave</span>
+          <span id="nav-price-pill" class="px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-900 text-[10px] font-extrabold">1 500 F</span>
+        </button>
+      </div>
+    </nav>
+  </header>
 
-      var saveBtn = document.getElementById("btnSaveManual");
-      if (saveBtn) {
-        saveBtn.addEventListener("click", saveManual);
-      }
+  <!-- ==================== 3. CORPS PRINCIPAL ==================== -->
+  <main class="no-print max-w-[1440px] mx-auto px-3 sm:px-6 py-5">
 
-      var printBtn = document.getElementById("btnPrintPage");
-      if (printBtn) {
-        printBtn.addEventListener("click", function () {
-          window.print();
-        });
-      }
+    <!-- Rappel des règles de l'année + compteur photos & transcriptions -->
+    <div class="mb-4 rounded-2xl bg-white border border-emerald-200 px-4 py-3 shadow-2xs flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-extrabold shrink-0">📌</span>
+        <div id="year-scope-text" class="text-slate-700 leading-snug"></div>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+          💾 Sauvegarde auto active
+        </span>
+        <span id="photos-counter-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
+          📸 0 photo jointe
+        </span>
+      </div>
+    </div>
 
-      var clearBtn = document.getElementById("btnClearForm");
-      if (clearBtn) {
-        clearBtn.addEventListener("click", clearForm);
-      }
+    <!-- ==================== ONGLET 1 : AVANT-PROPOS, REMERCIEMENTS, DÉDICACE & IDENTITÉ ==================== -->
+    <section id="panel-liminaires" class="tab-panel space-y-5 anim-enter">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
 
-      loadSaved();
-    })();
-  </script>
-</body>
-</html>
+        <!-- Identification & Introduction -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-2xs space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">Page de garde &amp; Présentation (Guide p. 10)</span>
+            <h2 class="font-extrabold text-slate-900 text-base">Identification de l'Élève-Maître &amp; Introduction</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="sm:col-span-2">
+              <label class="block font-semibold text-slate-700 mb-1">Nom et Prénoms *</label>
+              <input data-field="fullName" type="text" placeholder="Ex. : KONAN Aya Marie-Claire" class="pf-input w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:border-emerald-600 outline-none" />
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Date et lieu de naissance</label>
+              <input data-field="birthInfo" type="text" placeholder="Ex. : 14/05/2001 à Man" class="pf-input w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:border-emerald-600 outline-none" />
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Genre</label>
+              <select data-field="gender" class="pf-input w-full px-3.5 py-2 border border-slate-300 rounded-xl bg-white focus:border-emerald-600 outline-none">
+                <option value="Féminin">Féminin</option>
+                <option value="Masculin">Masculin</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">CAFOP d'origine *</label>
+              <input data-field="cafopName" type="text" placeholder="Ex. : CAFOP Supérieur de Man" class="pf-input w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:border-emerald-600 outline-none" />
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Promotion / Année scolaire</label>
+              <input data-field="promotion" type="text" placeholder="Ex. : Promotion 2024-2027 (2025-2026)" class="pf-input w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:border-emerald-600 outline-none" />
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Téléphone / Email (Coordonnées)</label>
+              <input data-field="contactInfo" type="text" placeholder="Ex. : 07 00 00 00 00 / nom@exemple.ci" class="pf-input w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:border-emerald-600 outline-none" />
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Professeur encadreur de CAFOP</label>
+              <input data-field="supervisorName" type="text" placeholder="Ex. : M. TRAORÉ Mamadou" class="pf-input w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:border-emerald-600 outline-none" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block font-semibold text-slate-700 mb-1">Parcours scolaire et professionnel</label>
+              <textarea data-field="academicPath" rows="2" placeholder="Diplômes, expériences éducatives ou associatives..." class="pf-input w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:border-emerald-600 outline-none"></textarea>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Qualités personnelles &amp; Loisirs</label>
+              <textarea data-field="qualitiesHobbies" rows="2" placeholder="Ex. : Rigueur, écoute, lecture, animation..." class="pf-input w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:border-emerald-600 outline-none"></textarea>
