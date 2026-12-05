@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio CAFOP Pro — 1ère Année (KAD)</title>
-  <!-- OCR navigateur pour lire les photos de notes manuscrites -->
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  <!-- Génération PDF propre -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     :root {
@@ -111,7 +109,6 @@
       margin-bottom: 8px;
     }
 
-    /* Zone Photo OCR */
     .ocr-box {
       border: 2px dashed var(--primary);
       background: #f8fbff;
@@ -150,7 +147,6 @@
       transition: width 0.2s;
     }
 
-    /* Formulaire */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -196,7 +192,6 @@
       align-items: center;
     }
 
-    /* Tarifs & Vérification reçu */
     .tarif-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -240,7 +235,6 @@
     .verif-status.ok { color: var(--success); }
     .verif-status.ko { color: var(--warn); }
 
-    /* Aperçu document officiel (Times New Roman 12, interligne 1.5) */
     #documentPreviewWrapper {
       display: none;
       margin-top: 20px;
@@ -425,7 +419,7 @@ APC : Approche Par les Compétences</textarea>
     <h3>4.1. Aspects Théoriques (Recherche-Action)</h3>
     <div class="field">
       <label>1.1.1.1 Thème de recherche & 1.1.1.2 Problématique</label>
-      <small>Formulez le thème observé en stage et le problème précis lié aux compétences du référentiel métier[span_0](start_span)[span_0](end_span)[span_1](start_span)[span_1](end_span).</small>
+      <small>Formulez le thème observé en stage et le problème précis lié aux compétences du référentiel métier.</small>
       <textarea id="fp_theme" placeholder="Thème : ...&#10;Problématique : ..."></textarea>
     </div>
     <div class="field">
@@ -484,7 +478,7 @@ APC : Approche Par les Compétences</textarea>
     <span class="badge">DEUXIÈME PARTIE</span>
     <h2>5. Développement Personnel (Les 4 Domaines de 1ère Année)</h2>
     <p style="font-size:0.86rem; color:var(--muted);">
-      Classez vos acquis théoriques et pratiques des compétences les plus marquantes aux moins marquantes en justifiant vos choix[span_2](start_span)[span_2](end_span).
+      Classez vos acquis théoriques et pratiques des compétences les plus marquantes aux moins marquantes en justifiant vos choix.
     </p>
     <div class="field">
       <label>II.1.1 Domaine 1 : Valeurs, Éthique et Déontologie</label>
@@ -492,7 +486,7 @@ APC : Approche Par les Compétences</textarea>
     </div>
     <div class="field">
       <label>II.1.2 Domaine 2 : Pédagogie et Gestion des Classes</label>
-      <small>Maîtrise linguistique, Planification des apprentissages, Gestion des apprentissages, Éducation inclusive, Gestion des classes du préscolaire[span_3](start_span)[span_3](end_span).</small>
+      <small>Maîtrise linguistique, Planification des apprentissages, Gestion des apprentissages, Éducation inclusive, Gestion des classes du préscolaire.</small>
       <textarea id="dp_domaine2" placeholder="Présentez vos compétences acquises dans chacun des 5 modules du Domaine 2..."></textarea>
     </div>
     <div class="field">
@@ -624,7 +618,7 @@ APC : Approche Par les Compétences</textarea>
     const verifStatus = document.getElementById('verifStatus');
 
     btnPdf.disabled = true;
-    btnPdf.textContent = '🔒 Télécharger le PDF (Vérifier le reçu d\'abord)';
+    btnPdf.textContent = "🔒 Télécharger le PDF (Vérifier le reçu d'abord)";
     verifBox.classList.remove('verified');
     verifStatus.className = 'verif-status ko';
     verifStatus.textContent =
@@ -675,7 +669,6 @@ APC : Approche Par les Compétences</textarea>
     btnPdf.textContent = '📥 Télécharger le PDF';
   }
 
-  // 1. TRAITEMENT PHOTO (OCR TESSERACT EN FRANÇAIS)
   async function traiterPhoto(event) {
     const file = event.target.files[0];
     if (!file) return;
@@ -730,7 +723,6 @@ APC : Approche Par les Compétences</textarea>
     afficherStatut('✅ Texte ajouté dans la section choisie.');
   }
 
-  // 2. SAUVEGARDE MANUELLE UNIQUEMENT
   function sauvegarderManuellement() {
     const ids = [
       'nomPrenoms','dateLieuNaissance','cafopNom','anneeFormation','diplomes','qualitesLoisirs',
@@ -791,7 +783,6 @@ APC : Approche Par les Compétences</textarea>
       .replace(/\n/g, '<br>');
   }
 
-  // 3. CONSTRUCTION DU DOCUMENT OFFICIEL
   function construireDocumentHTML() {
     const v = id => document.getElementById(id).value.trim();
 
