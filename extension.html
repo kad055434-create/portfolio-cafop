@@ -155,13 +155,8 @@
       grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
     @media (max-width: 720px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
     }
 
     .field { margin-bottom: 12px; }
@@ -328,6 +323,73 @@
       margin-top: 6px;
       min-height: 20px;
     }
+
+    .kad-wa-box {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      color: #14532d;
+    }
+    .kad-wa-title {
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin: 0 0 6px;
+      color: #166534;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .kad-wa-num {
+      display: inline-block;
+      background: #16a34a;
+      color: #ffffff;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      letter-spacing: 0.3px;
+    }
+    .kad-wa-msg {
+      margin: 0 0 10px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: #1f2937;
+      font-weight: 600;
+    }
+    .kad-wa-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .kad-wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .kad-wa-btn-send {
+      background: #16a34a;
+      color: #ffffff;
+    }
+    .kad-wa-btn-copy {
+      background: #ffffff;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+    .kad-wa-feedback {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #15803d;
+    }
   </style>
 </head>
 <body>
@@ -340,7 +402,7 @@
 <div class="top-bar">
   <div style="display:flex; gap:8px; flex-wrap:wrap;">
     <a href="index.html" class="btn btn-outline">← Option 1 (index.html — 1 500 F)</a>
-    <a href="index.html#paiement" class="btn btn-outline">💳 Page de paiement</a>
+    <a href="index.html?tab=paiement#paiement" class="btn btn-outline">💳 Page de paiement</a>
   </div>
   <div style="display:flex; gap:8px; flex-wrap:wrap;">
     <button type="button" class="btn btn-primary" onclick="sauvegarderManuellement()">💾 Enregistrer pour la prochaine fois</button>
@@ -390,7 +452,7 @@
           <option value="dp_domaine2">Envoyer vers → Domaine 2 (Pédagogie &amp; Gestion des classes)</option>
           <option value="dp_domaine3">Envoyer vers → Domaine 3 (Évaluation des acquis)</option>
           <option value="dp_domaine4">Envoyer vers → Domaine 4 (Recherche &amp; Portfolio)</option>
-          <option value="conclusion_generale">Envoyer vers → Conclusion partielle</option>
+          <option value="conclusion_generale">Envoyer vers → Conclusion</option>
           <option value="bibliographie">Envoyer vers → Bibliographie</option>
         </select>
         <button type="button" class="btn btn-success" onclick="transfererTexteOCR()">➕ Ajouter dans cette rubrique</button>
@@ -549,571 +611,675 @@
     <div id="opt2PayNowPanel">
       <div class="wave-banner">
         <p id="waveInstructionText">
-          Veuillez Payer D.Ly Cash 2.000F avec Wave en cliquant sur ce lien
-          <a class="wave-inline-link" href="https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/?amount=2000" target="_blank" rel="noopener noreferrer">
-            https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/?amount=2000
-          </a>. Ajoutez cet expéditeur à vos contacts pour rendre le lien cliquable.
+          Veuillez Payer D.Ly Cash 2.000F avec Wave pour l'Option 2 (Formation professionnelle à la conclusion) en cliquant sur ce lien
+          <a class="wave-inline-link" href="https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/?amount=2000" target="_blank" rel="noopener noreferrer">https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/?amount=2000</a>.
+          Ajoutez cet expéditeur à vos contacts pour rendre le lien cliquable.
         </p>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <a href="https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/?amount=2000" target="_blank" rel="noopener noreferrer" class="btn btn-wave">
-            💳 Payer 2 000 F avec Wave
+          <a class="btn btn-wave" href="https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/?amount=2000" target="_blank" rel="noopener noreferrer">
+            Payer 2 000 F sur Wave
           </a>
-          <button type="button" class="btn btn-outline" onclick="copierMessageWave()">
-            📋 Copier le message &amp; le lien
-          </button>
+          <button type="button" class="btn btn-outline" onclick="copierMessageWave2000()">📋 Copier le message Wave</button>
         </div>
       </div>
 
+      <!-- Vérification par capture d'écran + date + somme (2 000 F) -->
       <div class="verif-box" id="verifBox">
-        <div class="grid-3">
-          <div class="field" style="margin-bottom:0;">
-            <label for="recuFile">1. Capture d'écran du reçu *</label>
-            <input type="file" id="recuFile" accept="image/*" onchange="handleRecuChange(event)" />
-          </div>
-          <div class="field" style="margin-bottom:0;">
-            <label for="recuDate">2. Date figurant sur le reçu *</label>
-            <input type="date" id="recuDate" onchange="resetVerif()" />
-          </div>
-          <div class="field" style="margin-bottom:0;">
-            <label for="recuMontant">3. Somme envoyée (FCFA) *</label>
-            <input type="number" id="recuMontant" placeholder="2000" oninput="resetVerif()" />
-          </div>
-        </div>
+        <strong>Vérification du reçu (Option 2 — 2 000 FCFA) :</strong>
+        <p style="font-size:0.84rem; color:#4b5563; margin:4px 0 10px;">
+          Joignez la capture d'écran de votre reçu, puis renseignez la date et la somme (<strong>2000</strong>) pour débloquer l'aperçu et le téléchargement PDF de l'Option 2.
+        </p>
 
-        <img id="recuPreview" alt="Aperçu du reçu" />
-        <div id="recuOcrNote" style="font-size:0.8rem; color:var(--muted); margin-top:6px;"></div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="recuPhotoInput">1. Capture d'écran du reçu *</label>
+            <input type="file" id="recuPhotoInput" accept="image/*" onchange="handleRecuPhotoChange(event)" />
+            <img id="recuPreview" alt="Aperçu du reçu" />
+          </div>
 
-        <div class="grid-2" style="margin-top:12px; align-items:end;">
           <div>
-            <button type="button" class="btn btn-primary" onclick="verifierRecu()">✔ Vérifier capture, date et somme (2 000 F)</button>
-          </div>
-          <div class="field" style="margin-bottom:0;">
-            <label for="kadCodeInput">Code créateur (déblocage direct) :</label>
-            <div style="display:flex; gap:6px;">
-              <input type="password" id="kadCodeInput" placeholder="Mot d'activation" />
-              <button type="button" class="btn btn-accent" onclick="activerCodeCreateur()">Valider</button>
+            <div class="field">
+              <label for="recuDateInput">2. Date du reçu *</label>
+              <input type="date" id="recuDateInput" oninput="resetVerificationOnEdit()" onchange="resetVerificationOnEdit()" />
+            </div>
+            <div class="field">
+              <label for="recuMontantInput">3. Somme envoyée (2000) *</label>
+              <input type="number" id="recuMontantInput" placeholder="2000" min="0" step="1" oninput="resetVerificationOnEdit()" />
             </div>
           </div>
         </div>
 
-        <div id="verifStatus" class="verif-status ko">🔒 En attente : capture d'écran, date et somme de 2 000 FCFA à vérifier.</div>
+        <button type="button" class="btn btn-success" onclick="verifierRecu2000()">✔ Vérifier la capture, la date et la somme</button>
+
+        <div class="field" style="margin-top:12px; margin-bottom:0;">
+          <label for="codeCreateurInput">Ou mot d'activation créateur :</label>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <input type="password" id="codeCreateurInput" placeholder="Entrer le mot d'activation" style="flex:1; min-width:180px;" />
+            <button type="button" class="btn btn-primary" onclick="activerCodeCreateur()">Activer</button>
+            <button type="button" id="btnLockCreatorMode" class="btn btn-outline" style="display:none;" onclick="desactiverCodeCreateur()">Désactiver</button>
+          </div>
+        </div>
+
+        <div id="verifStatus" class="verif-status ko">En attente de la capture d'écran, de la date et de la somme (2 000 FCFA).</div>
       </div>
 
-      <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:10px;">
-        <button type="button" class="btn btn-accent" onclick="genererApercu()">👁️ Aperçu PDF Option 2</button>
-        <button type="button" id="btnExportPdf" class="btn btn-success" disabled onclick="exporterPDF()">📄 Télécharger le PDF Option 2</button>
-        <button type="button" id="btnDownloadDoc" class="btn btn-primary" disabled onclick="telechargerFichierDocument()">⬇️ Télécharger le dossier Option 2 (.html)</button>
+      <!-- Actions de téléchargement PDF de l'Option 2 -->
+      <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <button type="button" id="btnPreviewOpt2" class="btn btn-primary" disabled onclick="genererApercuOption2()">📄 Aperçu Option 2</button>
+        <button type="button" id="btnDownloadPdfOpt2" class="btn btn-success" disabled onclick="telechargerPdfOption2()">⬇ Télécharger PDF Option 2 (2 000 F)</button>
+      </div>
+
+      <!-- Envoi WhatsApp pour agencement et modifications -->
+      <div id="kadWhatsappAgencementBox" class="kad-wa-box">
+        <div class="kad-wa-title">
+          <span>💬 Agencement &amp; Modifications PDF</span>
+          <span class="kad-wa-num">0700873024</span>
+        </div>
+        <p class="kad-wa-msg">
+          Envoyez le PDF à ce numéro (0700873024) pour agencement et modifications selon votre inspiration.
+        </p>
+        <div class="kad-wa-actions">
+          <a
+            href="https://wa.me/2250700873024?text=Bonjour%2C%20je%20souhaite%20envoyer%20le%20PDF%20%C3%A0%20ce%20num%C3%A9ro%20(0700873024)%20pour%20agencement%20et%20modifications%20selon%20votre%20inspiration."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="kad-wa-btn kad-wa-btn-send"
+          >
+            <span>📲 Envoyer sur WhatsApp (0700873024)</span>
+          </a>
+          <button type="button" onclick="copierConsigneWhatsapp0700873024()" class="kad-wa-btn kad-wa-btn-copy">
+            <span>📋 Copier le message</span>
+          </button>
+          <span id="kadWaFeedback" class="kad-wa-feedback"></span>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- APERÇU DU DOCUMENT OPTION 2 -->
   <div id="documentPreviewWrapper" class="card">
-    <h2>Aperçu PDF — Option 2 (Formation professionnelle jusqu'à la conclusion)</h2>
+    <h2>Aperçu du Dossier Option 2 (Formation professionnelle à la conclusion)</h2>
+    <div style="margin-bottom:10px;">
+      <button type="button" class="btn btn-success" onclick="telechargerPdfOption2()">⬇ Télécharger le PDF Option 2</button>
+    </div>
     <div id="pdfContent"></div>
   </div>
 </div>
 
 <script>
-  const STORAGE_KEY_EXT = 'portfolio_cafop_option2_kad_v1';
-  const STORAGE_KEY_INDEX = 'portfolio_cafop_pro_opt1_pay_v1';
-  const WAVE_PAYMENT_URL_2000 = 'https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/?amount=2000';
-  const WAVE_PAYMENT_MESSAGE = `Veuillez Payer D.Ly Cash 2.000F avec Wave en cliquant sur ce lien ${WAVE_PAYMENT_URL_2000}. Ajoutez cet expéditeur à vos contacts pour rendre le lien cliquable.`;
-  const MONTANT_REQUIS_EXT = 2000;
+  const STORAGE_KEY = 'portfolio_cafop_pro_opt1_pay_v1';
   const CODE_CREATEUR = 'KAD';
+  const MONTANT_OPTION_2 = 2000;
+  const WAVE_2000_URL = 'https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/?amount=2000';
+  const WAVE_2000_MESSAGE = `Veuillez Payer D.Ly Cash 2.000F avec Wave en cliquant sur ce lien ${WAVE_2000_URL}. Ajoutez cet expéditeur à vos contacts pour rendre le lien cliquable.`;
 
   const FIELD_IDS = [
-    'nomPrenoms', 'cafopNom', 'anneeFormation', 'niveauParcours',
-    'intro_contexte', 'fp_theme', 'fp_hypotheses', 'fp_plan_action',
+    'nomPrenoms', 'cafopNom', 'anneeFormation', 'niveauParcours', 'intro_contexte',
+    'fp_theme', 'fp_hypotheses', 'fp_plan_action',
     'stage_ecole', 'stage_periode', 'stage_directeur', 'stage_maitre',
-    'stage_effectif_ecole', 'stage_effectif_classe', 'stage_immersion_dev',
-    'stage_tutelle_dev', 'stage_synthese', 'dp_domaine1', 'dp_domaine2',
-    'dp_domaine3', 'dp_domaine4', 'conclusion_generale', 'bibliographie'
+    'stage_effectif_ecole', 'stage_effectif_classe',
+    'stage_immersion_dev', 'stage_tutelle_dev', 'stage_synthese',
+    'dp_domaine1', 'dp_domaine2', 'dp_domaine3', 'dp_domaine4',
+    'conclusion_generale', 'bibliographie'
   ];
 
-  let recuCharge = false;
-  let recuDataUrl = '';
-  let paiementVerifie = false;
-  let modeDémoActif = false;
-  let choixPaiementOpt2 = ''; // 'now' | 'end' | ''
+  let isOption2Verified = false;
+  let isCreatorUnlocked = false;
+  let recuPhotoDataUrl = '';
+  let opt2PaymentChoice = ''; // 'now' | 'end' | ''
 
-  function setGlobalStatus(msg, isError = false) {
-    const el = document.getElementById('globalStatus');
-    el.style.color = isError ? '#b91c1c' : '#15803d';
-    el.textContent = msg;
-  }
-
-  function escapeHtml(str) {
-    return String(str || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  function paragraphsFromText(text, fallback = 'À compléter.') {
-    const clean = String(text || '').trim();
-    if (!clean) return `<p style="color:#555; font-style:italic;">${escapeHtml(fallback)}</p>`;
-    return clean
-      .split(/\n+/)
-      .map(line => line.trim())
-      .filter(Boolean)
-      .map(line => `<p>${escapeHtml(line)}</p>`)
-      .join('');
-  }
-
-  function syncBundleWithIndex(includeOpt2) {
+  function lireEtatPartage() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY_INDEX);
-      if (raw) {
-        const idxState = JSON.parse(raw);
-        idxState.opt2SelectedForBundle = Boolean(includeOpt2);
-        idxState.activeTab = 'paiement';
-        localStorage.setItem(STORAGE_KEY_INDEX, JSON.stringify(idxState));
-      }
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
     } catch (e) {
-      // Ignorer si indisponible
+      return {};
     }
   }
 
-  function mettreAJourAffichageChoixOpt2() {
+  function ecrireEtatPartage(patch) {
+    try {
+      const current = lireEtatPartage();
+      const next = {
+        ...current,
+        ...patch,
+        extOption2: {
+          ...(current.extOption2 || {}),
+          ...(patch.extOption2 || {})
+        }
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function afficherMessageGlobal(msg, isErr = false) {
+    const el = document.getElementById('globalStatus');
+    el.textContent = msg;
+    el.style.color = isErr ? '#b91c1c' : '#15803d';
+  }
+
+  function copierMessageWave2000() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(WAVE_2000_MESSAGE).then(() => {
+        afficherMessageGlobal('Message et lien Wave 2 000 F copiés.');
+      }).catch(() => {
+        afficherMessageGlobal('Lien Wave 2 000 F : ' + WAVE_2000_URL);
+      });
+    } else {
+      afficherMessageGlobal('Lien Wave 2 000 F : ' + WAVE_2000_URL);
+    }
+  }
+
+  function copierConsigneWhatsapp0700873024() {
+    const texte = "Envoyez le PDF à ce numéro (0700873024) pour agencement et modifications selon votre inspiration.";
+    const fb = document.getElementById('kadWaFeedback');
+    const afficherConfirmation = () => {
+      if (fb) {
+        fb.textContent = "✔ Copié : 0700873024";
+        setTimeout(() => { fb.textContent = ""; }, 3000);
+      }
+    };
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(texte).then(afficherConfirmation).catch(() => {
+        const tmp = document.createElement('input');
+        tmp.value = texte;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+        afficherConfirmation();
+      });
+    } else {
+      const tmp = document.createElement('input');
+      tmp.value = texte;
+      document.body.appendChild(tmp);
+      tmp.select();
+      document.execCommand('copy');
+      document.body.removeChild(tmp);
+      afficherConfirmation();
+    }
+  }
+
+  function collecterChampsOption2() {
+    const data = {};
+    FIELD_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      data[id] = el ? el.value : '';
+    });
+    return data;
+  }
+
+  function appliquerChampsOption2(data) {
+    FIELD_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && typeof data[id] === 'string') {
+        el.value = data[id];
+      }
+    });
+  }
+
+  function sauvegarderManuellement() {
+    const saved = ecrireEtatPartage({
+      opt2SelectedForBundle: opt2PaymentChoice === 'end' ? true : lireEtatPartage().opt2SelectedForBundle,
+      extOption2: {
+        choice: opt2PaymentChoice,
+        fields: collecterChampsOption2(),
+        recuDate: document.getElementById('recuDateInput').value || '',
+        recuMontant: document.getElementById('recuMontantInput').value || '',
+        recuPhotoDataUrl: recuPhotoDataUrl || '',
+        isOption2Verified: isOption2Verified
+      }
+    });
+    if (saved) {
+      afficherMessageGlobal('Enregistré pour la prochaine fois.');
+    } else {
+      afficherMessageGlobal('Impossible d’enregistrer localement (espace insuffisant).', true);
+    }
+  }
+
+  function chargerBrouillon() {
+    const st = lireEtatPartage();
+    const ext = st.extOption2 || {};
+    if (ext.fields) {
+      appliquerChampsOption2(ext.fields);
+    }
+    if (ext.recuDate) {
+      document.getElementById('recuDateInput').value = ext.recuDate;
+    }
+    if (ext.recuMontant) {
+      document.getElementById('recuMontantInput').value = ext.recuMontant;
+    }
+    if (ext.recuPhotoDataUrl) {
+      recuPhotoDataUrl = ext.recuPhotoDataUrl;
+      const img = document.getElementById('recuPreview');
+      img.src = recuPhotoDataUrl;
+      img.style.display = 'block';
+    }
+    if (ext.choice === 'now' || ext.choice === 'end') {
+      opt2PaymentChoice = ext.choice;
+      majBoutonsChoixOption2();
+      document.getElementById('opt2PayNowPanel').style.display = ext.choice === 'now' ? 'block' : 'none';
+    }
+    if (st.isDemoMode) {
+      isCreatorUnlocked = true;
+    }
+    if (ext.isOption2Verified) {
+      isOption2Verified = true;
+    }
+    majEtatAccesOption2();
+    afficherMessageGlobal('Brouillon chargé.');
+  }
+
+  function viderTout() {
+    if (!confirm('Voulez-vous vraiment vider tous les champs de l’Option 2 ?')) return;
+    FIELD_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.value = id === 'anneeFormation' ? '2026-2027' : '';
+    });
+    document.getElementById('ocrResultText').value = '';
+    document.getElementById('ocrPreview').style.display = 'none';
+    document.getElementById('ocrStatus').textContent = '';
+    document.getElementById('recuPhotoInput').value = '';
+    document.getElementById('recuDateInput').value = '';
+    document.getElementById('recuMontantInput').value = '';
+    document.getElementById('recuPreview').style.display = 'none';
+    document.getElementById('documentPreviewWrapper').style.display = 'none';
+    recuPhotoDataUrl = '';
+    isOption2Verified = false;
+    opt2PaymentChoice = '';
+    majBoutonsChoixOption2();
+    document.getElementById('opt2PayNowPanel').style.display = 'none';
+    ecrireEtatPartage({
+      opt2SelectedForBundle: false,
+      extOption2: {
+        choice: '',
+        fields: collecterChampsOption2(),
+        recuDate: '',
+        recuMontant: '',
+        recuPhotoDataUrl: '',
+        isOption2Verified: false
+      }
+    });
+    majEtatAccesOption2();
+    afficherMessageGlobal('Tous les champs de l’Option 2 ont été vidés.');
+  }
+
+  function majBoutonsChoixOption2() {
     const btnNow = document.getElementById('btnChoosePayNow2000');
     const btnEnd = document.getElementById('btnChoosePayEnd2000');
-    const panel = document.getElementById('opt2PayNowPanel');
-
-    btnNow.className = choixPaiementOpt2 === 'now' ? 'choice-btn active-now' : 'choice-btn';
-    btnEnd.className = choixPaiementOpt2 === 'end' ? 'choice-btn active-end' : 'choice-btn';
-
-    if (choixPaiementOpt2 === 'now') {
-      panel.style.display = 'block';
-    } else {
-      panel.style.display = 'none';
-    }
+    btnNow.className = 'choice-btn' + (opt2PaymentChoice === 'now' ? ' active-now' : '');
+    btnEnd.className = 'choice-btn' + (opt2PaymentChoice === 'end' ? ' active-end' : '');
   }
 
   function choisirPaiementOption2(mode) {
-    choixPaiementOpt2 = mode;
+    opt2PaymentChoice = mode;
+    majBoutonsChoixOption2();
+
     if (mode === 'now') {
-      mettreAJourAffichageChoixOpt2();
-      sauvegarderManuellement();
+      document.getElementById('opt2PayNowPanel').style.display = 'block';
+      ecrireEtatPartage({
+        extOption2: {
+          choice: 'now',
+          fields: collecterChampsOption2()
+        }
+      });
       document.getElementById('opt2PayNowPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      setGlobalStatus('Option 2 (2 000 F) : lien Wave, vérification et téléchargement PDF affichés.');
+      afficherMessageGlobal('Option 2 (2 000 F) : lien Wave, vérification et PDF Option 2 affichés.');
+    } else if (mode === 'end') {
+      ecrireEtatPartage({
+        activeTab: 'paiement',
+        opt2SelectedForBundle: true,
+        extOption2: {
+          choice: 'end',
+          fields: collecterChampsOption2()
+        }
+      });
+      window.location.href = 'index.html?tab=paiement#paiement';
+    }
+  }
+
+  function handleRecuPhotoChange(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      recuPhotoDataUrl = e.target.result;
+      const img = document.getElementById('recuPreview');
+      img.src = recuPhotoDataUrl;
+      img.style.display = 'block';
+      resetVerificationOnEdit();
+      afficherMessageGlobal('Capture d’écran du reçu jointe : renseignez la date et la somme (2000).');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function resetVerificationOnEdit() {
+    isOption2Verified = false;
+    majEtatAccesOption2();
+  }
+
+  function verifierRecu2000() {
+    const dateVal = (document.getElementById('recuDateInput').value || '').trim();
+    const montantVal = parseInt(document.getElementById('recuMontantInput').value, 10);
+
+    if (!recuPhotoDataUrl) {
+      isOption2Verified = false;
+      majEtatAccesOption2();
+      afficherMessageGlobal('Joignez la capture d’écran du reçu avant de vérifier.', true);
+      return;
+    }
+    if (!dateVal) {
+      isOption2Verified = false;
+      majEtatAccesOption2();
+      afficherMessageGlobal('Indiquez la date figurant sur le reçu.', true);
+      return;
+    }
+    if (isNaN(montantVal) || montantVal !== MONTANT_OPTION_2) {
+      isOption2Verified = false;
+      majEtatAccesOption2();
+      afficherMessageGlobal('La somme envoyée doit être exactement de 2000 FCFA.', true);
+      return;
+    }
+
+    isOption2Verified = true;
+    ecrireEtatPartage({
+      extOption2: {
+        choice: 'now',
+        fields: collecterChampsOption2(),
+        recuDate: dateVal,
+        recuMontant: String(montantVal),
+        recuPhotoDataUrl: recuPhotoDataUrl,
+        isOption2Verified: true
+      }
+    });
+    majEtatAccesOption2();
+    afficherMessageGlobal('Reçu Option 2 (2 000 F) vérifié : aperçu et PDF Option 2 débloqués.');
+  }
+
+  function activerCodeCreateur() {
+    const typed = (document.getElementById('codeCreateurInput').value || '').trim().toUpperCase();
+    if (typed === CODE_CREATEUR) {
+      isCreatorUnlocked = true;
+      document.getElementById('codeCreateurInput').value = '';
+      ecrireEtatPartage({ isDemoMode: true });
+      majEtatAccesOption2();
+      afficherMessageGlobal('Mode Créateur activé : aperçu et PDF Option 2 débloqués.');
     } else {
-      syncBundleWithIndex(true);
-      sauvegarderManuellement();
-      window.location.href = 'index.html#paiement';
+      afficherMessageGlobal('Mot d’activation incorrect.', true);
     }
   }
 
-  function copierMessageWave() {
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      navigator.clipboard.writeText(WAVE_PAYMENT_MESSAGE)
-        .then(() => setGlobalStatus('Message et lien Wave (2 000 F) copiés.'))
-        .catch(() => fallbackCopy(WAVE_PAYMENT_MESSAGE));
+  function desactiverCodeCreateur() {
+    isCreatorUnlocked = false;
+    ecrireEtatPartage({ isDemoMode: false });
+    majEtatAccesOption2();
+    afficherMessageGlobal('Mode Créateur désactivé.');
+  }
+
+  function majEtatAccesOption2() {
+    const unlocked = Boolean(isOption2Verified || isCreatorUnlocked);
+    const btnPrev = document.getElementById('btnPreviewOpt2');
+    const btnDl = document.getElementById('btnDownloadPdfOpt2');
+    const btnLock = document.getElementById('btnLockCreatorMode');
+    const box = document.getElementById('verifBox');
+    const statusEl = document.getElementById('verifStatus');
+
+    btnPrev.disabled = !unlocked;
+    btnDl.disabled = !unlocked;
+    btnLock.style.display = isCreatorUnlocked ? 'inline-flex' : 'none';
+
+    if (unlocked) {
+      box.className = 'verif-box verified';
+      statusEl.className = 'verif-status ok';
+      statusEl.textContent = isCreatorUnlocked
+        ? '✔ Mode Créateur actif — Aperçu et téléchargement PDF Option 2 débloqués.'
+        : '✔ Reçu vérifié (2 000 FCFA) — Aperçu et téléchargement PDF Option 2 débloqués.';
     } else {
-      fallbackCopy(WAVE_PAYMENT_MESSAGE);
+      box.className = 'verif-box';
+      statusEl.className = 'verif-status ko';
+      statusEl.textContent = 'En attente de la capture d\'écran, de la date et de la somme (2 000 FCFA).';
+      document.getElementById('documentPreviewWrapper').style.display = 'none';
     }
   }
 
-  function fallbackCopy(text) {
-    const tmp = document.createElement('input');
-    tmp.value = text;
-    document.body.appendChild(tmp);
-    tmp.select();
-    try {
-      document.execCommand('copy');
-      setGlobalStatus('Message et lien Wave (2 000 F) copiés.');
-    } catch (e) {
-      setGlobalStatus('Copie manuelle requise.', true);
-    }
-    document.body.removeChild(tmp);
-  }
-
-  function traiterPhoto(event) {
+  async function traiterPhoto(event) {
     const file = event.target.files && event.target.files[0];
     if (!file) return;
 
     const preview = document.getElementById('ocrPreview');
     const progressWrap = document.getElementById('ocrProgressWrap');
     const progressBar = document.getElementById('ocrProgressBar');
-    const statusEl = document.getElementById('ocrStatus');
+    const status = document.getElementById('ocrStatus');
 
     const reader = new FileReader();
-    reader.onload = async function (e) {
+    reader.onload = (e) => {
       preview.src = e.target.result;
-      preview.style.display = 'inline-block';
-      progressWrap.style.display = 'block';
-      progressBar.style.width = '10%';
-      statusEl.textContent = 'Lecture du texte sur la photo en cours...';
-
-      try {
-        const worker = await Tesseract.createWorker('fra', 1, {
-          logger: (m) => {
-            if (m.status === 'recognizing text' && typeof m.progress === 'number') {
-              progressBar.style.width = `${Math.min(100, Math.round(m.progress * 100))}%`;
-            }
-          }
-        });
-        const { data } = await worker.recognize(e.target.result);
-        await worker.terminate();
-
-        const cleaned = (data && data.text ? data.text : '')
-          .split(/\r?\n/)
-          .map(l => l.trim())
-          .filter(l => l && /[A-Za-zÀ-ÖØ-öø-ÿ0-9]/.test(l))
-          .join('\n');
-
-        document.getElementById('ocrResultText').value = cleaned;
-        progressBar.style.width = '100%';
-        statusEl.textContent = 'Texte extrait. Vérifiez et cliquez sur « Ajouter dans cette rubrique ».';
-      } catch (err) {
-        statusEl.textContent = 'OCR indisponible sur cette image : vous pouvez saisir le texte manuellement.';
-      }
+      preview.style.display = 'block';
     };
     reader.readAsDataURL(file);
+
+    progressWrap.style.display = 'block';
+    progressBar.style.width = '10%';
+    status.textContent = 'Lecture de l’image en cours (OCR)...';
+
+    try {
+      const worker = await Tesseract.createWorker('fra', 1, {
+        logger: (m) => {
+          if (m.status === 'recognizing text' && typeof m.progress === 'number') {
+            progressBar.style.width = Math.round(m.progress * 100) + '%';
+            status.textContent = `Reconnaissance du texte : ${Math.round(m.progress * 100)}%`;
+          }
+        }
+      });
+      const ret = await worker.recognize(file);
+      await worker.terminate();
+
+      const texte = (ret.data.text || '').trim();
+      document.getElementById('ocrResultText').value = texte;
+      progressBar.style.width = '100%';
+      status.textContent = texte
+        ? 'Texte extrait avec succès. Vérifiez puis cliquez sur « Ajouter dans cette rubrique ».'
+        : 'Aucun texte détecté. Essayez avec une photo plus nette et bien éclairée.';
+    } catch (err) {
+      console.error(err);
+      status.textContent = 'Erreur lors de la lecture de la photo. Vous pouvez saisir ou coller le texte manuellement.';
+    }
   }
 
   function transfererTexteOCR() {
-    const text = document.getElementById('ocrResultText').value.trim();
+    const texte = document.getElementById('ocrResultText').value.trim();
     const targetId = document.getElementById('targetFieldSelect').value;
     const targetEl = document.getElementById(targetId);
 
-    if (!text) {
-      setGlobalStatus('Aucun texte à ajouter depuis la zone OCR.', true);
+    if (!texte) {
+      afficherMessageGlobal('Aucun texte à transférer.', true);
       return;
     }
     if (!targetEl) return;
 
-    targetEl.value = targetEl.value.trim() ? `${targetEl.value.trim()}\n\n${text}` : text;
-    sauvegarderManuellement();
-    setGlobalStatus('Texte ajouté à la rubrique sélectionnée et enregistré.');
-  }
-
-  function handleRecuChange(event) {
-    const file = event.target.files && event.target.files[0];
-    const preview = document.getElementById('recuPreview');
-    const ocrNote = document.getElementById('recuOcrNote');
-
-    if (!file) {
-      recuCharge = false;
-      recuDataUrl = '';
-      preview.style.display = 'none';
-      ocrNote.textContent = '';
-      resetVerif();
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = async function (e) {
-      recuDataUrl = e.target.result;
-      recuCharge = true;
-      preview.src = recuDataUrl;
-      preview.style.display = 'inline-block';
-      ocrNote.textContent = 'Lecture de la date et de la somme sur la capture en cours...';
-      resetVerif();
-
-      if (window.Tesseract && typeof window.Tesseract.recognize === 'function') {
-        try {
-          const res = await window.Tesseract.recognize(recuDataUrl, 'fra');
-          const txt = (res && res.data && res.data.text) || '';
-          const found2000 = /2\s*[.,\s]?\s*000/.test(txt);
-          const foundDate = /(\d{2}[\/\-]\d{2}[\/\-]\d{4}|\d{4}[\/\-]\d{2}[\/\-]\d{2})/.test(txt);
-          ocrNote.textContent =
-            `Analyse capture : ${foundDate ? 'date détectée' : 'vérifiez la date'} • ${found2000 ? 'montant 2 000 F détecté' : 'vérifiez la somme 2 000 F'}.`;
-        } catch (err) {
-          ocrNote.textContent = 'Capture jointe : renseignez la date et la somme (2000) puis cliquez sur Vérifier.';
-        }
-      } else {
-        ocrNote.textContent = 'Capture jointe : renseignez la date et la somme (2000) puis cliquez sur Vérifier.';
-      }
-    };
-    reader.readAsDataURL(file);
-  }
-
-  function debloquerBoutonsPdfOpt2(message) {
-    const box = document.getElementById('verifBox');
-    const status = document.getElementById('verifStatus');
-    const btnPdf = document.getElementById('btnExportPdf');
-    const btnDoc = document.getElementById('btnDownloadDoc');
-
-    box.classList.add('verified');
-    status.className = 'verif-status ok';
-    status.textContent = message;
-    btnPdf.disabled = false;
-    btnDoc.disabled = false;
-  }
-
-  function resetVerif() {
-    if (modeDémoActif) {
-      debloquerBoutonsPdfOpt2('✅ Mode créateur actif : téléchargement PDF Option 2 débloqué.');
-      return;
-    }
-    paiementVerifie = false;
-    const box = document.getElementById('verifBox');
-    const status = document.getElementById('verifStatus');
-    const btnPdf = document.getElementById('btnExportPdf');
-    const btnDoc = document.getElementById('btnDownloadDoc');
-
-    box.classList.remove('verified');
-    status.className = 'verif-status ko';
-    status.textContent = "🔒 En attente : capture d'écran, date et somme de 2 000 FCFA à vérifier.";
-    btnPdf.disabled = true;
-    btnDoc.disabled = true;
-  }
-
-  function verifierRecu() {
-    if (modeDémoActif) {
-      paiementVerifie = true;
-      debloquerBoutonsPdfOpt2('✅ Mode créateur actif : PDF Option 2 débloqué.');
-      return true;
-    }
-
-    const dateVal = document.getElementById('recuDate').value.trim();
-    const montantVal = parseInt(document.getElementById('recuMontant').value, 10);
-    const status = document.getElementById('verifStatus');
-
-    if (!recuCharge) {
-      resetVerif();
-      status.textContent = "❌ Veuillez joindre la capture d'écran du reçu.";
-      return false;
-    }
-    if (!dateVal) {
-      resetVerif();
-      status.textContent = "❌ Veuillez indiquer la date figurant sur le reçu.";
-      return false;
-    }
-    if (isNaN(montantVal) || montantVal !== MONTANT_REQUIS_EXT) {
-      resetVerif();
-      status.textContent = `❌ Somme envoyée (${isNaN(montantVal) ? 'non saisie' : montantVal + ' F'}) différente de 2 000 FCFA.`;
-      return false;
-    }
-
-    paiementVerifie = true;
-    debloquerBoutonsPdfOpt2(`✅ Vérifié : capture jointe, date (${dateVal}) et somme (2 000 FCFA) validées.`);
-    return true;
-  }
-
-  function activerCodeCreateur() {
-    const val = (document.getElementById('kadCodeInput').value || '').trim().toUpperCase();
-    if (val === CODE_CREATEUR) {
-      modeDémoActif = true;
-      paiementVerifie = true;
-      document.getElementById('kadCodeInput').value = '';
-      debloquerBoutonsPdfOpt2('✅ Mode créateur (KAD) activé : téléchargement PDF Option 2 débloqué.');
-      setGlobalStatus('Mode créateur activé pour l’Option 2.');
+    if (targetEl.tagName === 'INPUT') {
+      targetEl.value = targetEl.value ? `${targetEl.value} ${texte}` : texte;
     } else {
-      setGlobalStatus('Code créateur incorrect.', true);
+      targetEl.value = targetEl.value ? `${targetEl.value}\n\n${texte}` : texte;
     }
+    afficherMessageGlobal('Texte ajouté dans la rubrique sélectionnée.');
   }
 
-  function buildOption2DocumentHtml() {
-    const v = {};
-    FIELD_IDS.forEach(id => {
-      const el = document.getElementById(id);
-      v[id] = el ? el.value : '';
-    });
+  function val(id) {
+    const el = document.getElementById(id);
+    return el ? el.value.trim() : '';
+  }
+
+  function esc(str) {
+    return (str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function fmtParagraphes(text) {
+    if (!text) return '<p><em>Non renseigné.</em></p>';
+    return text
+      .split(/\n{2,}|\n/)
+      .map((p) => p.trim())
+      .filter(Boolean)
+      .map((p) => `<p>${esc(p)}</p>`)
+      .join('');
+  }
+
+  function construireHtmlOption2() {
+    const nom = val('nomPrenoms') || 'Élève-Maître';
+    const cafop = val('cafopNom') || 'CAFOP';
+    const annee = val('anneeFormation') || '2026-2027';
+    const niveau = val('niveauParcours') || 'Formation professionnelle';
 
     return `
-      <h1>OPTION 2 — FORMATION PROFESSIONNELLE JUSQU'À LA CONCLUSION</h1>
-      <p style="text-align:center;">
-        <strong>${escapeHtml(v.cafopNom || 'CAFOP SUPÉRIEUR')}</strong> — Année : <strong>${escapeHtml(v.anneeFormation || '2026-2027')}</strong>
-      </p>
-      <p><strong>Élève-maître :</strong> ${escapeHtml(v.nomPrenoms || 'Non renseigné')} — <strong>Parcours :</strong> ${escapeHtml(v.niveauParcours || 'Option 2')}</p>
+      <h1>OPTION 2 — FORMATION PROFESSIONNELLE À LA CONCLUSION</h1>
+      <p style="text-align:center;"><strong>${esc(nom)}</strong> — ${esc(cafop)} — Année : ${esc(annee)} — ${esc(niveau)}</p>
 
-      <h2>Introduction</h2>
-      ${paragraphsFromText(v.intro_contexte)}
+      <h2>I. Introduction</h2>
+      ${fmtParagraphes(val('intro_contexte'))}
 
-      <h2>Formation professionnelle</h2>
-      <h3>Aspects théoriques (Recherche-action)</h3>
-      <p><strong>Thème et problématique :</strong></p>
-      ${paragraphsFromText(v.fp_theme)}
-      <p><strong>Hypothèses et stratégies de collecte :</strong></p>
-      ${paragraphsFromText(v.fp_hypotheses)}
+      <h2>II. Formation Professionnelle</h2>
+      <h3>1. Aspects Théoriques (Recherche-Action)</h3>
+      <p><strong>Thème de recherche &amp; Problématique :</strong></p>
+      ${fmtParagraphes(val('fp_theme'))}
+      <p><strong>Hypothèses &amp; Stratégies de collecte :</strong></p>
+      ${fmtParagraphes(val('fp_hypotheses'))}
       <p><strong>Plan d'action :</strong></p>
-      ${paragraphsFromText(v.fp_plan_action)}
+      ${fmtParagraphes(val('fp_plan_action'))}
 
-      <h3>Aspects pratiques (Stages)</h3>
+      <h3>2. Aspects Pratiques — Informations Générales &amp; Stages</h3>
       <table>
         <tr>
           <th>IEPP &amp; École d'accueil</th>
-          <td>${escapeHtml(v.stage_ecole)}</td>
-          <th>Période</th>
-          <td>${escapeHtml(v.stage_periode)}</td>
+          <td>${esc(val('stage_ecole')) || '—'}</td>
+          <th>Période du stage</th>
+          <td>${esc(val('stage_periode')) || '—'}</td>
         </tr>
         <tr>
           <th>Directeur(trice)</th>
-          <td>${escapeHtml(v.stage_directeur)}</td>
+          <td>${esc(val('stage_directeur')) || '—'}</td>
           <th>Maître(sse) &amp; Classe</th>
-          <td>${escapeHtml(v.stage_maitre)}</td>
+          <td>${esc(val('stage_maitre')) || '—'}</td>
         </tr>
         <tr>
-          <th>Effectif école</th>
-          <td>${escapeHtml(v.stage_effectif_ecole)}</td>
-          <th>Effectif classe</th>
-          <td>${escapeHtml(v.stage_effectif_classe)}</td>
+          <th>Effectif École</th>
+          <td>${esc(val('stage_effectif_ecole')) || '—'}</td>
+          <th>Effectif Classe</th>
+          <td>${esc(val('stage_effectif_classe')) || '—'}</td>
         </tr>
       </table>
 
-      <p><strong>Stage d'immersion :</strong></p>
-      ${paragraphsFromText(v.stage_immersion_dev)}
-
-      <p><strong>Stage en tutelle :</strong></p>
-      ${paragraphsFromText(v.stage_tutelle_dev)}
-
+      <p><strong>Stage d'Immersion :</strong></p>
+      ${fmtParagraphes(val('stage_immersion_dev'))}
+      <p><strong>Stage en Tutelle :</strong></p>
+      ${fmtParagraphes(val('stage_tutelle_dev'))}
       <p><strong>Synthèse des stages :</strong></p>
-      ${paragraphsFromText(v.stage_synthese)}
+      ${fmtParagraphes(val('stage_synthese'))}
 
       <div class="page-break"></div>
-      <h2>Développement personnel</h2>
-      <h3>Domaine 1 : Valeurs, éthique et déontologie</h3>
-      ${paragraphsFromText(v.dp_domaine1)}
+      <h2>III. Développement Personnel</h2>
+      <h3>Domaine 1 : Valeurs, Éthique et Déontologie</h3>
+      ${fmtParagraphes(val('dp_domaine1'))}
+      <h3>Domaine 2 : Pédagogie et Gestion des Classes</h3>
+      ${fmtParagraphes(val('dp_domaine2'))}
+      <h3>Domaine 3 : Évaluation des Acquis</h3>
+      ${fmtParagraphes(val('dp_domaine3'))}
+      <h3>Domaine 4 : Développement Personnel et Professionnel</h3>
+      ${fmtParagraphes(val('dp_domaine4'))}
 
-      <h3>Domaine 2 : Pédagogie et gestion des classes</h3>
-      ${paragraphsFromText(v.dp_domaine2)}
-
-      <h3>Domaine 3 : Évaluation des acquis</h3>
-      ${paragraphsFromText(v.dp_domaine3)}
-
-      <h3>Domaine 4 : Développement personnel et professionnel</h3>
-      ${paragraphsFromText(v.dp_domaine4)}
-
-      <h2>Conclusion</h2>
-      ${paragraphsFromText(v.conclusion_generale)}
-
+      <h2>IV. Conclusion &amp; Bibliographie</h2>
+      <h3>Conclusion</h3>
+      ${fmtParagraphes(val('conclusion_generale'))}
       <h3>Bibliographie</h3>
-      ${paragraphsFromText(v.bibliographie)}
+      ${fmtParagraphes(val('bibliographie'))}
     `;
   }
 
-  function genererApercu() {
-    document.getElementById('pdfContent').innerHTML = buildOption2DocumentHtml();
-    document.getElementById('documentPreviewWrapper').style.display = 'block';
-    document.getElementById('documentPreviewWrapper').scrollIntoView({ behavior: 'smooth' });
+  function genererApercuOption2() {
+    if (!isOption2Verified && !isCreatorUnlocked) {
+      afficherMessageGlobal('Vérifiez la capture d’écran, la date et la somme (2000) ou entrez le mot d’activation créateur.', true);
+      return;
+    }
+    document.getElementById('pdfContent').innerHTML = construireHtmlOption2();
+    const wrap = document.getElementById('documentPreviewWrapper');
+    wrap.style.display = 'block';
+    wrap.scrollIntoView({ behavior: 'smooth' });
   }
 
-  function exporterPDF() {
-    if (!verifierRecu()) return;
-    genererApercu();
-    const element = document.getElementById('pdfContent');
-    const nom = (document.getElementById('nomPrenoms').value || 'Option2_Formation_Conclusion').trim().replace(/[^a-zA-Z0-9_-]+/g, '_');
+  function telechargerPdfOption2() {
+    if (!isOption2Verified && !isCreatorUnlocked) {
+      afficherMessageGlobal('Vérifiez la capture d’écran, la date et la somme (2000) ou entrez le mot d’activation créateur pour télécharger le PDF.', true);
+      return;
+    }
+    const contentHtml = construireHtmlOption2();
+    const container = document.getElementById('pdfContent');
+    container.innerHTML = contentHtml;
+    document.getElementById('documentPreviewWrapper').style.display = 'block';
+
+    const nomFichier = (val('nomPrenoms') || 'Portfolio_Option2')
+      .replace(/[^a-zA-Z0-9_-]+/g, '_') + '_Option2_2000F.pdf';
 
     if (typeof html2pdf === 'function') {
       html2pdf()
         .set({
           margin: [15, 15, 15, 15],
-          filename: `${nom}_Option2_Formation_Conclusion.pdf`,
-          image: { type: 'jpeg', quality: 0.96 },
+          filename: nomFichier,
+          image: { type: 'jpeg', quality: 0.98 },
           html2canvas: { scale: 2, useCORS: true },
           jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
         })
-        .from(element)
-        .save();
+        .from(container)
+        .save()
+        .then(() => {
+          afficherMessageGlobal('PDF de l’Option 2 téléchargé.');
+        })
+        .catch(() => {
+          window.print();
+        });
     } else {
       window.print();
     }
   }
 
-  function telechargerFichierDocument() {
-    if (!verifierRecu()) return;
-    const nom = (document.getElementById('nomPrenoms').value || 'Option2_Formation_Conclusion').trim().replace(/[^a-zA-Z0-9_-]+/g, '_');
-    const html = `<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <title>${escapeHtml(nom)} — Option 2</title>
-  <style>
-    @page { size: A4 portrait; margin: 25mm; }
-    body { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.5; color: #000; max-width: 210mm; margin: 0 auto; padding: 20px; }
-    h1 { font-size: 14pt; text-align: center; border-bottom: 1px solid #000; padding-bottom: 6px; text-transform: uppercase; }
-    h2 { font-size: 13pt; margin-top: 14pt; text-transform: uppercase; }
-    h3 { font-size: 12pt; margin-top: 10pt; text-transform: uppercase; }
-    p { text-align: justify; margin: 0 0 8pt; }
-    table { width: 100%; border-collapse: collapse; margin: 10pt 0; font-size: 11pt; }
-    th, td { border: 1px solid #000; padding: 6px 8px; text-align: left; }
-    .page-break { page-break-before: always; break-before: page; }
-  </style>
-</head>
-<body>
-  ${buildOption2DocumentHtml()}
-</body>
-</html>`;
-    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${nom}_Option2_Formation_Conclusion.html`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 4000);
-    setGlobalStatus('Dossier Option 2 téléchargé.');
-  }
-
-  function sauvegarderManuellement() {
-    const fields = {};
-    FIELD_IDS.forEach(id => {
-      const el = document.getElementById(id);
-      if (el) fields[id] = el.value;
-    });
-    const payload = {
-      fields,
-      choixPaiementOpt2,
-      recuDate: document.getElementById('recuDate').value || '',
-      recuMontant: document.getElementById('recuMontant').value || ''
-    };
-    localStorage.setItem(STORAGE_KEY_EXT, JSON.stringify(payload));
-    setGlobalStatus('Enregistré pour la prochaine fois.');
-  }
-
-  function chargerBrouillon() {
-    const raw = localStorage.getItem(STORAGE_KEY_EXT);
-    if (!raw) return;
-    try {
-      const parsed = JSON.parse(raw);
-      const fields = parsed.fields || parsed;
-      FIELD_IDS.forEach(id => {
-        const el = document.getElementById(id);
-        if (el && typeof fields[id] === 'string') {
-          el.value = fields[id];
-        }
-      });
-      if (['now', 'end'].includes(parsed.choixPaiementOpt2)) {
-        choixPaiementOpt2 = parsed.choixPaiementOpt2;
-      }
-      if (parsed.recuDate) document.getElementById('recuDate').value = parsed.recuDate;
-      if (parsed.recuMontant) document.getElementById('recuMontant').value = parsed.recuMontant;
-      mettreAJourAffichageChoixOpt2();
-      setGlobalStatus('Brouillon chargé.');
-    } catch (e) {
-      setGlobalStatus('Impossible de charger le brouillon.', true);
-    }
-  }
-
-  function viderTout() {
-    FIELD_IDS.forEach(id => {
-      const el = document.getElementById(id);
-      if (el && id !== 'anneeFormation') el.value = '';
-    });
-    choixPaiementOpt2 = '';
-    paiementVerifie = false;
-    recuCharge = false;
-    recuDataUrl = '';
-    document.getElementById('recuDate').value = '';
-    document.getElementById('recuMontant').value = '';
-    document.getElementById('recuFile').value = '';
-    document.getElementById('recuPreview').style.display = 'none';
-    document.getElementById('recuOcrNote').textContent = '';
-    localStorage.removeItem(STORAGE_KEY_EXT);
-    document.getElementById('documentPreviewWrapper').style.display = 'none';
-    mettreAJourAffichageChoixOpt2();
-    resetVerif();
-    setGlobalStatus('Tous les champs ont été réinitialisés.');
-  }
-
   window.addEventListener('DOMContentLoaded', () => {
-    chargerBrouillon();
-    mettreAJourAffichageChoixOpt2();
+    const st = lireEtatPartage();
+    const ext = st.extOption2 || {};
+    if (ext.fields) {
+      appliquerChampsOption2(ext.fields);
+    }
+    if (ext.recuDate) {
+      document.getElementById('recuDateInput').value = ext.recuDate;
+    }
+    if (ext.recuMontant) {
+      document.getElementById('recuMontantInput').value = ext.recuMontant;
+    }
+    if (ext.recuPhotoDataUrl) {
+      recuPhotoDataUrl = ext.recuPhotoDataUrl;
+      const img = document.getElementById('recuPreview');
+      img.src = recuPhotoDataUrl;
+      img.style.display = 'block';
+    }
+    if (ext.choice === 'now' || ext.choice === 'end') {
+      opt2PaymentChoice = ext.choice;
+      majBoutonsChoixOption2();
+      document.getElementById('opt2PayNowPanel').style.display = ext.choice === 'now' ? 'block' : 'none';
+    }
+    if (st.isDemoMode) {
+      isCreatorUnlocked = true;
+    }
+    if (ext.isOption2Verified) {
+      isOption2Verified = true;
+    }
+    majEtatAccesOption2();
   });
 </script>
+
 </body>
 </html>
