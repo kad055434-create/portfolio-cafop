@@ -289,14 +289,14 @@
         </div>
 
         <div class="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-          <span>📸 <strong>Tarifs :</strong> Avant-propos, Remerciements &amp; Rapports de stage = <strong>1 500 F</strong> • Formation pro jusqu'à la conclusion = <strong>2 000 F</strong> • Tout = <strong>3 500 F</strong>.</span>
+          <span>💳 <strong>Option 1 :</strong> 1 500 F • <strong>Option 2 :</strong> 2 000 F • <strong>Les deux ensemble :</strong> 3 500 F</span>
           <span class="text-emerald-700 font-semibold">📸 Photo cahier : transcription éditable en Avant-propos / Remerciements &amp; Annexes ailleurs</span>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 2. EN-TÊTE & NAVIGATION PAR RUBRIQUES ==================== -->
+  <!-- ==================== 2. EN-TÊTE & NAVIGATION PAR OPTIONS / PAIEMENT ==================== -->
   <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-2xs">
     <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
       <div class="flex items-center gap-2.5 min-w-0">
@@ -351,37 +351,32 @@
       </div>
     </div>
 
-    <!-- Onglets dédiés -->
+    <!-- Onglets : Option 1, Option 2, 3. Paiement -->
     <nav class="bg-slate-50 border-t border-slate-200/80 px-2 sm:px-6 py-1.5 overflow-x-auto">
       <div class="max-w-[1440px] mx-auto flex items-center gap-1.5 sm:gap-2 min-w-max">
         <button
           type="button"
-          data-main-tab="liminaires"
-          class="main-tab-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white shadow-2xs transition cursor-pointer"
+          data-main-tab="option-1"
+          class="main-tab-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white shadow-2xs transition inline-flex items-center gap-1.5 cursor-pointer"
         >
-          1. Avant-propos, Remerciements &amp; Identité
+          <span>Option 1 : Avant-propos, Remerciements &amp; Rapports de stage</span>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-950/20 text-[10px] font-extrabold">1 500 F</span>
         </button>
         <button
           type="button"
-          data-main-tab="stage"
-          class="main-tab-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-200/70 transition cursor-pointer"
-        >
-          2. Rapport de Stage (Annexe 3)
-        </button>
-        <button
-          type="button"
-          data-main-tab="recherche"
-          class="main-tab-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-200/70 transition cursor-pointer"
-        >
-          3. Recherche-Action &amp; Compétences
-        </button>
-        <button
-          type="button"
-          data-main-tab="apercu-wave"
+          data-main-tab="option-2"
           class="main-tab-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-200/70 transition inline-flex items-center gap-1.5 cursor-pointer"
         >
-          <span>4. Aperçu PDF &amp; Vérification Reçu</span>
-          <span id="nav-price-pill" class="px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-900 text-[10px] font-extrabold">1 500 F</span>
+          <span>Option 2 : Formation professionnelle à la conclusion</span>
+          <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900 text-[10px] font-extrabold">2 000 F</span>
+        </button>
+        <button
+          type="button"
+          data-main-tab="paiement"
+          class="main-tab-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-200/70 transition inline-flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>3. Paiement</span>
+          <span id="nav-price-pill" class="px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-900 text-[10px] font-extrabold">0 F</span>
         </button>
       </div>
     </nav>
@@ -411,15 +406,25 @@
       </div>
     </div>
 
-    <!-- ==================== ONGLET 1 : AVANT-PROPOS, REMERCIEMENTS, DÉDICACE & IDENTITÉ ==================== -->
-    <section id="panel-liminaires" class="tab-panel space-y-5 anim-enter">
+    <!-- ==================== OPTION 1 : AVANT-PROPOS, REMERCIEMENTS & RAPPORTS DE STAGE (1 500 F) ==================== -->
+    <section id="panel-option-1" class="tab-panel space-y-5 anim-enter">
+      <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">Option 1 — 1 500 FCFA</span>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Avant-propos, Remerciements &amp; Rapports de stage</h2>
+        </div>
+        <span id="opt1-status-pill" class="px-3 py-1 rounded-full bg-white border border-emerald-300 text-emerald-900 text-xs font-bold">
+          Choix : Non défini
+        </span>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
 
         <!-- Identification & Introduction -->
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-2xs space-y-4">
           <div class="border-b border-slate-100 pb-3">
             <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">Page de garde &amp; Présentation</span>
-            <h2 class="font-extrabold text-slate-900 text-base">Identification de l'Élève-Maître &amp; Introduction</h2>
+            <h3 class="font-extrabold text-slate-900 text-base">Identification de l'Élève-Maître &amp; Introduction</h3>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -488,36 +493,29 @@
           <div class="border-b border-slate-100 pb-3 flex items-center justify-between gap-2">
             <div>
               <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">Pages Liminaires</span>
-              <h2 class="font-extrabold text-slate-900 text-base">Questionnaire Avant-propos &amp; Remerciements</h2>
+              <h3 class="font-extrabold text-slate-900 text-base">Questionnaire Avant-propos &amp; Remerciements</h3>
               <p class="text-[11px] text-slate-500">Les photos prises ici peuvent être transcrites, corrigées et intégrées directement dans la rédaction.</p>
             </div>
-            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 shrink-0">Partie 1 : 1 500 F</span>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 shrink-0">Option 1 : 1 500 F</span>
           </div>
 
           <div class="space-y-4 text-xs">
-            <!-- Bloc Avant-propos -->
             <div class="rounded-2xl border border-slate-200 p-3.5 bg-slate-50/50 space-y-2.5">
               <label class="block font-bold text-slate-800">
                 1. Questionnaire Avant-propos (Sujet, motivations, but du portfolio et difficultés rencontrées) *
               </label>
               <textarea data-field="avantPropos" rows="3" placeholder="Présentez le sujet et le type de document, vos motivations, le but du travail et les difficultés rencontrées..." class="pf-input w-full px-3.5 py-2 border border-slate-300 rounded-xl bg-white focus:border-emerald-600 outline-none"></textarea>
-
-              <!-- Caméra + Transcription intégrée pour Avant-propos -->
               <div data-transcription-zone="avantPropos"></div>
             </div>
 
-            <!-- Bloc Remerciements -->
             <div class="rounded-2xl border border-slate-200 p-3.5 bg-slate-50/50 space-y-2.5">
               <label class="block font-bold text-slate-800">
                 2. Questionnaire Remerciements (Personnes ressources, encadreurs, maître d'application, pairs) *
               </label>
               <textarea data-field="remerciements" rows="3" placeholder="Remerciez les personnes ressources qui ont contribué à l'élaboration de votre portfolio et à votre encadrement..." class="pf-input w-full px-3.5 py-2 border border-slate-300 rounded-xl bg-white focus:border-emerald-600 outline-none"></textarea>
-
-              <!-- Caméra + Transcription intégrée pour Remerciements -->
               <div data-transcription-zone="remerciements"></div>
             </div>
 
-            <!-- Dédicace & Sigles -->
             <div>
               <label class="block font-semibold text-slate-700 mb-1">3. Dédicace &amp; Liste des abréviations / sigles (par ordre alphabétique)</label>
               <textarea data-field="dedicaceSigles" rows="2" placeholder="Dédicace personnelle et sigles (CAFOP, CEAP, DELC, DIAS, IEPP, MENA...)" class="pf-input w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:border-emerald-600 outline-none"></textarea>
@@ -526,26 +524,17 @@
         </div>
       </div>
 
-      <div class="flex justify-end">
-        <button type="button" data-goto-tab="stage" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition cursor-pointer">
-          Passer au Rapport de Stage (Annexe 3) →
-        </button>
-      </div>
-    </section>
-
-    <!-- ==================== ONGLET 2 : QUESTIONNAIRE RAPPORT DE STAGE (ANNEXE 3) ==================== -->
-    <section id="panel-stage" class="tab-panel hidden space-y-5 anim-enter">
+      <!-- Rapport de Stage (Annexe 3) intégré dans l'Option 1 -->
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-2xs space-y-5">
         <div class="border-b border-slate-100 pb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
             <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">Annexe 3 — Plan officiel de rédaction des rapports</span>
-            <h2 class="font-extrabold text-slate-900 text-base">Questionnaire du Rapport de Stage (3 pages maximum)</h2>
+            <h3 class="font-extrabold text-slate-900 text-base">Rapports de Stage (3 pages maximum)</h3>
             <p id="stage-year-hint" class="text-xs text-slate-500"></p>
           </div>
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Partie 1 : 1 500 F</span>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Option 1 : 1 500 F</span>
         </div>
 
-        <!-- Informations générales & Structures d'accueil (Annexe 3) -->
         <div class="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-3">
           <p class="text-xs font-extrabold text-emerald-950">Informations Générales &amp; Structure d'Accueil (Annexe 3)</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
@@ -601,7 +590,6 @@
           </div>
         </div>
 
-        <!-- Parties du rapport (Introduction, Développement, Conclusion) -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
           <div>
             <label class="block font-semibold text-slate-700 mb-1">1. Introduction du rapport (Motivations, situation dans le parcours, missions, lieu, période &amp; annonce du plan) *</label>
@@ -624,37 +612,74 @@
           </div>
         </div>
 
-        <!-- Caméra Cahier -> Classée en Annexes / Pièces justificatives -->
         <div class="pt-3 border-t border-slate-100" data-annex-camera-zone="stage"></div>
       </div>
 
-      <div class="flex items-center justify-between gap-2 flex-wrap">
-        <button type="button" data-goto-tab="liminaires" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition cursor-pointer">
-          ← Retour Liminaires
-        </button>
-        <div class="flex items-center gap-2 flex-wrap">
-          <button type="button" data-goto-tab="apercu-wave" class="px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold shadow-xs transition cursor-pointer">
-            Aperçu &amp; Vérification Reçu
+      <!-- Bas de l'Option 1 : Payé maintenant ou Payé à la fin -->
+      <div class="bg-white rounded-2xl border-2 border-emerald-500/40 p-4 sm:p-5 shadow-xs space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Choix de règlement — Option 1 (1 500 FCFA)</p>
+            <p class="text-xs text-slate-600">Indiquez comment vous souhaitez régler l'Option 1 (Avant-propos, Remerciements &amp; Rapports de stage).</p>
+          </div>
+          <span id="opt1-choice-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-700">Non sélectionné</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button
+            type="button"
+            data-choice-target="opt1"
+            data-choice-mode="now"
+            class="choice-btn-opt1 py-3 px-4 rounded-xl border-2 border-slate-200 hover:border-emerald-600 bg-white text-left transition cursor-pointer"
+          >
+            <div class="font-extrabold text-sm text-slate-900">💳 Payé maintenant</div>
+            <div class="text-[11px] text-slate-500">Inclut Option 1 (1 500 F) dans le règlement immédiat</div>
           </button>
-          <button type="button" data-goto-tab="recherche" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition cursor-pointer">
-            Formation pro &amp; Conclusion (2 000 F) →
+
+          <button
+            type="button"
+            data-choice-target="opt1"
+            data-choice-mode="end"
+            class="choice-btn-opt1 py-3 px-4 rounded-xl border-2 border-slate-200 hover:border-amber-600 bg-white text-left transition cursor-pointer"
+          >
+            <div class="font-extrabold text-sm text-slate-900">⏳ Payé à la fin</div>
+            <div class="text-[11px] text-slate-500">Reporté dans le calcul final de l'onglet 3. Paiement</div>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 flex-wrap">
+          <button type="button" data-goto-tab="paiement" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold transition cursor-pointer">
+            Aller à 3. Paiement
+          </button>
+          <button type="button" data-goto-tab="option-2" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition cursor-pointer">
+            Continuer vers Option 2 (2 000 F) →
           </button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== ONGLET 3 : FORMATION PROFESSIONNELLE JUSQU'À LA CONCLUSION (2 000 F) ==================== -->
-    <section id="panel-recherche" class="tab-panel hidden space-y-5 anim-enter">
+    <!-- ==================== OPTION 2 : FORMATION PROFESSIONNELLE À LA CONCLUSION (2 000 F) ==================== -->
+    <section id="panel-option-2" class="tab-panel hidden space-y-5 anim-enter">
+      <div class="rounded-2xl bg-indigo-50/70 border border-indigo-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-800">Option 2 — 2 000 FCFA</span>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Formation professionnelle à la conclusion</h2>
+        </div>
+        <span id="opt2-status-pill" class="px-3 py-1 rounded-full bg-white border border-indigo-300 text-indigo-900 text-xs font-bold">
+          Choix : Non défini
+        </span>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
 
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-2xs space-y-4">
           <div class="border-b border-slate-100 pb-3 flex items-center justify-between gap-2">
             <div>
               <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">I. Formation Professionnelle — Aspects théoriques</span>
-              <h2 class="font-extrabold text-slate-900 text-base">Démarche de Recherche-Action</h2>
+              <h3 class="font-extrabold text-slate-900 text-base">Démarche de Recherche-Action</h3>
               <p id="ra-year-rule" class="text-xs text-slate-500"></p>
             </div>
-            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 shrink-0">Partie 2 : 2 000 F</span>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 shrink-0">Option 2 : 2 000 F</span>
           </div>
 
           <div id="ra-dynamic-fields" class="space-y-3 text-xs"></div>
@@ -666,41 +691,108 @@
           <div class="border-b border-slate-100 pb-3 flex items-center justify-between gap-2">
             <div>
               <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">II. Développement Personnel &amp; Conclusion</span>
-              <h2 class="font-extrabold text-slate-900 text-base">Référentiel Métier &amp; Conclusion</h2>
+              <h3 class="font-extrabold text-slate-900 text-base">Référentiel Métier &amp; Conclusion</h3>
               <p id="dp-year-rule" class="text-xs text-slate-500"></p>
             </div>
-            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 shrink-0">Partie 2 : 2 000 F</span>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 shrink-0">Option 2 : 2 000 F</span>
           </div>
 
           <div id="dp-dynamic-fields" class="space-y-3 text-xs"></div>
         </div>
       </div>
 
-      <div class="flex items-center justify-between gap-2">
-        <button type="button" data-goto-tab="stage" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition cursor-pointer">
-          ← Retour Stage
-        </button>
-        <button type="button" data-goto-tab="apercu-wave" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition cursor-pointer">
-          Voir le Portfolio Final &amp; Vérification Reçu →
-        </button>
+      <!-- Bas de l'Option 2 : Payé maintenant ou Payé à la fin -->
+      <div class="bg-white rounded-2xl border-2 border-indigo-500/40 p-4 sm:p-5 shadow-xs space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-700">Choix de règlement — Option 2 (2 000 FCFA)</p>
+            <p class="text-xs text-slate-600">Indiquez comment vous souhaitez régler l'Option 2 (Formation professionnelle à la conclusion).</p>
+          </div>
+          <span id="opt2-choice-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-700">Non sélectionné</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button
+            type="button"
+            data-choice-target="opt2"
+            data-choice-mode="now"
+            class="choice-btn-opt2 py-3 px-4 rounded-xl border-2 border-slate-200 hover:border-indigo-600 bg-white text-left transition cursor-pointer"
+          >
+            <div class="font-extrabold text-sm text-slate-900">💳 Payé maintenant</div>
+            <div class="text-[11px] text-slate-500">Inclut Option 2 (2 000 F) dans le règlement immédiat</div>
+          </button>
+
+          <button
+            type="button"
+            data-choice-target="opt2"
+            data-choice-mode="end"
+            class="choice-btn-opt2 py-3 px-4 rounded-xl border-2 border-slate-200 hover:border-amber-600 bg-white text-left transition cursor-pointer"
+          >
+            <div class="font-extrabold text-sm text-slate-900">⏳ Payé à la fin</div>
+            <div class="text-[11px] text-slate-500">Reporté dans le calcul final de l'onglet 3. Paiement</div>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 flex-wrap">
+          <button type="button" data-goto-tab="option-1" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition cursor-pointer">
+            ← Retour Option 1
+          </button>
+          <button type="button" data-goto-tab="paiement" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition cursor-pointer">
+            Passer à 3. Paiement →
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== ONGLET 4 : APERÇU OFFICIEL, FACTURE & VÉRIFICATION REÇU ==================== -->
-    <section id="panel-apercu-wave" class="tab-panel hidden space-y-5 anim-enter">
+    <!-- ==================== 3. PAIEMENT : CALCUL DYNAMIQUE & LIEN WAVE 3 500 F ==================== -->
+    <section id="panel-paiement" class="tab-panel hidden space-y-5 anim-enter">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-        <!-- Colonne gauche : Facture dynamique (1 500 F / 2 000 F / 3 500 F), Capture d'écran du reçu & Code Créateur -->
+        <!-- Colonne gauche : Calcul dynamique selon les choix Option 1 & Option 2, Lien Wave 3 500 F & Vérification -->
         <div class="lg:col-span-4 space-y-4">
           <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
             <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
               <div>
-                <h2 class="font-extrabold text-sm">Récapitulatif selon les parties</h2>
-                <p class="text-[11px] text-slate-300">Partie 1 : 1 500 F • Partie 2 : 2 000 F • Tout : 3 500 F</p>
+                <h2 class="font-extrabold text-sm">3. Paiement — Calcul Automatique</h2>
+                <p class="text-[11px] text-slate-300">Selon vos choix sur Option 1 et Option 2</p>
               </div>
-              <span id="invoice-total-badge" class="text-base font-extrabold text-amber-300">1 500 FCFA</span>
+              <span id="invoice-total-badge" class="text-base font-extrabold text-amber-300">0 FCFA</span>
             </div>
-            <div id="invoice-lines-container" class="p-4 space-y-2 text-xs"></div>
+            <div id="invoice-lines-container" class="p-4 space-y-2.5 text-xs"></div>
+
+            <!-- Bloc Wave dédié quand les deux parties sont choisies ensemble (3 500 F) -->
+            <div id="wave-bundle-3500-box" class="hidden mx-4 mb-4 p-3.5 rounded-2xl bg-cyan-50 border-2 border-cyan-500 text-slate-900 space-y-2.5">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-900">
+                Paiement groupé — Option 1 + Option 2 (3 500 FCFA)
+              </div>
+              <p class="text-xs font-bold leading-relaxed text-slate-900">
+                Veuillez Payer D.Ly Cash 3.500F avec Wave en cliquant sur ce lien
+                <a
+                  href="https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/?amount=3500"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-cyan-800 underline break-all"
+                >https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/?amount=3500</a>.
+                Ajoutez cet expéditeur à vos contacts pour rendre le lien cliquable.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <a
+                  href="https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/?amount=3500"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-extrabold transition"
+                >
+                  Payer 3 500 F sur Wave
+                </a>
+                <button
+                  type="button"
+                  id="btn-copy-wave-3500"
+                  class="px-3 py-1.5 rounded-xl bg-white hover:bg-cyan-100 text-cyan-950 border border-cyan-300 text-xs font-bold transition cursor-pointer"
+                >
+                  Copier le message Wave
+                </button>
+              </div>
+            </div>
           </div>
 
           <!-- Carte Vérification par Capture d'Écran (Date + Somme envoyée) -->
@@ -708,7 +800,7 @@
             <div class="px-4 py-3 bg-gradient-to-r from-cyan-700 to-sky-700 text-white flex items-center justify-between">
               <div>
                 <h2 class="font-extrabold text-sm">Vérification du Reçu (Capture d'écran)</h2>
-                <p class="text-[11px] text-cyan-50">Vérifiez la capture, la date et la somme envoyée</p>
+                <p class="text-[11px] text-cyan-50">Capture, date et somme envoyée</p>
               </div>
               <span id="unlock-status-badge" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-900">
                 En attente
@@ -919,6 +1011,9 @@
   <div id="toast-box" class="no-print fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
+    const WAVE_3500_URL = 'https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/?amount=3500';
+    const WAVE_3500_MESSAGE = `Veuillez Payer D.Ly Cash 3.500F avec Wave en cliquant sur ce lien ${WAVE_3500_URL}. Ajoutez cet expéditeur à vos contacts pour rendre le lien cliquable.`;
+
     function copierConsigneWhatsapp0700873024() {
       const texte = "Envoyez le PDF à ce numéro (0700873024) pour agencement et modifications selon votre inspiration.";
       const fb = document.getElementById('kadWaFeedback');
@@ -953,10 +1048,10 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'portfolio_cafop_pro_final_v1';
+      const STORAGE_KEY = 'portfolio_cafop_pro_options_v1';
       const ACTIVATION_CODE = 'KAD';
-      const PART1_PRICE = 1500;
-      const PART2_PRICE = 2000;
+      const OPTION1_PRICE = 1500;
+      const OPTION2_PRICE = 2000;
 
       const YEAR_CONFIG = {
         '1': {
@@ -1015,7 +1110,9 @@
       function createDefaultState() {
         return {
           selectedYear: null,
-          activeTab: 'liminaires',
+          activeTab: 'option-1',
+          opt1PaymentChoice: '', // 'now' | 'end' | ''
+          opt2PaymentChoice: '', // 'now' | 'end' | ''
           isUnlocked: false,
           isDemoMode: false,
           receiptScreenshot: '',
@@ -1074,9 +1171,12 @@
           if (!raw) return createDefaultState();
           const parsed = JSON.parse(raw);
           const base = createDefaultState();
+          const validTabs = ['option-1', 'option-2', 'paiement'];
           return {
             selectedYear: ['1', '2', '3'].includes(parsed.selectedYear) ? parsed.selectedYear : null,
-            activeTab: parsed.activeTab || 'liminaires',
+            activeTab: validTabs.includes(parsed.activeTab) ? parsed.activeTab : 'option-1',
+            opt1PaymentChoice: ['now', 'end'].includes(parsed.opt1PaymentChoice) ? parsed.opt1PaymentChoice : '',
+            opt2PaymentChoice: ['now', 'end'].includes(parsed.opt2PaymentChoice) ? parsed.opt2PaymentChoice : '',
             isUnlocked: Boolean(parsed.isUnlocked),
             isDemoMode: Boolean(parsed.isDemoMode),
             receiptScreenshot: parsed.receiptScreenshot || '',
@@ -1120,6 +1220,10 @@
         navPricePill: document.getElementById('nav-price-pill'),
         yearScopeText: document.getElementById('year-scope-text'),
         photosCounterBadge: document.getElementById('photos-counter-badge'),
+        opt1StatusPill: document.getElementById('opt1-status-pill'),
+        opt1ChoiceBadge: document.getElementById('opt1-choice-badge'),
+        opt2StatusPill: document.getElementById('opt2-status-pill'),
+        opt2ChoiceBadge: document.getElementById('opt2-choice-badge'),
         stageYearHint: document.getElementById('stage-year-hint'),
         stageNatureSelect: document.getElementById('stage-nature-select'),
         raYearRule: document.getElementById('ra-year-rule'),
@@ -1128,6 +1232,8 @@
         dpDynamicFields: document.getElementById('dp-dynamic-fields'),
         invoiceTotalBadge: document.getElementById('invoice-total-badge'),
         invoiceLinesContainer: document.getElementById('invoice-lines-container'),
+        waveBundle3500Box: document.getElementById('wave-bundle-3500-box'),
+        btnCopyWave3500: document.getElementById('btn-copy-wave-3500'),
         unlockStatusBadge: document.getElementById('unlock-status-badge'),
         receiptInstructionText: document.getElementById('receipt-instruction-text'),
         receiptScreenshotInput: document.getElementById('receipt-screenshot-input'),
@@ -1209,33 +1315,73 @@
           .trim();
       }
 
-      function computeInvoice() {
-        const f = state.fields;
-        const hasPart1 = [
-          f.avantPropos, f.avantProposTranscription,
-          f.remerciements, f.remerciementsTranscription,
-          f.stagePeriod, f.stageSchool, f.stageIntro,
-          f.stageActivities, f.stageAnalysis, f.stageConclusion
-        ].some((v) => (v || '').trim().length > 0);
+      function computePaymentSummary() {
+        const c1 = state.opt1PaymentChoice; // 'now' | 'end' | ''
+        const c2 = state.opt2PaymentChoice; // 'now' | 'end' | ''
 
-        const hasPart2 = [
-          f.raStep1, f.raStep2, f.raStep3, f.raStep4, f.raStep5,
-          f.dpCompetencies, f.dpValuesBefore, f.dpValuesDuring, f.dpValuesAfter,
-          f.generalConclusion
-        ].some((v) => (v || '').trim().length > 0);
+        const opt1Amount = c1 ? OPTION1_PRICE : 0;
+        const opt2Amount = c2 ? OPTION2_PRICE : 0;
+        const totalAmount = opt1Amount + opt2Amount;
 
-        const part1Amount = hasPart1 ? PART1_PRICE : 0;
-        const part2Amount = hasPart2 ? PART2_PRICE : 0;
-        const rawTotal = part1Amount + part2Amount;
-        const total = rawTotal > 0 ? rawTotal : PART1_PRICE;
+        const nowAmount = (c1 === 'now' ? OPTION1_PRICE : 0) + (c2 === 'now' ? OPTION2_PRICE : 0);
+        const endAmount = (c1 === 'end' ? OPTION1_PRICE : 0) + (c2 === 'end' ? OPTION2_PRICE : 0);
+
+        const bothSelected = Boolean(c1 && c2);
+        const expectedReceiptAmount = totalAmount > 0 ? totalAmount : (OPTION1_PRICE + OPTION2_PRICE);
 
         return {
-          hasPart1,
-          hasPart2,
-          part1Amount,
-          part2Amount,
-          total
+          c1,
+          c2,
+          opt1Amount,
+          opt2Amount,
+          totalAmount,
+          nowAmount,
+          endAmount,
+          bothSelected,
+          expectedReceiptAmount
         };
+      }
+
+      function setOptionChoice(target, mode) {
+        if (target === 'opt1') {
+          state.opt1PaymentChoice = mode;
+        } else if (target === 'opt2') {
+          state.opt2PaymentChoice = mode;
+        }
+        state.isUnlocked = false;
+        renderOptionChoiceButtons();
+        renderPaymentSection();
+        const label = mode === 'now' ? 'Payé maintenant' : 'Payé à la fin';
+        showToast(`${target === 'opt1' ? 'Option 1' : 'Option 2'} : ${label}.`);
+      }
+
+      function renderOptionChoiceButtons() {
+        const c1 = state.opt1PaymentChoice;
+        const c2 = state.opt2PaymentChoice;
+
+        const label1 = c1 === 'now' ? 'Payé maintenant (1 500 F)' : c1 === 'end' ? 'Payé à la fin (1 500 F)' : 'Non défini';
+        const label2 = c2 === 'now' ? 'Payé maintenant (2 000 F)' : c2 === 'end' ? 'Payé à la fin (2 000 F)' : 'Non défini';
+
+        dom.opt1StatusPill.textContent = `Choix : ${label1}`;
+        dom.opt1ChoiceBadge.textContent = label1;
+        dom.opt2StatusPill.textContent = `Choix : ${label2}`;
+        dom.opt2ChoiceBadge.textContent = label2;
+
+        document.querySelectorAll('.choice-btn-opt1').forEach((btn) => {
+          const mode = btn.getAttribute('data-choice-mode');
+          const active = c1 === mode;
+          btn.className = active
+            ? 'choice-btn-opt1 py-3 px-4 rounded-xl border-2 border-emerald-700 bg-emerald-50/80 text-left transition cursor-pointer'
+            : 'choice-btn-opt1 py-3 px-4 rounded-xl border-2 border-slate-200 hover:border-emerald-600 bg-white text-left transition cursor-pointer';
+        });
+
+        document.querySelectorAll('.choice-btn-opt2').forEach((btn) => {
+          const mode = btn.getAttribute('data-choice-mode');
+          const active = c2 === mode;
+          btn.className = active
+            ? 'choice-btn-opt2 py-3 px-4 rounded-xl border-2 border-indigo-700 bg-indigo-50/80 text-left transition cursor-pointer'
+            : 'choice-btn-opt2 py-3 px-4 rounded-xl border-2 border-slate-200 hover:border-indigo-600 bg-white text-left transition cursor-pointer';
+        });
       }
 
       function selectTrainingYear(yearStr) {
@@ -1466,8 +1612,8 @@
                   const currentVal = (state.fields[zoneCfg.transField] || '').trim();
                   state.fields[zoneCfg.transField] = currentVal ? `${currentVal}\n${ocrText}` : ocrText;
                   renderTranscriptionZones();
-                  renderBillingAndWave();
-                  if (state.activeTab === 'apercu-wave') renderOfficialDocument();
+                  renderPaymentSection();
+                  if (state.activeTab === 'paiement') renderOfficialDocument();
                   const afterStatus = document.querySelector(`[data-ocr-status="${target}"]`);
                   if (afterStatus) afterStatus.textContent = '✅ Transcription terminée : relisez et cliquez sur « Enregistrer pour la prochaine fois » si besoin.';
                   showToast('Texte transcrit depuis la photo.');
@@ -1498,8 +1644,8 @@
               if (ocrText) {
                 state.fields[transField] = ocrText;
                 renderTranscriptionZones();
-                renderBillingAndWave();
-                if (state.activeTab === 'apercu-wave') renderOfficialDocument();
+                renderPaymentSection();
+                if (state.activeTab === 'paiement') renderOfficialDocument();
                 const afterStatus = document.querySelector(`[data-ocr-status="${target}"]`);
                 if (afterStatus) afterStatus.textContent = '✅ Nouvelle transcription effectuée.';
                 showToast('Photo relue et mise à jour.');
@@ -1603,7 +1749,7 @@
             const item = state.annexPhotos.find((p) => p.id === id);
             if (item) {
               item.caption = inp.value;
-              if (state.activeTab === 'apercu-wave') {
+              if (state.activeTab === 'paiement') {
                 renderOfficialDocument();
               }
             }
@@ -1746,9 +1892,9 @@
             <ul style="list-style:none;padding-left:0;margin:0;">
               <li>• Pages liminaires : Avant-propos, Remerciements, Dédicace &amp; Sigles</li>
               <li>• Présentation de l'élève-maître &amp; Introduction générale</li>
-              <li>• I. Formation professionnelle : Aspects pratiques (Rapport de stage — Annexe 3) &amp; Aspects théoriques (Recherche-action)</li>
-              <li>• II. Développement personnel : Compétences du référentiel métier de l'instituteur</li>
-              <li>• Conclusion générale &amp; Annexes</li>
+              <li>• Option 1 : Avant-propos, Remerciements &amp; Rapports de stage (Annexe 3)</li>
+              <li>• Option 2 : Formation professionnelle (Recherche-action &amp; Référentiel de compétences) jusqu'à la conclusion générale</li>
+              <li>• Annexes</li>
             </ul>
           </div>
 
@@ -1769,7 +1915,7 @@
 
           <div class="page-break-after">
             <h2 style="font-size:14pt;font-weight:bold;text-transform:uppercase;border-bottom:1.5pt solid #000;padding-bottom:3pt;margin-bottom:12pt;">
-              I. FORMATION PROFESSIONNELLE — RAPPORT DE STAGE (ANNEXE 3)
+              OPTION 1 — RAPPORT DE STAGE (ANNEXE 3)
             </h2>
 
             <table style="width:100%;border-collapse:collapse;margin-bottom:14pt;font-size:11pt;">
@@ -1816,7 +1962,7 @@
 
           <div>
             <h2 style="font-size:14pt;font-weight:bold;text-transform:uppercase;border-bottom:1.5pt solid #000;padding-bottom:3pt;margin-bottom:12pt;">
-              ASPECTS THÉORIQUES : RECHERCHE-ACTION (${escapeHtml(cfg.shortLabel.toUpperCase())})
+              OPTION 2 — FORMATION PROFESSIONNELLE : RECHERCHE-ACTION (${escapeHtml(cfg.shortLabel.toUpperCase())})
             </h2>
 
             <h3 style="font-size:12pt;font-weight:bold;margin:8pt 0 4pt 0;">Étape 1 : Identification du problème issu d'une situation concrète</h3>
@@ -1839,7 +1985,7 @@
             ` : ''}
 
             <h2 style="font-size:14pt;font-weight:bold;text-transform:uppercase;border-bottom:1.5pt solid #000;padding-bottom:3pt;margin:18pt 0 10pt 0;">
-              II. DÉVELOPPEMENT PERSONNEL &amp; RÉFÉRENTIEL DE COMPÉTENCES
+              DÉVELOPPEMENT PERSONNEL &amp; RÉFÉRENTIEL DE COMPÉTENCES
             </h2>
             ${toParagraphs(f.dpCompetencies)}
 
@@ -1867,30 +2013,58 @@
         dom.printOnlyContainer.innerHTML = html;
       }
 
-      function renderBillingAndWave() {
-        const inv = computeInvoice();
+      function renderPaymentSection() {
+        const pay = computePaymentSummary();
         const unlocked = Boolean(state.isUnlocked || state.isDemoMode);
 
-        dom.navPricePill.textContent = `${inv.total.toLocaleString('fr-FR')} F`;
-        dom.invoiceTotalBadge.textContent = formatFCFA(inv.total);
+        dom.navPricePill.textContent = `${pay.totalAmount.toLocaleString('fr-FR')} F`;
+        dom.invoiceTotalBadge.textContent = formatFCFA(pay.totalAmount);
+
+        const c1Text = pay.c1 === 'now' ? 'Payé maintenant' : pay.c1 === 'end' ? 'Payé à la fin' : 'Non choisi';
+        const c2Text = pay.c2 === 'now' ? 'Payé maintenant' : pay.c2 === 'end' ? 'Payé à la fin' : 'Non choisi';
 
         dom.invoiceLinesContainer.innerHTML = `
-          <div class="flex items-center justify-between text-slate-700 py-1 border-b border-slate-100">
-            <span>Avant-propos, Remerciements &amp; Rapports de stage ${inv.hasPart1 ? '(renseignés)' : '(base)'}</span>
-            <span class="font-bold text-slate-900 shrink-0 ml-2">${formatFCFA(inv.part1Amount > 0 ? inv.part1Amount : PART1_PRICE)}</span>
+          <div class="flex items-center justify-between text-slate-700 py-1.5 border-b border-slate-100">
+            <div>
+              <div class="font-bold text-slate-800">Option 1 (1 500 F)</div>
+              <div class="text-[11px] text-slate-500">Avant-propos, Remerciements &amp; Rapports de stage • <strong>${c1Text}</strong></div>
+            </div>
+            <span class="font-bold ${pay.c1 ? 'text-slate-900' : 'text-slate-400'} shrink-0 ml-2">${formatFCFA(pay.opt1Amount)}</span>
           </div>
-          <div class="flex items-center justify-between text-slate-700 py-1 border-b border-slate-100">
-            <span>Formation pro jusqu'à la conclusion (${inv.hasPart2 ? 'renseignée' : 'non renseignée'})</span>
-            <span class="font-bold ${inv.hasPart2 ? 'text-slate-900' : 'text-slate-400'} shrink-0 ml-2">${inv.hasPart2 ? '+ ' + formatFCFA(PART2_PRICE) : '0 FCFA'}</span>
+
+          <div class="flex items-center justify-between text-slate-700 py-1.5 border-b border-slate-100">
+            <div>
+              <div class="font-bold text-slate-800">Option 2 (2 000 F)</div>
+              <div class="text-[11px] text-slate-500">Formation professionnelle à la conclusion • <strong>${c2Text}</strong></div>
+            </div>
+            <span class="font-bold ${pay.c2 ? 'text-slate-900' : 'text-slate-400'} shrink-0 ml-2">${formatFCFA(pay.opt2Amount)}</span>
           </div>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 space-y-1 text-[11px]">
+            <div class="flex justify-between text-slate-700">
+              <span>Total « Payé maintenant » :</span>
+              <strong class="text-emerald-800">${formatFCFA(pay.nowAmount)}</strong>
+            </div>
+            <div class="flex justify-between text-slate-700">
+              <span>Total « Payé à la fin » :</span>
+              <strong class="text-amber-800">${formatFCFA(pay.endAmount)}</strong>
+            </div>
+          </div>
+
           <div class="pt-2 border-t border-slate-200 flex items-center justify-between text-sm font-extrabold text-slate-900">
-            <span>Total (${inv.hasPart1 && inv.hasPart2 ? 'Tout fait' : inv.hasPart2 ? 'Partie 2 seule' : 'Partie 1'})</span>
-            <span class="text-cyan-700">${formatFCFA(inv.total)}</span>
+            <span>Montant total calculé</span>
+            <span class="text-cyan-700">${formatFCFA(pay.totalAmount)}</span>
           </div>
         `;
 
+        if (pay.bothSelected) {
+          dom.waveBundle3500Box.classList.remove('hidden');
+        } else {
+          dom.waveBundle3500Box.classList.add('hidden');
+        }
+
         dom.receiptInstructionText.textContent =
-          `Joignez la capture d'écran de votre reçu, puis indiquez la date et la somme envoyée (${inv.total.toLocaleString('fr-FR')} FCFA) pour débloquer l'export PDF.`;
+          `Joignez la capture d'écran de votre reçu, puis indiquez la date et la somme envoyée (${pay.expectedReceiptAmount.toLocaleString('fr-FR')} FCFA) pour débloquer l'export PDF.`;
 
         if (state.receiptScreenshot) {
           dom.receiptPreviewImg.src = state.receiptScreenshot;
@@ -1937,14 +2111,14 @@
           dom.headerDemoLabel.textContent = 'Code Créateur';
 
           dom.btnTriggerPrintPdf.className = 'w-full py-3 px-4 rounded-xl bg-slate-200 text-slate-500 font-extrabold transition flex items-center justify-center gap-2 cursor-not-allowed';
-          dom.btnPrintLabel.textContent = `Imprimer / PDF (${inv.total.toLocaleString('fr-FR')} F à vérifier)`;
+          dom.btnPrintLabel.textContent = `Imprimer / PDF (${pay.expectedReceiptAmount.toLocaleString('fr-FR')} F à vérifier)`;
 
           dom.btnDownloadOfflineDoc.className = 'w-full py-2.5 px-4 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 font-bold transition flex items-center justify-center gap-2 cursor-not-allowed';
         }
       }
 
       function verifyReceiptSubmission() {
-        const inv = computeInvoice();
+        const pay = computePaymentSummary();
         const dateVal = (dom.receiptDateInput.value || '').trim();
         const amountVal = parseInt(dom.receiptAmountInput.value, 10);
 
@@ -1953,26 +2127,26 @@
 
         if (!state.receiptScreenshot) {
           state.isUnlocked = false;
-          renderBillingAndWave();
+          renderPaymentSection();
           showToast('Joignez la capture d’écran du reçu avant de vérifier.', 'error');
           return;
         }
         if (!dateVal) {
           state.isUnlocked = false;
-          renderBillingAndWave();
+          renderPaymentSection();
           showToast('Indiquez la date figurant sur le reçu.', 'error');
           return;
         }
-        if (isNaN(amountVal) || amountVal !== inv.total) {
+        if (isNaN(amountVal) || amountVal !== pay.expectedReceiptAmount) {
           state.isUnlocked = false;
-          renderBillingAndWave();
-          showToast(`La somme envoyée doit être de ${inv.total.toLocaleString('fr-FR')} FCFA.`, 'error');
+          renderPaymentSection();
+          showToast(`La somme envoyée doit être de ${pay.expectedReceiptAmount.toLocaleString('fr-FR')} FCFA.`, 'error');
           return;
         }
 
         state.isUnlocked = true;
         saveState();
-        renderBillingAndWave();
+        renderPaymentSection();
         showToast(`Reçu vérifié (${dateVal} • ${formatFCFA(amountVal)}) : PDF débloqué.`);
       }
 
@@ -2044,22 +2218,24 @@
       }
 
       function switchMainTab(tabKey) {
-        state.activeTab = tabKey;
+        const valid = ['option-1', 'option-2', 'paiement'];
+        const targetTab = valid.includes(tabKey) ? tabKey : 'option-1';
+        state.activeTab = targetTab;
 
         document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
-        const panel = document.getElementById(`panel-${tabKey}`);
+        const panel = document.getElementById(`panel-${targetTab}`);
         if (panel) panel.classList.remove('hidden');
 
         document.querySelectorAll('.main-tab-btn').forEach((btn) => {
-          const active = btn.getAttribute('data-main-tab') === tabKey;
+          const active = btn.getAttribute('data-main-tab') === targetTab;
           btn.className = active
-            ? 'main-tab-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white shadow-2xs transition cursor-pointer'
+            ? 'main-tab-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white shadow-2xs transition inline-flex items-center gap-1.5 cursor-pointer'
             : 'main-tab-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-200/70 transition inline-flex items-center gap-1.5 cursor-pointer';
         });
 
-        if (tabKey === 'apercu-wave') {
+        if (targetTab === 'paiement') {
           renderOfficialDocument();
-          renderBillingAndWave();
+          renderPaymentSection();
         }
       }
 
@@ -2072,8 +2248,8 @@
           }
           el.oninput = () => {
             state.fields[key] = el.value;
-            renderBillingAndWave();
-            if (state.activeTab === 'apercu-wave') {
+            renderPaymentSection();
+            if (state.activeTab === 'paiement') {
               renderOfficialDocument();
             }
           };
@@ -2133,9 +2309,9 @@
 
       function promptAndActivateKad(withSampleAndPreview = false) {
         if (state.isDemoMode) {
-          switchMainTab('apercu-wave');
+          switchMainTab('paiement');
           renderOfficialDocument();
-          renderBillingAndWave();
+          renderPaymentSection();
           if (withSampleAndPreview) {
             dom.printableModal.classList.remove('hidden');
           }
@@ -2152,11 +2328,11 @@
           dom.welcomeScreen.classList.add('hidden');
           if (withSampleAndPreview) {
             fillSampleData();
-            switchMainTab('apercu-wave');
+            switchMainTab('paiement');
             executePrintAction();
           } else {
             renderAll();
-            switchMainTab('apercu-wave');
+            switchMainTab('paiement');
             showToast('Mode Démo (KAD) activé : export PDF débloqué.');
           }
         } else {
@@ -2166,6 +2342,26 @@
 
       document.querySelectorAll('[data-select-year]').forEach((btn) => {
         btn.addEventListener('click', () => selectTrainingYear(btn.getAttribute('data-select-year')));
+      });
+
+      document.querySelectorAll('[data-choice-target]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-choice-target');
+          const mode = btn.getAttribute('data-choice-mode');
+          setOptionChoice(target, mode);
+        });
+      });
+
+      dom.btnCopyWave3500.addEventListener('click', () => {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(WAVE_3500_MESSAGE).then(() => {
+            showToast('Message et lien Wave 3 500 F copiés.');
+          }).catch(() => {
+            showToast('Lien Wave : ' + WAVE_3500_URL);
+          });
+        } else {
+          showToast('Lien Wave : ' + WAVE_3500_URL);
+        }
       });
 
       dom.btnWelcomeDemo.addEventListener('click', () => {
@@ -2188,7 +2384,7 @@
           state.isDemoMode = true;
           dom.kadActivationInput.value = '';
           saveState();
-          renderBillingAndWave();
+          renderPaymentSection();
           renderOfficialDocument();
           showToast('Mode Démo (KAD) activé sur cet appareil.');
         } else {
@@ -2199,7 +2395,7 @@
       dom.btnLockDemoMode.addEventListener('click', () => {
         state.isDemoMode = false;
         saveState();
-        renderBillingAndWave();
+        renderPaymentSection();
         showToast('Mode démo désactivé.');
       });
 
@@ -2237,7 +2433,7 @@
         readCompressedImage(file, (dataUrl) => {
           state.receiptScreenshot = dataUrl;
           state.isUnlocked = false;
-          renderBillingAndWave();
+          renderPaymentSection();
           showToast('Capture d’écran du reçu jointe : renseignez la date et la somme.');
         });
         e.target.value = '';
@@ -2246,13 +2442,13 @@
       dom.receiptDateInput.addEventListener('change', () => {
         state.receiptDate = dom.receiptDateInput.value;
         state.isUnlocked = false;
-        renderBillingAndWave();
+        renderPaymentSection();
       });
 
       dom.receiptAmountInput.addEventListener('input', () => {
         state.receiptAmount = dom.receiptAmountInput.value;
         state.isUnlocked = false;
-        renderBillingAndWave();
+        renderPaymentSection();
       });
 
       dom.btnVerifyReceipt.addEventListener('click', verifyReceiptSubmission);
@@ -2291,10 +2487,11 @@
         renderYearDependentUI();
         renderTranscriptionZones();
         renderAnnexCameraZones();
+        renderOptionChoiceButtons();
         updatePhotosBadge();
         renderOfficialDocument();
-        renderBillingAndWave();
-        switchMainTab(state.activeTab || 'liminaires');
+        renderPaymentSection();
+        switchMainTab(state.activeTab || 'option-1');
       }
 
       renderAll();
