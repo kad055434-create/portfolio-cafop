@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio CAFOP Pro — 1ère Année (KAD)</title>
+  <title>Portfolio CAFOP Pro — Option 2 (2 000 F) : Formation prof. à la conclusion</title>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
@@ -41,7 +41,7 @@
     header p { margin: 0; font-size: 0.9rem; opacity: 0.92; }
 
     .top-bar {
-      max-width: 920px;
+      max-width: 940px;
       margin: 14px auto 0;
       padding: 0 14px;
       display: flex;
@@ -79,7 +79,7 @@
     .btn-success { background: var(--success); color: #fff; }
 
     .container {
-      max-width: 920px;
+      max-width: 940px;
       margin: 14px auto 40px;
       padding: 0 14px;
     }
@@ -177,13 +177,14 @@
       font-size: 0.78rem;
       margin-bottom: 4px;
     }
-    input[type="text"], input[type="date"], input[type="number"], select, textarea {
+    input[type="text"], input[type="date"], input[type="number"], input[type="password"], select, textarea {
       width: 100%;
       padding: 10px;
       border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 0.94rem;
       font-family: inherit;
+      background: #fff;
     }
     textarea { min-height: 95px; resize: vertical; }
 
@@ -193,6 +194,55 @@
       gap: 8px;
       margin-top: 8px;
       align-items: center;
+    }
+
+    .choice-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0;
+    }
+    @media (max-width: 650px) {
+      .choice-bar { grid-template-columns: 1fr; }
+    }
+    .choice-btn {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: #fff;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .choice-btn:hover {
+      border-color: var(--primary);
+    }
+    .choice-btn.active-now {
+      border-color: var(--wave);
+      background: #f0f9ff;
+    }
+    .choice-btn.active-end {
+      border-color: var(--accent);
+      background: #fffbeb;
+    }
+    .choice-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .choice-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    #opt2PayNowPanel {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1.5px solid #7dd3fc;
+      background: #f8fbff;
     }
 
     .wave-banner {
@@ -215,31 +265,8 @@
       font-weight: 700;
     }
 
-    .tarif-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    @media (max-width: 650px) {
-      .tarif-grid { grid-template-columns: 1fr; }
-    }
-    .tarif-card {
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      background: #fff;
-    }
-    .tarif-card.active {
-      border-color: var(--primary);
-      background: #eff6ff;
-    }
-    .tarif-price {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
     .verif-box {
-      margin-top: 14px;
+      margin-top: 12px;
       padding: 14px;
       border-radius: 10px;
       background: #fffbeb;
@@ -306,14 +333,17 @@
 <body>
 
 <header>
-  <h1>Portfolio CAFOP Pro — 1ère Année (KAD)</h1>
-  <p>Scan Photo Intelligent • Questionnaire Officiel MENA • Export PDF Normé</p>
+  <h1>Portfolio CAFOP Pro — Option 2 (2 000 FCFA)</h1>
+  <p>Formation professionnelle jusqu'à la conclusion • Scan Photo • Paiement Wave &amp; Export PDF Option 2</p>
 </header>
 
 <div class="top-bar">
-  <a href="index.html" class="btn btn-outline">← Retour à l'accueil</a>
   <div style="display:flex; gap:8px; flex-wrap:wrap;">
-    <button type="button" class="btn btn-primary" onclick="sauvegarderManuellement()">💾 Enregistrer le brouillon</button>
+    <a href="index.html" class="btn btn-outline">← Option 1 (index.html — 1 500 F)</a>
+    <a href="index.html#paiement" class="btn btn-outline">💳 Page de paiement</a>
+  </div>
+  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+    <button type="button" class="btn btn-primary" onclick="sauvegarderManuellement()">💾 Enregistrer pour la prochaine fois</button>
     <button type="button" class="btn btn-outline" onclick="chargerBrouillon()">📂 Charger brouillon</button>
     <button type="button" class="btn btn-danger" onclick="viderTout()">🗑️ Tout vider</button>
   </div>
@@ -324,10 +354,10 @@
 
   <!-- 1. SCAN PHOTO (OCR) -->
   <div class="card">
-    <span class="badge">GAIN DE TEMPS SUR TÉLÉPHONE</span>
+    <span class="badge">OPTION 2 — 2 000 FCFA • GAIN DE TEMPS</span>
     <h2>1. Numériser une photo de vos notes (Scan &amp; Recopie automatique)</h2>
     <p style="font-size:0.9rem; color:var(--muted); margin-top:0;">
-      Prenez en photo votre cahier, votre fiche de stage ou votre brouillon. Le site extrait le texte pour vous éviter de tout taper au clavier.
+      Prenez en photo votre cahier, votre fiche de stage ou votre brouillon pour envoyer le texte directement dans la rubrique de l'Option 2.
     </p>
     <div class="ocr-box">
       <div class="ocr-controls">
@@ -348,39 +378,34 @@
       <textarea id="ocrResultText" placeholder="Le texte lu sur votre photo apparaîtra ici automatiquement..."></textarea>
       <div class="target-send">
         <select id="targetFieldSelect" style="flex:1; min-width:220px;">
-          <option value="ap_biographie">Envoyer vers → Avant-propos (Biographie &amp; Parcours)</option>
-          <option value="ap_cafop">Envoyer vers → Présentation du CAFOP</option>
-          <option value="ap_remerciements">Envoyer vers → Remerciements</option>
+          <option value="nomPrenoms">Envoyer vers → Identification (Nom et Prénoms)</option>
           <option value="intro_contexte">Envoyer vers → Introduction (Contexte &amp; Objectifs)</option>
           <option value="fp_theme">Envoyer vers → Thème de recherche &amp; Problématique</option>
           <option value="fp_hypotheses">Envoyer vers → Hypothèses &amp; Stratégies de collecte</option>
           <option value="fp_plan_action">Envoyer vers → Plan d'action &amp; Activités</option>
           <option value="stage_immersion_dev">Envoyer vers → Développement Stage d'Immersion</option>
           <option value="stage_tutelle_dev">Envoyer vers → Développement Stage en Tutelle</option>
-          <option value="stage_synthese">Envoyer vers → Synthèse des deux stages</option>
+          <option value="stage_synthese">Envoyer vers → Synthèse des stages</option>
           <option value="dp_domaine1">Envoyer vers → Domaine 1 (Valeurs, Éthique, Déontologie)</option>
           <option value="dp_domaine2">Envoyer vers → Domaine 2 (Pédagogie &amp; Gestion des classes)</option>
           <option value="dp_domaine3">Envoyer vers → Domaine 3 (Évaluation des acquis)</option>
           <option value="dp_domaine4">Envoyer vers → Domaine 4 (Recherche &amp; Portfolio)</option>
-          <option value="conclusion_generale">Envoyer vers → Conclusion partielle (1ère année)</option>
+          <option value="conclusion_generale">Envoyer vers → Conclusion partielle</option>
+          <option value="bibliographie">Envoyer vers → Bibliographie</option>
         </select>
         <button type="button" class="btn btn-success" onclick="transfererTexteOCR()">➕ Ajouter dans cette rubrique</button>
       </div>
     </div>
   </div>
 
-  <!-- 2. IDENTIFICATION & AVANT-PROPOS -->
+  <!-- 2. IDENTIFICATION & INTRODUCTION -->
   <div class="card">
-    <span class="badge">PAGES LIMINAIRES (NON PAGINÉES)</span>
-    <h2>2. Identification de l'Élève-Maître &amp; Avant-Propos</h2>
+    <span class="badge">REPÈRES DU DOSSIER OPTION 2</span>
+    <h2>2. Identification de l'Élève-Maître &amp; Introduction</h2>
     <div class="grid-2">
       <div class="field">
         <label>Nom et Prénoms</label>
         <input type="text" id="nomPrenoms" placeholder="Ex: KOUAME ANGE DANIEL" />
-      </div>
-      <div class="field">
-        <label>Date et Lieu de naissance</label>
-        <input type="text" id="dateLieuNaissance" placeholder="Ex: Né le 12/05/2002 à..." />
       </div>
       <div class="field">
         <label>CAFOP d'affectation &amp; Promotion</label>
@@ -391,69 +416,37 @@
         <input type="text" id="anneeFormation" value="2026-2027" />
       </div>
       <div class="field">
-        <label>Diplômes obtenus (Parcours scolaire)</label>
-        <input type="text" id="diplomes" placeholder="Ex: CEPE, BEPC, Baccalauréat..." />
-      </div>
-      <div class="field">
-        <label>Qualités personnelles &amp; Loisirs</label>
-        <input type="text" id="qualitesLoisirs" placeholder="Ex: Assidu, sociable ; lecture, art oratoire..." />
+        <label>Niveau / Parcours</label>
+        <input type="text" id="niveauParcours" placeholder="Ex: 1ère Année — Formation professionnelle à la conclusion" />
       </div>
     </div>
     <div class="field">
-      <label>Biographie rédigée, motivations et ambitions professionnelles (Avant-Propos)</label>
-      <textarea id="ap_biographie" placeholder="Présentez votre parcours scolaire et professionnel, votre motivation pour le métier d'instituteur et vos ambitions..."></textarea>
-    </div>
-    <div class="field">
-      <label>Présentation du CAFOP (Situation géographique, description, infrastructures)</label>
-      <textarea id="ap_cafop" placeholder="Décrivez votre CAFOP (localisation, salles, administration, cadre de formation)..."></textarea>
-    </div>
-    <div class="grid-2">
-      <div class="field">
-        <label>Remerciements (Uniquement les contributeurs pédagogiques)</label>
-        <textarea id="ap_remerciements" placeholder="Directeur du CAFOP, professeurs encadreurs, directeur d'école d'application, maître d'application..."></textarea>
-      </div>
-      <div class="field">
-        <label>Sigles et Abréviations utilisés</label>
-        <textarea id="ap_sigles">CAFOP : Centre d'Animation et de Formation Pédagogique
-MENA : Ministère de l'Éducation Nationale et de l'Alphabétisation
-IEPP : Inspection de l'Enseignement Préscolaire et Primaire
-EPP : École Primaire Publique
-APC : Approche Par les Compétences</textarea>
-      </div>
+      <label>Introduction générale (Contexte, Objectifs et Annonce du plan)</label>
+      <textarea id="intro_contexte" placeholder="Présentez le cadre de la formation professionnelle, les objectifs et l'articulation du dossier jusqu'à la conclusion..."></textarea>
     </div>
   </div>
 
-  <!-- 3. INTRODUCTION -->
+  <!-- 3. FORMATION PROFESSIONNELLE -->
   <div class="card">
-    <span class="badge">DÉBUT DE LA PAGINATION</span>
-    <h2>3. Introduction Générale du Portfolio</h2>
-    <div class="field">
-      <label>Contexte, Objectifs et Annonce du plan</label>
-      <textarea id="intro_contexte" placeholder="Expliquez le contexte de la formation initiale en 1ère année de CAFOP, les objectifs du portfolio et annoncez les deux grandes parties (Formation professionnelle et Développement personnel)..."></textarea>
-    </div>
-  </div>
+    <span class="badge">FORMATION PROFESSIONNELLE</span>
+    <h2>3. Formation Professionnelle (Aspects Théoriques &amp; Pratiques)</h2>
 
-  <!-- 4. PREMIÈRE PARTIE - FORMATION PROFESSIONNELLE -->
-  <div class="card">
-    <span class="badge">PREMIÈRE PARTIE</span>
-    <h2>4. Formation Professionnelle (Aspects Théoriques &amp; Pratiques)</h2>
-
-    <h3>4.1. Aspects Théoriques (Recherche-Action)</h3>
+    <h3>3.1. Aspects Théoriques (Recherche-Action)</h3>
     <div class="field">
-      <label>1.1.1.1 Thème de recherche &amp; 1.1.1.2 Problématique</label>
-      <small>Formulez le thème observé en stage et le problème précis lié aux compétences du référentiel métier.</small>
+      <label>Thème de recherche &amp; Problématique</label>
+      <small>Formulez le thème observé et le problème précis lié aux compétences du référentiel métier.</small>
       <textarea id="fp_theme" placeholder="Thème : ...&#10;Problématique : ..."></textarea>
     </div>
     <div class="field">
-      <label>1.1.1.3 Hypothèses de recherche (Hypothèse 1, 2, 3) &amp; 1.1.1.4 Stratégies de collecte</label>
-      <textarea id="fp_hypotheses" placeholder="Hypothèse 1 : ...&#10;Hypothèse 2 : ...&#10;Hypothèse 3 : ...&#10;Instruments et techniques : questionnaire, grille d'observation, entretien..."></textarea>
+      <label>Hypothèses de recherche &amp; Stratégies de collecte</label>
+      <textarea id="fp_hypotheses" placeholder="Hypothèses, instruments et techniques de collecte (observation, questionnaire, entretien)..."></textarea>
     </div>
     <div class="field">
-      <label>1.1.2 Plan d'action (Objectifs, Consignes de travail, Activités et Public-cible)</label>
-      <textarea id="fp_plan_action" placeholder="Objectifs de la recherche-action, consignes, activités prévues, périodes et public-cible..."></textarea>
+      <label>Plan d'action (Objectifs, Consignes, Activités et Public-cible)</label>
+      <textarea id="fp_plan_action" placeholder="Objectifs, consignes de travail, activités prévues, périodes et public-cible..."></textarea>
     </div>
 
-    <h3>4.2. Aspects Pratiques — Informations Générales (Tableau Officiel)</h3>
+    <h3>3.2. Aspects Pratiques — Informations Générales &amp; Stages</h3>
     <div class="grid-2">
       <div class="field">
         <label>IEPP &amp; École d'accueil (EPP)</label>
@@ -482,52 +475,49 @@ APC : Approche Par les Compétences</textarea>
     </div>
 
     <div class="field">
-      <label>1.2.1 Rapport du Stage d'Immersion (Introduction, Développement, Conclusion)</label>
-      <textarea id="stage_immersion_dev" placeholder="Décrivez l'accueil, la tenue de classe observée, les documents pédagogiques et administratifs, les techniques d'enseignement et le bilan..."></textarea>
+      <label>Rapport du Stage d'Immersion (Introduction, Développement, Conclusion)</label>
+      <textarea id="stage_immersion_dev" placeholder="Accueil, tenue de classe observée, documents pédagogiques et administratifs, techniques d'enseignement et bilan..."></textarea>
     </div>
     <div class="field">
-      <label>1.2.2 Rapport du Stage en Tutelle (Introduction, Développement, Conclusion)</label>
-      <textarea id="stage_tutelle_dev" placeholder="Présentez vos préparations de fiches, les séances animées, les critiques constructives du maître d'application et vos progrès..."></textarea>
+      <label>Rapport du Stage en Tutelle (Introduction, Développement, Conclusion)</label>
+      <textarea id="stage_tutelle_dev" placeholder="Préparations de fiches, séances animées, observations du maître d'application et progrès..."></textarea>
     </div>
     <div class="field">
-      <label>1.2.3 Synthèse des rapports d'immersion et en tutelle</label>
-      <textarea id="stage_synthese" placeholder="Comparez les acquis de l'observation (immersion) et de la pratique accompagnée (tutelle)..."></textarea>
+      <label>Synthèse des stages</label>
+      <textarea id="stage_synthese" placeholder="Synthèse des acquis d'observation et de pratique accompagnée..."></textarea>
     </div>
   </div>
 
-  <!-- 5. DEUXIÈME PARTIE - DÉVELOPPEMENT PERSONNEL -->
+  <!-- 4. DÉVELOPPEMENT PERSONNEL -->
   <div class="card">
-    <span class="badge">DEUXIÈME PARTIE</span>
-    <h2>5. Développement Personnel (Les 4 Domaines de 1ère Année)</h2>
-    <p style="font-size:0.86rem; color:var(--muted);">
-      Classez vos acquis théoriques et pratiques des compétences les plus marquantes aux moins marquantes en justifiant vos choix.
-    </p>
+    <span class="badge">DÉVELOPPEMENT PERSONNEL</span>
+    <h2>4. Développement Personnel (Les 4 Domaines)</h2>
     <div class="field">
-      <label>II.1.1 Domaine 1 : Valeurs, Éthique et Déontologie</label>
+      <label>Domaine 1 : Valeurs, Éthique et Déontologie</label>
       <textarea id="dp_domaine1" placeholder="Culture civique, devise républicaine, laïcité, conscience professionnelle, ponctualité et assiduité..."></textarea>
     </div>
     <div class="field">
-      <label>II.1.2 Domaine 2 : Pédagogie et Gestion des Classes</label>
-      <small>Maîtrise linguistique, Planification des apprentissages, Gestion des apprentissages, Éducation inclusive, Gestion des classes du préscolaire.</small>
-      <textarea id="dp_domaine2" placeholder="Présentez vos compétences acquises dans chacun des 5 modules du Domaine 2..."></textarea>
+      <label>Domaine 2 : Pédagogie et Gestion des Classes</label>
+      <small>Maîtrise linguistique, planification, gestion des apprentissages, éducation inclusive, gestion des classes.</small>
+      <textarea id="dp_domaine2" placeholder="Compétences acquises dans les modules du Domaine 2..."></textarea>
     </div>
     <div class="field">
-      <label>II.1.3 Domaine 3 : Évaluation des Acquis</label>
-      <textarea id="dp_domaine3" placeholder="Évaluation diagnostique, formative et sommative, élaboration des items et remédiation..."></textarea>
+      <label>Domaine 3 : Évaluation des Acquis</label>
+      <textarea id="dp_domaine3" placeholder="Évaluation diagnostique, formative et sommative, items et remédiation..."></textarea>
     </div>
     <div class="field">
-      <label>II.1.4 Domaine 4 : Développement Personnel et Professionnel (Recherche pédagogique et portfolio)</label>
+      <label>Domaine 4 : Développement Personnel et Professionnel</label>
       <textarea id="dp_domaine4" placeholder="Auto-évaluation, pratique réflexive, tenue du portfolio et recherche pédagogique..."></textarea>
     </div>
   </div>
 
-  <!-- 6. CONCLUSION PARTIELLE & BIBLIOGRAPHIE -->
+  <!-- 5. CONCLUSION & BIBLIOGRAPHIE -->
   <div class="card">
-    <span class="badge">CLÔTURE DU PORTFOLIO</span>
-    <h2>6. Conclusion Partielle (1ère Année) &amp; Bibliographie</h2>
+    <span class="badge">JUSQU'À LA CONCLUSION</span>
+    <h2>5. Conclusion &amp; Bibliographie</h2>
     <div class="field">
-      <label>Conclusion Partielle (Synthèse des deux parties, implications pédagogiques/administratives et intérêt pour la communauté éducative)</label>
-      <textarea id="conclusion_generale" placeholder="Rédigez la synthèse de votre formation professionnelle et de votre développement personnel en 1ère année..."></textarea>
+      <label>Conclusion (Synthèse de la formation professionnelle, développement personnel et perspectives)</label>
+      <textarea id="conclusion_generale" placeholder="Rédigez la conclusion générale de cette partie..."></textarea>
     </div>
     <div class="field">
       <label>Bibliographie (Références des ouvrages et documents officiels consultés)</label>
@@ -535,109 +525,117 @@ APC : Approche Par les Compétences</textarea>
     </div>
   </div>
 
-  <!-- 7. PAIEMENT WAVE 2 000 F + VÉRIFICATION PAR CAPTURE D'ÉCRAN -->
+  <!-- 6. CHOIX DE RÈGLEMENT OPTION 2 (2 000 F) : PAYER MAINTENANT OU PAYER À LA FIN -->
   <div class="card">
-    <span class="badge">PAIEMENT WAVE 2 000 F &amp; VÉRIFICATION DU REÇU</span>
-    <h2>7. Payer 2 000 FCFA avec Wave &amp; Vérification par capture d'écran</h2>
+    <span class="badge">OPTION 2 — 2 000 FCFA • PAIEMENT &amp; PDF OPTION 2</span>
+    <h2>6. Règlement Option 2 (2 000 FCFA) : Payer maintenant ou Payer à la fin</h2>
     <p style="font-size:0.9rem; color:var(--muted); margin-top:0;">
-      Le tarif de cette extension 1ère année (de la formation professionnelle jusqu'à la conclusion) est de <strong>2 000 FCFA</strong>. Payez avec Wave ci-dessous, puis joignez la capture d'écran de votre reçu : le site contrôle <strong>la capture</strong>, <strong>la date</strong> et <strong>la somme envoyée (2 000 FCFA)</strong>.
+      Choisissez <strong>« Payer maintenant (2 000 F) »</strong> pour afficher immédiatement le lien Wave 2 000 F, la vérification et le téléchargement PDF de l'Option 2, ou <strong>« Payer à la fin »</strong> pour aller sur la page de paiement d'<code>index.html</code>.
     </p>
 
-    <div class="wave-banner">
-      <p id="waveInstructionText">
-        Veuillez Payer D.Ly Cash 2.000F avec Wave en cliquant sur ce lien
-        <a class="wave-inline-link" href="https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/?amount=2000" target="_blank" rel="noopener noreferrer">
-          https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/?amount=2000
-        </a>. Ajoutez cet expéditeur à vos contacts pour rendre le lien cliquable.
-      </p>
-      <div style="display:flex; flex-wrap:wrap; gap:8px;">
-        <a href="https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/?amount=2000" target="_blank" rel="noopener noreferrer" class="btn btn-wave">
-          💳 Payer 2 000 F avec Wave
-        </a>
-        <button type="button" class="btn btn-outline" onclick="copierMessageWave()">
-          📋 Copier le message &amp; le lien
-        </button>
-      </div>
+    <div class="choice-bar">
+      <button type="button" id="btnChoosePayNow2000" class="choice-btn" onclick="choisirPaiementOption2('now')">
+        <div class="choice-title">💳 Payer maintenant (2 000 F)</div>
+        <div class="choice-sub">Affiche le lien Wave 2 000 F, la vérification et le PDF Option 2</div>
+      </button>
+
+      <button type="button" id="btnChoosePayEnd2000" class="choice-btn" onclick="choisirPaiementOption2('end')">
+        <div class="choice-title">⏳ Payer à la fin</div>
+        <div class="choice-sub">Enregistre l'Option 2 (2 000 F) et ouvre la Page de paiement</div>
+      </button>
     </div>
 
-    <div class="tarif-grid">
-      <div class="tarif-card active">
-        <div style="font-weight:700; font-size:0.95rem;">Extension 1ère Année (Formation → Conclusion)</div>
-        <div class="tarif-price">2 000 FCFA</div>
-        <div style="font-size:0.82rem; color:var(--muted); margin-top:4px;">
-          Scan OCR + Recherche-Action + Stages + Domaines 1 à 4 + Conclusion partielle + Bibliographie.
-        </div>
-      </div>
-      <div class="tarif-card">
-        <div style="font-weight:700; font-size:0.95rem;">Ce que le site vérifie sur votre reçu</div>
-        <div style="font-size:0.86rem; color:var(--text); margin-top:6px;">
-          • Capture d'écran du reçu jointe<br/>
-          • Date du reçu renseignée<br/>
-          • Somme envoyée : <strong>2 000 FCFA</strong>
-        </div>
-      </div>
-    </div>
-
-    <div class="verif-box" id="verifBox">
-      <div class="grid-3">
-        <div class="field" style="margin-bottom:0;">
-          <label for="recuFile">1. Capture d'écran du reçu *</label>
-          <input type="file" id="recuFile" accept="image/*" onchange="handleRecuChange(event)" />
-        </div>
-        <div class="field" style="margin-bottom:0;">
-          <label for="recuDate">2. Date figurant sur le reçu *</label>
-          <input type="date" id="recuDate" onchange="resetVerif()" />
-        </div>
-        <div class="field" style="margin-bottom:0;">
-          <label for="recuMontant">3. Somme envoyée (FCFA) *</label>
-          <input type="number" id="recuMontant" placeholder="2000" oninput="resetVerif()" />
+    <!-- Panneau affiché dès le clic sur "Payer maintenant (2 000 F)" -->
+    <div id="opt2PayNowPanel">
+      <div class="wave-banner">
+        <p id="waveInstructionText">
+          Veuillez Payer D.Ly Cash 2.000F avec Wave en cliquant sur ce lien
+          <a class="wave-inline-link" href="https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/?amount=2000" target="_blank" rel="noopener noreferrer">
+            https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/?amount=2000
+          </a>. Ajoutez cet expéditeur à vos contacts pour rendre le lien cliquable.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <a href="https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/?amount=2000" target="_blank" rel="noopener noreferrer" class="btn btn-wave">
+            💳 Payer 2 000 F avec Wave
+          </a>
+          <button type="button" class="btn btn-outline" onclick="copierMessageWave()">
+            📋 Copier le message &amp; le lien
+          </button>
         </div>
       </div>
 
-      <img id="recuPreview" alt="Aperçu du reçu" />
-      <div id="recuOcrNote" style="font-size:0.8rem; color:var(--muted); margin-top:6px;"></div>
+      <div class="verif-box" id="verifBox">
+        <div class="grid-3">
+          <div class="field" style="margin-bottom:0;">
+            <label for="recuFile">1. Capture d'écran du reçu *</label>
+            <input type="file" id="recuFile" accept="image/*" onchange="handleRecuChange(event)" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="recuDate">2. Date figurant sur le reçu *</label>
+            <input type="date" id="recuDate" onchange="resetVerif()" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="recuMontant">3. Somme envoyée (FCFA) *</label>
+            <input type="number" id="recuMontant" placeholder="2000" oninput="resetVerif()" />
+          </div>
+        </div>
 
-      <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-        <button type="button" class="btn btn-primary" onclick="verifierRecu()">✔ Vérifier capture, date et somme (2 000 F)</button>
-        <span id="verifStatus" class="verif-status ko">🔒 En attente : capture d'écran, date et somme de 2 000 FCFA à vérifier.</span>
+        <img id="recuPreview" alt="Aperçu du reçu" />
+        <div id="recuOcrNote" style="font-size:0.8rem; color:var(--muted); margin-top:6px;"></div>
+
+        <div class="grid-2" style="margin-top:12px; align-items:end;">
+          <div>
+            <button type="button" class="btn btn-primary" onclick="verifierRecu()">✔ Vérifier capture, date et somme (2 000 F)</button>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="kadCodeInput">Code créateur (déblocage direct) :</label>
+            <div style="display:flex; gap:6px;">
+              <input type="password" id="kadCodeInput" placeholder="Mot d'activation" />
+              <button type="button" class="btn btn-accent" onclick="activerCodeCreateur()">Valider</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="verifStatus" class="verif-status ko">🔒 En attente : capture d'écran, date et somme de 2 000 FCFA à vérifier.</div>
       </div>
-    </div>
 
-    <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px;">
-      <button type="button" class="btn btn-accent" onclick="genererApercu()">👁️ Aperçu du portfolio</button>
-      <button type="button" id="btnExportPdf" class="btn btn-success" disabled onclick="exporterPDF()">📄 Télécharger le PDF</button>
-      <button type="button" id="btnDownloadDoc" class="btn btn-primary" disabled onclick="telechargerFichierDocument()">⬇️ Télécharger le document (.html)</button>
+      <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:10px;">
+        <button type="button" class="btn btn-accent" onclick="genererApercu()">👁️ Aperçu PDF Option 2</button>
+        <button type="button" id="btnExportPdf" class="btn btn-success" disabled onclick="exporterPDF()">📄 Télécharger le PDF Option 2</button>
+        <button type="button" id="btnDownloadDoc" class="btn btn-primary" disabled onclick="telechargerFichierDocument()">⬇️ Télécharger le dossier Option 2 (.html)</button>
+      </div>
     </div>
   </div>
 
-  <!-- APERÇU DU DOCUMENT -->
+  <!-- APERÇU DU DOCUMENT OPTION 2 -->
   <div id="documentPreviewWrapper" class="card">
-    <h2>Aperçu structuré du portfolio (1ère Année)</h2>
+    <h2>Aperçu PDF — Option 2 (Formation professionnelle jusqu'à la conclusion)</h2>
     <div id="pdfContent"></div>
   </div>
 </div>
 
 <script>
-  const STORAGE_KEY_EXT = 'portfolio_cafop_1ere_annee_kad_v1';
+  const STORAGE_KEY_EXT = 'portfolio_cafop_option2_kad_v1';
+  const STORAGE_KEY_INDEX = 'portfolio_cafop_pro_opt1_pay_v1';
   const WAVE_PAYMENT_URL_2000 = 'https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/?amount=2000';
   const WAVE_PAYMENT_MESSAGE = `Veuillez Payer D.Ly Cash 2.000F avec Wave en cliquant sur ce lien ${WAVE_PAYMENT_URL_2000}. Ajoutez cet expéditeur à vos contacts pour rendre le lien cliquable.`;
   const MONTANT_REQUIS_EXT = 2000;
+  const CODE_CREATEUR = 'KAD';
 
   const FIELD_IDS = [
-    'nomPrenoms', 'dateLieuNaissance', 'cafopNom', 'anneeFormation',
-    'diplomes', 'qualitesLoisirs', 'ap_biographie', 'ap_cafop',
-    'ap_remerciements', 'ap_sigles', 'intro_contexte', 'fp_theme',
-    'fp_hypotheses', 'fp_plan_action', 'stage_ecole', 'stage_periode',
-    'stage_directeur', 'stage_maitre', 'stage_effectif_ecole',
-    'stage_effectif_classe', 'stage_immersion_dev', 'stage_tutelle_dev',
-    'stage_synthese', 'dp_domaine1', 'dp_domaine2', 'dp_domaine3',
-    'dp_domaine4', 'conclusion_generale', 'bibliographie'
+    'nomPrenoms', 'cafopNom', 'anneeFormation', 'niveauParcours',
+    'intro_contexte', 'fp_theme', 'fp_hypotheses', 'fp_plan_action',
+    'stage_ecole', 'stage_periode', 'stage_directeur', 'stage_maitre',
+    'stage_effectif_ecole', 'stage_effectif_classe', 'stage_immersion_dev',
+    'stage_tutelle_dev', 'stage_synthese', 'dp_domaine1', 'dp_domaine2',
+    'dp_domaine3', 'dp_domaine4', 'conclusion_generale', 'bibliographie'
   ];
 
   let recuCharge = false;
   let recuDataUrl = '';
-  let recuOcrText = '';
   let paiementVerifie = false;
+  let modeDémoActif = false;
+  let choixPaiementOpt2 = ''; // 'now' | 'end' | ''
 
   function setGlobalStatus(msg, isError = false) {
     const el = document.getElementById('globalStatus');
@@ -662,6 +660,49 @@ APC : Approche Par les Compétences</textarea>
       .filter(Boolean)
       .map(line => `<p>${escapeHtml(line)}</p>`)
       .join('');
+  }
+
+  function syncBundleWithIndex(includeOpt2) {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_INDEX);
+      if (raw) {
+        const idxState = JSON.parse(raw);
+        idxState.opt2SelectedForBundle = Boolean(includeOpt2);
+        idxState.activeTab = 'paiement';
+        localStorage.setItem(STORAGE_KEY_INDEX, JSON.stringify(idxState));
+      }
+    } catch (e) {
+      // Ignorer si indisponible
+    }
+  }
+
+  function mettreAJourAffichageChoixOpt2() {
+    const btnNow = document.getElementById('btnChoosePayNow2000');
+    const btnEnd = document.getElementById('btnChoosePayEnd2000');
+    const panel = document.getElementById('opt2PayNowPanel');
+
+    btnNow.className = choixPaiementOpt2 === 'now' ? 'choice-btn active-now' : 'choice-btn';
+    btnEnd.className = choixPaiementOpt2 === 'end' ? 'choice-btn active-end' : 'choice-btn';
+
+    if (choixPaiementOpt2 === 'now') {
+      panel.style.display = 'block';
+    } else {
+      panel.style.display = 'none';
+    }
+  }
+
+  function choisirPaiementOption2(mode) {
+    choixPaiementOpt2 = mode;
+    if (mode === 'now') {
+      mettreAJourAffichageChoixOpt2();
+      sauvegarderManuellement();
+      document.getElementById('opt2PayNowPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      setGlobalStatus('Option 2 (2 000 F) : lien Wave, vérification et téléchargement PDF affichés.');
+    } else {
+      syncBundleWithIndex(true);
+      sauvegarderManuellement();
+      window.location.href = 'index.html#paiement';
+    }
   }
 
   function copierMessageWave() {
@@ -756,7 +797,6 @@ APC : Approche Par les Compétences</textarea>
     if (!file) {
       recuCharge = false;
       recuDataUrl = '';
-      recuOcrText = '';
       preview.style.display = 'none';
       ocrNote.textContent = '';
       resetVerif();
@@ -767,7 +807,6 @@ APC : Approche Par les Compétences</textarea>
     reader.onload = async function (e) {
       recuDataUrl = e.target.result;
       recuCharge = true;
-      recuOcrText = '';
       preview.src = recuDataUrl;
       preview.style.display = 'inline-block';
       ocrNote.textContent = 'Lecture de la date et de la somme sur la capture en cours...';
@@ -776,9 +815,9 @@ APC : Approche Par les Compétences</textarea>
       if (window.Tesseract && typeof window.Tesseract.recognize === 'function') {
         try {
           const res = await window.Tesseract.recognize(recuDataUrl, 'fra');
-          recuOcrText = (res && res.data && res.data.text) || '';
-          const found2000 = /2\s*[.,\s]?\s*000/.test(recuOcrText);
-          const foundDate = /(\d{2}[\/\-]\d{2}[\/\-]\d{4}|\d{4}[\/\-]\d{2}[\/\-]\d{2})/.test(recuOcrText);
+          const txt = (res && res.data && res.data.text) || '';
+          const found2000 = /2\s*[.,\s]?\s*000/.test(txt);
+          const foundDate = /(\d{2}[\/\-]\d{2}[\/\-]\d{4}|\d{4}[\/\-]\d{2}[\/\-]\d{2})/.test(txt);
           ocrNote.textContent =
             `Analyse capture : ${foundDate ? 'date détectée' : 'vérifiez la date'} • ${found2000 ? 'montant 2 000 F détecté' : 'vérifiez la somme 2 000 F'}.`;
         } catch (err) {
@@ -791,7 +830,24 @@ APC : Approche Par les Compétences</textarea>
     reader.readAsDataURL(file);
   }
 
+  function debloquerBoutonsPdfOpt2(message) {
+    const box = document.getElementById('verifBox');
+    const status = document.getElementById('verifStatus');
+    const btnPdf = document.getElementById('btnExportPdf');
+    const btnDoc = document.getElementById('btnDownloadDoc');
+
+    box.classList.add('verified');
+    status.className = 'verif-status ok';
+    status.textContent = message;
+    btnPdf.disabled = false;
+    btnDoc.disabled = false;
+  }
+
   function resetVerif() {
+    if (modeDémoActif) {
+      debloquerBoutonsPdfOpt2('✅ Mode créateur actif : téléchargement PDF Option 2 débloqué.');
+      return;
+    }
     paiementVerifie = false;
     const box = document.getElementById('verifBox');
     const status = document.getElementById('verifStatus');
@@ -806,12 +862,15 @@ APC : Approche Par les Compétences</textarea>
   }
 
   function verifierRecu() {
+    if (modeDémoActif) {
+      paiementVerifie = true;
+      debloquerBoutonsPdfOpt2('✅ Mode créateur actif : PDF Option 2 débloqué.');
+      return true;
+    }
+
     const dateVal = document.getElementById('recuDate').value.trim();
     const montantVal = parseInt(document.getElementById('recuMontant').value, 10);
-    const box = document.getElementById('verifBox');
     const status = document.getElementById('verifStatus');
-    const btnPdf = document.getElementById('btnExportPdf');
-    const btnDoc = document.getElementById('btnDownloadDoc');
 
     if (!recuCharge) {
       resetVerif();
@@ -830,15 +889,24 @@ APC : Approche Par les Compétences</textarea>
     }
 
     paiementVerifie = true;
-    box.classList.add('verified');
-    status.className = 'verif-status ok';
-    status.textContent = `✅ Vérifié : capture jointe, date (${dateVal}) et somme (2 000 FCFA) validées.`;
-    btnPdf.disabled = false;
-    btnDoc.disabled = false;
+    debloquerBoutonsPdfOpt2(`✅ Vérifié : capture jointe, date (${dateVal}) et somme (2 000 FCFA) validées.`);
     return true;
   }
 
-  function buildDocumentHtml() {
+  function activerCodeCreateur() {
+    const val = (document.getElementById('kadCodeInput').value || '').trim().toUpperCase();
+    if (val === CODE_CREATEUR) {
+      modeDémoActif = true;
+      paiementVerifie = true;
+      document.getElementById('kadCodeInput').value = '';
+      debloquerBoutonsPdfOpt2('✅ Mode créateur (KAD) activé : téléchargement PDF Option 2 débloqué.');
+      setGlobalStatus('Mode créateur activé pour l’Option 2.');
+    } else {
+      setGlobalStatus('Code créateur incorrect.', true);
+    }
+  }
+
+  function buildOption2DocumentHtml() {
     const v = {};
     FIELD_IDS.forEach(id => {
       const el = document.getElementById(id);
@@ -846,33 +914,17 @@ APC : Approche Par les Compétences</textarea>
     });
 
     return `
-      <h1>PORTFOLIO DE L'ÉLÈVE-MAÎTRE — 1ÈRE ANNÉE CAFOP</h1>
-      <p style="text-align:center;"><strong>${escapeHtml(v.cafopNom || 'CAFOP SUPÉRIEUR')}</strong> — Année de formation : <strong>${escapeHtml(v.anneeFormation || '2026-2027')}</strong></p>
+      <h1>OPTION 2 — FORMATION PROFESSIONNELLE JUSQU'À LA CONCLUSION</h1>
+      <p style="text-align:center;">
+        <strong>${escapeHtml(v.cafopNom || 'CAFOP SUPÉRIEUR')}</strong> — Année : <strong>${escapeHtml(v.anneeFormation || '2026-2027')}</strong>
+      </p>
+      <p><strong>Élève-maître :</strong> ${escapeHtml(v.nomPrenoms || 'Non renseigné')} — <strong>Parcours :</strong> ${escapeHtml(v.niveauParcours || 'Option 2')}</p>
 
-      <h2>Pages liminaires</h2>
-      <p><strong>Nom et Prénoms :</strong> ${escapeHtml(v.nomPrenoms || 'Non renseigné')}</p>
-      <p><strong>Date et lieu de naissance :</strong> ${escapeHtml(v.dateLieuNaissance || 'Non renseigné')}</p>
-      <p><strong>Diplômes obtenus :</strong> ${escapeHtml(v.diplomes || 'Non renseigné')}</p>
-      <p><strong>Qualités personnelles et loisirs :</strong> ${escapeHtml(v.qualitesLoisirs || 'Non renseigné')}</p>
-
-      <h3>Avant-propos</h3>
-      ${paragraphsFromText(v.ap_biographie)}
-
-      <h3>Présentation du CAFOP</h3>
-      ${paragraphsFromText(v.ap_cafop)}
-
-      <h3>Remerciements</h3>
-      ${paragraphsFromText(v.ap_remerciements)}
-
-      <h3>Sigles et abréviations</h3>
-      ${paragraphsFromText(v.ap_sigles)}
-
-      <div class="page-break"></div>
-      <h2>Introduction générale</h2>
+      <h2>Introduction</h2>
       ${paragraphsFromText(v.intro_contexte)}
 
-      <h2>Première partie : Formation professionnelle</h2>
-      <h3>1.1. Aspects théoriques (Recherche-action)</h3>
+      <h2>Formation professionnelle</h2>
+      <h3>Aspects théoriques (Recherche-action)</h3>
       <p><strong>Thème et problématique :</strong></p>
       ${paragraphsFromText(v.fp_theme)}
       <p><strong>Hypothèses et stratégies de collecte :</strong></p>
@@ -880,7 +932,7 @@ APC : Approche Par les Compétences</textarea>
       <p><strong>Plan d'action :</strong></p>
       ${paragraphsFromText(v.fp_plan_action)}
 
-      <h3>1.2. Aspects pratiques (Stages)</h3>
+      <h3>Aspects pratiques (Stages)</h3>
       <table>
         <tr>
           <th>IEPP &amp; École d'accueil</th>
@@ -902,17 +954,17 @@ APC : Approche Par les Compétences</textarea>
         </tr>
       </table>
 
-      <p><strong>1.2.1. Stage d'immersion :</strong></p>
+      <p><strong>Stage d'immersion :</strong></p>
       ${paragraphsFromText(v.stage_immersion_dev)}
 
-      <p><strong>1.2.2. Stage en tutelle :</strong></p>
+      <p><strong>Stage en tutelle :</strong></p>
       ${paragraphsFromText(v.stage_tutelle_dev)}
 
-      <p><strong>1.2.3. Synthèse des stages :</strong></p>
+      <p><strong>Synthèse des stages :</strong></p>
       ${paragraphsFromText(v.stage_synthese)}
 
       <div class="page-break"></div>
-      <h2>Deuxième partie : Développement personnel (1ère année)</h2>
+      <h2>Développement personnel</h2>
       <h3>Domaine 1 : Valeurs, éthique et déontologie</h3>
       ${paragraphsFromText(v.dp_domaine1)}
 
@@ -925,7 +977,7 @@ APC : Approche Par les Compétences</textarea>
       <h3>Domaine 4 : Développement personnel et professionnel</h3>
       ${paragraphsFromText(v.dp_domaine4)}
 
-      <h2>Conclusion partielle (1ère année)</h2>
+      <h2>Conclusion</h2>
       ${paragraphsFromText(v.conclusion_generale)}
 
       <h3>Bibliographie</h3>
@@ -934,7 +986,7 @@ APC : Approche Par les Compétences</textarea>
   }
 
   function genererApercu() {
-    document.getElementById('pdfContent').innerHTML = buildDocumentHtml();
+    document.getElementById('pdfContent').innerHTML = buildOption2DocumentHtml();
     document.getElementById('documentPreviewWrapper').style.display = 'block';
     document.getElementById('documentPreviewWrapper').scrollIntoView({ behavior: 'smooth' });
   }
@@ -943,13 +995,13 @@ APC : Approche Par les Compétences</textarea>
     if (!verifierRecu()) return;
     genererApercu();
     const element = document.getElementById('pdfContent');
-    const nom = (document.getElementById('nomPrenoms').value || 'Portfolio_1ere_Annee').trim().replace(/[^a-zA-Z0-9_-]+/g, '_');
+    const nom = (document.getElementById('nomPrenoms').value || 'Option2_Formation_Conclusion').trim().replace(/[^a-zA-Z0-9_-]+/g, '_');
 
     if (typeof html2pdf === 'function') {
       html2pdf()
         .set({
           margin: [15, 15, 15, 15],
-          filename: `${nom}_Portfolio_1ere_Annee.pdf`,
+          filename: `${nom}_Option2_Formation_Conclusion.pdf`,
           image: { type: 'jpeg', quality: 0.96 },
           html2canvas: { scale: 2, useCORS: true },
           jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
@@ -963,12 +1015,12 @@ APC : Approche Par les Compétences</textarea>
 
   function telechargerFichierDocument() {
     if (!verifierRecu()) return;
-    const nom = (document.getElementById('nomPrenoms').value || 'Portfolio_1ere_Annee').trim().replace(/[^a-zA-Z0-9_-]+/g, '_');
+    const nom = (document.getElementById('nomPrenoms').value || 'Option2_Formation_Conclusion').trim().replace(/[^a-zA-Z0-9_-]+/g, '_');
     const html = `<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <title>${escapeHtml(nom)} — Portfolio 1ère Année</title>
+  <title>${escapeHtml(nom)} — Option 2</title>
   <style>
     @page { size: A4 portrait; margin: 25mm; }
     body { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.5; color: #000; max-width: 210mm; margin: 0 auto; padding: 20px; }
@@ -982,42 +1034,55 @@ APC : Approche Par les Compétences</textarea>
   </style>
 </head>
 <body>
-  ${buildDocumentHtml()}
+  ${buildOption2DocumentHtml()}
 </body>
 </html>`;
     const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${nom}_Portfolio_1ere_Annee.html`;
+    a.download = `${nom}_Option2_Formation_Conclusion.html`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 4000);
-    setGlobalStatus('Document téléchargé avec succès.');
+    setGlobalStatus('Dossier Option 2 téléchargé.');
   }
 
   function sauvegarderManuellement() {
-    const data = {};
+    const fields = {};
     FIELD_IDS.forEach(id => {
       const el = document.getElementById(id);
-      if (el) data[id] = el.value;
+      if (el) fields[id] = el.value;
     });
-    localStorage.setItem(STORAGE_KEY_EXT, JSON.stringify(data));
-    setGlobalStatus('Brouillon enregistré sur cet appareil.');
+    const payload = {
+      fields,
+      choixPaiementOpt2,
+      recuDate: document.getElementById('recuDate').value || '',
+      recuMontant: document.getElementById('recuMontant').value || ''
+    };
+    localStorage.setItem(STORAGE_KEY_EXT, JSON.stringify(payload));
+    setGlobalStatus('Enregistré pour la prochaine fois.');
   }
 
   function chargerBrouillon() {
     const raw = localStorage.getItem(STORAGE_KEY_EXT);
     if (!raw) return;
     try {
-      const data = JSON.parse(raw);
+      const parsed = JSON.parse(raw);
+      const fields = parsed.fields || parsed;
       FIELD_IDS.forEach(id => {
         const el = document.getElementById(id);
-        if (el && typeof data[id] === 'string') {
-          el.value = data[id];
+        if (el && typeof fields[id] === 'string') {
+          el.value = fields[id];
         }
       });
+      if (['now', 'end'].includes(parsed.choixPaiementOpt2)) {
+        choixPaiementOpt2 = parsed.choixPaiementOpt2;
+      }
+      if (parsed.recuDate) document.getElementById('recuDate').value = parsed.recuDate;
+      if (parsed.recuMontant) document.getElementById('recuMontant').value = parsed.recuMontant;
+      mettreAJourAffichageChoixOpt2();
       setGlobalStatus('Brouillon chargé.');
     } catch (e) {
       setGlobalStatus('Impossible de charger le brouillon.', true);
@@ -1029,12 +1094,26 @@ APC : Approche Par les Compétences</textarea>
       const el = document.getElementById(id);
       if (el && id !== 'anneeFormation') el.value = '';
     });
+    choixPaiementOpt2 = '';
+    paiementVerifie = false;
+    recuCharge = false;
+    recuDataUrl = '';
+    document.getElementById('recuDate').value = '';
+    document.getElementById('recuMontant').value = '';
+    document.getElementById('recuFile').value = '';
+    document.getElementById('recuPreview').style.display = 'none';
+    document.getElementById('recuOcrNote').textContent = '';
     localStorage.removeItem(STORAGE_KEY_EXT);
     document.getElementById('documentPreviewWrapper').style.display = 'none';
+    mettreAJourAffichageChoixOpt2();
+    resetVerif();
     setGlobalStatus('Tous les champs ont été réinitialisés.');
   }
 
-  window.addEventListener('DOMContentLoaded', chargerBrouillon);
+  window.addEventListener('DOMContentLoaded', () => {
+    chargerBrouillon();
+    mettreAJourAffichageChoixOpt2();
+  });
 </script>
 </body>
 </html>
