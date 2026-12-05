@@ -289,7 +289,7 @@
         </div>
 
         <div class="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-          <span>📸 <strong>Formation professionnelle jusqu'à la conclusion :</strong> tarif fixe de <strong>2 000 FCFA</strong> (vérification par capture d'écran du reçu : date &amp; somme).</span>
+          <span>📸 <strong>Tarifs :</strong> Avant-propos, Remerciements &amp; Rapports de stage = <strong>1 500 F</strong> • Formation pro jusqu'à la conclusion = <strong>2 000 F</strong> • Tout = <strong>3 500 F</strong>.</span>
           <span class="text-emerald-700 font-semibold">📸 Photo cahier : transcription éditable en Avant-propos / Remerciements &amp; Annexes ailleurs</span>
         </div>
       </div>
@@ -381,7 +381,7 @@
           class="main-tab-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-200/70 transition inline-flex items-center gap-1.5 cursor-pointer"
         >
           <span>4. Aperçu PDF &amp; Vérification Reçu</span>
-          <span id="nav-price-pill" class="px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-900 text-[10px] font-extrabold">2 000 F</span>
+          <span id="nav-price-pill" class="px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-900 text-[10px] font-extrabold">1 500 F</span>
         </button>
       </div>
     </nav>
@@ -491,7 +491,7 @@
               <h2 class="font-extrabold text-slate-900 text-base">Questionnaire Avant-propos &amp; Remerciements</h2>
               <p class="text-[11px] text-slate-500">Les photos prises ici peuvent être transcrites, corrigées et intégrées directement dans la rédaction.</p>
             </div>
-            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 shrink-0">Forfait 2 000 F</span>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 shrink-0">Partie 1 : 1 500 F</span>
           </div>
 
           <div class="space-y-4 text-xs">
@@ -542,7 +542,7 @@
             <h2 class="font-extrabold text-slate-900 text-base">Questionnaire du Rapport de Stage (3 pages maximum)</h2>
             <p id="stage-year-hint" class="text-xs text-slate-500"></p>
           </div>
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Forfait 2 000 F</span>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Partie 1 : 1 500 F</span>
         </div>
 
         <!-- Informations générales & Structures d'accueil (Annexe 3) -->
@@ -634,24 +634,27 @@
         </button>
         <div class="flex items-center gap-2 flex-wrap">
           <button type="button" data-goto-tab="apercu-wave" class="px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold shadow-xs transition cursor-pointer">
-            Aperçu &amp; Vérification Reçu (2 000 F)
+            Aperçu &amp; Vérification Reçu
           </button>
           <button type="button" data-goto-tab="recherche" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition cursor-pointer">
-            Recherche-Action &amp; Compétences →
+            Formation pro &amp; Conclusion (2 000 F) →
           </button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== ONGLET 3 : RECHERCHE-ACTION & DÉVELOPPEMENT PERSONNEL ==================== -->
+    <!-- ==================== ONGLET 3 : FORMATION PROFESSIONNELLE JUSQU'À LA CONCLUSION (2 000 F) ==================== -->
     <section id="panel-recherche" class="tab-panel hidden space-y-5 anim-enter">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
 
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-2xs space-y-4">
-          <div class="border-b border-slate-100 pb-3">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">I. Formation Professionnelle — Aspects théoriques</span>
-            <h2 class="font-extrabold text-slate-900 text-base">Démarche de Recherche-Action</h2>
-            <p id="ra-year-rule" class="text-xs text-slate-500"></p>
+          <div class="border-b border-slate-100 pb-3 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">I. Formation Professionnelle — Aspects théoriques</span>
+              <h2 class="font-extrabold text-slate-900 text-base">Démarche de Recherche-Action</h2>
+              <p id="ra-year-rule" class="text-xs text-slate-500"></p>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 shrink-0">Partie 2 : 2 000 F</span>
           </div>
 
           <div id="ra-dynamic-fields" class="space-y-3 text-xs"></div>
@@ -660,10 +663,13 @@
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-2xs space-y-4">
-          <div class="border-b border-slate-100 pb-3">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">II. Développement Personnel &amp; Conclusion</span>
-            <h2 class="font-extrabold text-slate-900 text-base">Référentiel Métier &amp; Auto-évaluation</h2>
-            <p id="dp-year-rule" class="text-xs text-slate-500"></p>
+          <div class="border-b border-slate-100 pb-3 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">II. Développement Personnel &amp; Conclusion</span>
+              <h2 class="font-extrabold text-slate-900 text-base">Référentiel Métier &amp; Conclusion</h2>
+              <p id="dp-year-rule" class="text-xs text-slate-500"></p>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 shrink-0">Partie 2 : 2 000 F</span>
           </div>
 
           <div id="dp-dynamic-fields" class="space-y-3 text-xs"></div>
@@ -684,25 +690,25 @@
     <section id="panel-apercu-wave" class="tab-panel hidden space-y-5 anim-enter">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-        <!-- Colonne gauche : Facture, Capture d'écran du reçu & Code Créateur -->
+        <!-- Colonne gauche : Facture dynamique (1 500 F / 2 000 F / 3 500 F), Capture d'écran du reçu & Code Créateur -->
         <div class="lg:col-span-4 space-y-4">
           <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
             <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
               <div>
-                <h2 class="font-extrabold text-sm">Formation pro jusqu'à la conclusion</h2>
-                <p class="text-[11px] text-slate-300">Tarif fixe unique : 2 000 FCFA</p>
+                <h2 class="font-extrabold text-sm">Récapitulatif selon les parties</h2>
+                <p class="text-[11px] text-slate-300">Partie 1 : 1 500 F • Partie 2 : 2 000 F • Tout : 3 500 F</p>
               </div>
-              <span id="invoice-total-badge" class="text-base font-extrabold text-amber-300">2 000 FCFA</span>
+              <span id="invoice-total-badge" class="text-base font-extrabold text-amber-300">1 500 FCFA</span>
             </div>
             <div id="invoice-lines-container" class="p-4 space-y-2 text-xs"></div>
           </div>
 
-          <!-- Carte Vérification par Capture d'Écran (Date + Somme envoyée 2 000 F) -->
+          <!-- Carte Vérification par Capture d'Écran (Date + Somme envoyée) -->
           <div class="bg-white rounded-2xl border-2 border-cyan-500/40 shadow-xs overflow-hidden">
             <div class="px-4 py-3 bg-gradient-to-r from-cyan-700 to-sky-700 text-white flex items-center justify-between">
               <div>
                 <h2 class="font-extrabold text-sm">Vérification du Reçu (Capture d'écran)</h2>
-                <p class="text-[11px] text-cyan-50">Vérifiez la capture, la date et la somme (2 000 F)</p>
+                <p class="text-[11px] text-cyan-50">Vérifiez la capture, la date et la somme envoyée</p>
               </div>
               <span id="unlock-status-badge" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-900">
                 En attente
@@ -712,7 +718,7 @@
             <div class="p-4 space-y-3 text-xs">
               <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 leading-relaxed space-y-1">
                 <p id="receipt-instruction-text" class="font-semibold">
-                  Joignez la capture d'écran de votre reçu, puis indiquez la date et la somme envoyée (2 000 FCFA) pour débloquer l'export PDF.
+                  Joignez la capture d'écran de votre reçu, puis indiquez la date et la somme envoyée pour débloquer l'export PDF.
                 </p>
               </div>
 
@@ -746,7 +752,7 @@
                     type="number"
                     min="0"
                     step="1"
-                    placeholder="2000"
+                    placeholder="1500, 2000 ou 3500"
                     class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:border-cyan-600 outline-none"
                   />
                 </div>
@@ -756,7 +762,7 @@
                   type="button"
                   class="w-full py-2.5 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold transition cursor-pointer"
                 >
-                  ✔ Vérifier la capture, la date et la somme (2 000 F)
+                  ✔ Vérifier la capture, la date et la somme
                 </button>
               </div>
 
@@ -949,7 +955,8 @@
 
       const STORAGE_KEY = 'portfolio_cafop_pro_final_v1';
       const ACTIVATION_CODE = 'KAD';
-      const FIXED_PRO_TO_CONCLUSION_PRICE = 2000;
+      const PART1_PRICE = 1500;
+      const PART2_PRICE = 2000;
 
       const YEAR_CONFIG = {
         '1': {
@@ -1204,15 +1211,30 @@
 
       function computeInvoice() {
         const f = state.fields;
-        const hasRA = [f.raStep1, f.raStep2, f.raStep3, f.raStep4, f.raStep5].some((v) => (v || '').trim().length > 0);
-        const hasDP = [f.dpCompetencies, f.dpValuesBefore, f.dpValuesDuring, f.dpValuesAfter, f.generalConclusion].some((v) => (v || '').trim().length > 0);
+        const hasPart1 = [
+          f.avantPropos, f.avantProposTranscription,
+          f.remerciements, f.remerciementsTranscription,
+          f.stagePeriod, f.stageSchool, f.stageIntro,
+          f.stageActivities, f.stageAnalysis, f.stageConclusion
+        ].some((v) => (v || '').trim().length > 0);
+
+        const hasPart2 = [
+          f.raStep1, f.raStep2, f.raStep3, f.raStep4, f.raStep5,
+          f.dpCompetencies, f.dpValuesBefore, f.dpValuesDuring, f.dpValuesAfter,
+          f.generalConclusion
+        ].some((v) => (v || '').trim().length > 0);
+
+        const part1Amount = hasPart1 ? PART1_PRICE : 0;
+        const part2Amount = hasPart2 ? PART2_PRICE : 0;
+        const rawTotal = part1Amount + part2Amount;
+        const total = rawTotal > 0 ? rawTotal : PART1_PRICE;
+
         return {
-          basePack: FIXED_PRO_TO_CONCLUSION_PRICE,
-          hasRA,
-          raAddon: 0,
-          hasDP,
-          dpAddon: 0,
-          total: FIXED_PRO_TO_CONCLUSION_PRICE
+          hasPart1,
+          hasPart2,
+          part1Amount,
+          part2Amount,
+          total
         };
       }
 
@@ -1849,26 +1871,26 @@
         const inv = computeInvoice();
         const unlocked = Boolean(state.isUnlocked || state.isDemoMode);
 
-        dom.navPricePill.textContent = '2 000 F';
-        dom.invoiceTotalBadge.textContent = formatFCFA(FIXED_PRO_TO_CONCLUSION_PRICE);
+        dom.navPricePill.textContent = `${inv.total.toLocaleString('fr-FR')} F`;
+        dom.invoiceTotalBadge.textContent = formatFCFA(inv.total);
 
         dom.invoiceLinesContainer.innerHTML = `
           <div class="flex items-center justify-between text-slate-700 py-1 border-b border-slate-100">
-            <span>Formation professionnelle jusqu'à la conclusion (tarif unique)</span>
-            <span class="font-bold text-slate-900 shrink-0 ml-2">${formatFCFA(FIXED_PRO_TO_CONCLUSION_PRICE)}</span>
+            <span>Avant-propos, Remerciements &amp; Rapports de stage ${inv.hasPart1 ? '(renseignés)' : '(base)'}</span>
+            <span class="font-bold text-slate-900 shrink-0 ml-2">${formatFCFA(inv.part1Amount > 0 ? inv.part1Amount : PART1_PRICE)}</span>
           </div>
-          <div class="flex items-center justify-between text-slate-600 py-1 border-b border-slate-100 text-[11px]">
-            <span>Inclus : Recherche-Action (${inv.hasRA ? 'renseignée' : 'à renseigner'}) &amp; Conclusion (${inv.hasDP ? 'renseignée' : 'à renseigner'})</span>
-            <span class="font-semibold text-emerald-700 shrink-0 ml-2">Inclus</span>
+          <div class="flex items-center justify-between text-slate-700 py-1 border-b border-slate-100">
+            <span>Formation pro jusqu'à la conclusion (${inv.hasPart2 ? 'renseignée' : 'non renseignée'})</span>
+            <span class="font-bold ${inv.hasPart2 ? 'text-slate-900' : 'text-slate-400'} shrink-0 ml-2">${inv.hasPart2 ? '+ ' + formatFCFA(PART2_PRICE) : '0 FCFA'}</span>
           </div>
           <div class="pt-2 border-t border-slate-200 flex items-center justify-between text-sm font-extrabold text-slate-900">
-            <span>Prix fixe</span>
-            <span class="text-cyan-700">${formatFCFA(FIXED_PRO_TO_CONCLUSION_PRICE)}</span>
+            <span>Total (${inv.hasPart1 && inv.hasPart2 ? 'Tout fait' : inv.hasPart2 ? 'Partie 2 seule' : 'Partie 1'})</span>
+            <span class="text-cyan-700">${formatFCFA(inv.total)}</span>
           </div>
         `;
 
         dom.receiptInstructionText.textContent =
-          "Joignez la capture d'écran de votre reçu, puis indiquez la date et la somme envoyée (2 000 FCFA) pour débloquer l'export PDF.";
+          `Joignez la capture d'écran de votre reçu, puis indiquez la date et la somme envoyée (${inv.total.toLocaleString('fr-FR')} FCFA) pour débloquer l'export PDF.`;
 
         if (state.receiptScreenshot) {
           dom.receiptPreviewImg.src = state.receiptScreenshot;
@@ -1896,7 +1918,7 @@
 
           dom.previewModeTag.textContent = state.isDemoMode
             ? 'Mode Démo (KAD) : PDF débloqué'
-            : 'Reçu 2 000 F vérifié : Export PDF disponible';
+            : 'Reçu vérifié : Export PDF disponible';
           dom.previewModeTag.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900';
 
           dom.headerDemoLabel.textContent = state.isDemoMode ? 'Mode Démo (KAD) ✓' : 'Code Créateur';
@@ -1909,19 +1931,20 @@
           dom.unlockStatusBadge.textContent = 'En attente';
           dom.unlockStatusBadge.className = 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-900';
 
-          dom.previewModeTag.textContent = 'En attente de capture / date / 2 000 F';
+          dom.previewModeTag.textContent = 'En attente de capture / date / somme';
           dom.previewModeTag.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900';
 
           dom.headerDemoLabel.textContent = 'Code Créateur';
 
           dom.btnTriggerPrintPdf.className = 'w-full py-3 px-4 rounded-xl bg-slate-200 text-slate-500 font-extrabold transition flex items-center justify-center gap-2 cursor-not-allowed';
-          dom.btnPrintLabel.textContent = 'Imprimer / PDF (2 000 F à vérifier)';
+          dom.btnPrintLabel.textContent = `Imprimer / PDF (${inv.total.toLocaleString('fr-FR')} F à vérifier)`;
 
           dom.btnDownloadOfflineDoc.className = 'w-full py-2.5 px-4 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 font-bold transition flex items-center justify-center gap-2 cursor-not-allowed';
         }
       }
 
       function verifyReceiptSubmission() {
+        const inv = computeInvoice();
         const dateVal = (dom.receiptDateInput.value || '').trim();
         const amountVal = parseInt(dom.receiptAmountInput.value, 10);
 
@@ -1940,22 +1963,22 @@
           showToast('Indiquez la date figurant sur le reçu.', 'error');
           return;
         }
-        if (isNaN(amountVal) || amountVal !== FIXED_PRO_TO_CONCLUSION_PRICE) {
+        if (isNaN(amountVal) || amountVal !== inv.total) {
           state.isUnlocked = false;
           renderBillingAndWave();
-          showToast('La somme envoyée doit être exactement de 2 000 FCFA.', 'error');
+          showToast(`La somme envoyée doit être de ${inv.total.toLocaleString('fr-FR')} FCFA.`, 'error');
           return;
         }
 
         state.isUnlocked = true;
         saveState();
         renderBillingAndWave();
-        showToast(`Reçu vérifié (${dateVal} • 2 000 FCFA) : PDF débloqué.`);
+        showToast(`Reçu vérifié (${dateVal} • ${formatFCFA(amountVal)}) : PDF débloqué.`);
       }
 
       function executePrintAction() {
         if (!state.isUnlocked && !state.isDemoMode) {
-          showToast('Vérifiez la capture d’écran, la date et la somme 2 000 F (ou entrez le code créateur) pour exporter en PDF.', 'error');
+          showToast('Vérifiez la capture d’écran, la date et la somme (ou entrez le code créateur) pour exporter en PDF.', 'error');
           return;
         }
         renderOfficialDocument();
@@ -1969,7 +1992,7 @@
 
       function downloadStandaloneDocument() {
         if (!state.isUnlocked && !state.isDemoMode) {
-          showToast('Vérifiez la capture d’écran, la date et la somme 2 000 F (ou entrez le code créateur) pour télécharger.', 'error');
+          showToast('Vérifiez la capture d’écran, la date et la somme (ou entrez le code créateur) pour télécharger.', 'error');
           return;
         }
         const safeName = (state.fields.fullName || 'Portfolio_Eleve_Maitre').trim().replace(/[^a-zA-Z0-9_-]+/g, '_');
@@ -2215,7 +2238,7 @@
           state.receiptScreenshot = dataUrl;
           state.isUnlocked = false;
           renderBillingAndWave();
-          showToast('Capture d’écran du reçu jointe : renseignez la date et la somme (2 000 F).');
+          showToast('Capture d’écran du reçu jointe : renseignez la date et la somme.');
         });
         e.target.value = '';
       });
@@ -2238,7 +2261,7 @@
       dom.btnDownloadOfflineDoc.addEventListener('click', downloadStandaloneDocument);
       dom.btnOpenPrintableModal.addEventListener('click', () => {
         if (!state.isUnlocked && !state.isDemoMode) {
-          showToast('Vérifiez la capture d’écran, la date et la somme 2 000 F (ou entrez le code créateur).', 'error');
+          showToast('Vérifiez la capture d’écran, la date et la somme (ou entrez le code créateur).', 'error');
           return;
         }
         renderOfficialDocument();
