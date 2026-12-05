@@ -11,6 +11,7 @@
       --primary: #0f4c81;
       --primary-dark: #093256;
       --accent: #e67e22;
+      --wave: #0284c7;
       --bg: #f4f7fa;
       --card: #ffffff;
       --text: #1f2937;
@@ -69,6 +70,8 @@
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-wave { background: var(--wave); color: #fff; }
+    .btn-wave:hover:not(:disabled) { filter: brightness(0.94); }
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-accent:hover:not(:disabled) { opacity: 0.92; }
     .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
@@ -192,6 +195,26 @@
       align-items: center;
     }
 
+    .wave-banner {
+      background: #f0f9ff;
+      border: 1.5px solid #7dd3fc;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .wave-banner p {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #0c4a6e;
+      word-break: break-word;
+    }
+    .wave-banner a.wave-inline-link {
+      color: #0284c7;
+      text-decoration: underline;
+      font-weight: 700;
+    }
+
     .tarif-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -204,8 +227,7 @@
       border: 2px solid var(--border);
       border-radius: 10px;
       padding: 14px;
-      cursor: pointer;
-      transition: 0.2s;
+      background: #fff;
     }
     .tarif-card.active {
       border-color: var(--primary);
@@ -513,6 +535,506 @@ APC : Approche Par les Compétences</textarea>
     </div>
   </div>
 
-  <!-- 7. TARIFS & VÉRIFICATION PAR CAPTURE D'ÉCRAN -->
+  <!-- 7. PAIEMENT WAVE 2 000 F + VÉRIFICATION PAR CAPTURE D'ÉCRAN -->
   <div class="card">
-    <span class="badge">
+    <span class="badge">PAIEMENT WAVE 2 000 F &amp; VÉRIFICATION DU REÇU</span>
+    <h2>7. Payer 2 000 FCFA avec Wave &amp; Vérification par capture d'écran</h2>
+    <p style="font-size:0.9rem; color:var(--muted); margin-top:0;">
+      Le tarif de cette extension 1ère année (de la formation professionnelle jusqu'à la conclusion) est de <strong>2 000 FCFA</strong>. Payez avec Wave ci-dessous, puis joignez la capture d'écran de votre reçu : le site contrôle <strong>la capture</strong>, <strong>la date</strong> et <strong>la somme envoyée (2 000 FCFA)</strong>.
+    </p>
+
+    <div class="wave-banner">
+      <p id="waveInstructionText">
+        Veuillez Payer D.Ly Cash 2.000F avec Wave en cliquant sur ce lien
+        <a class="wave-inline-link" href="https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/?amount=2000" target="_blank" rel="noopener noreferrer">
+          https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/?amount=2000
+        </a>. Ajoutez cet expéditeur à vos contacts pour rendre le lien cliquable.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <a href="https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/?amount=2000" target="_blank" rel="noopener noreferrer" class="btn btn-wave">
+          💳 Payer 2 000 F avec Wave
+        </a>
+        <button type="button" class="btn btn-outline" onclick="copierMessageWave()">
+          📋 Copier le message &amp; le lien
+        </button>
+      </div>
+    </div>
+
+    <div class="tarif-grid">
+      <div class="tarif-card active">
+        <div style="font-weight:700; font-size:0.95rem;">Extension 1ère Année (Formation → Conclusion)</div>
+        <div class="tarif-price">2 000 FCFA</div>
+        <div style="font-size:0.82rem; color:var(--muted); margin-top:4px;">
+          Scan OCR + Recherche-Action + Stages + Domaines 1 à 4 + Conclusion partielle + Bibliographie.
+        </div>
+      </div>
+      <div class="tarif-card">
+        <div style="font-weight:700; font-size:0.95rem;">Ce que le site vérifie sur votre reçu</div>
+        <div style="font-size:0.86rem; color:var(--text); margin-top:6px;">
+          • Capture d'écran du reçu jointe<br/>
+          • Date du reçu renseignée<br/>
+          • Somme envoyée : <strong>2 000 FCFA</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="verif-box" id="verifBox">
+      <div class="grid-3">
+        <div class="field" style="margin-bottom:0;">
+          <label for="recuFile">1. Capture d'écran du reçu *</label>
+          <input type="file" id="recuFile" accept="image/*" onchange="handleRecuChange(event)" />
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="recuDate">2. Date figurant sur le reçu *</label>
+          <input type="date" id="recuDate" onchange="resetVerif()" />
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="recuMontant">3. Somme envoyée (FCFA) *</label>
+          <input type="number" id="recuMontant" placeholder="2000" oninput="resetVerif()" />
+        </div>
+      </div>
+
+      <img id="recuPreview" alt="Aperçu du reçu" />
+      <div id="recuOcrNote" style="font-size:0.8rem; color:var(--muted); margin-top:6px;"></div>
+
+      <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <button type="button" class="btn btn-primary" onclick="verifierRecu()">✔ Vérifier capture, date et somme (2 000 F)</button>
+        <span id="verifStatus" class="verif-status ko">🔒 En attente : capture d'écran, date et somme de 2 000 FCFA à vérifier.</span>
+      </div>
+    </div>
+
+    <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px;">
+      <button type="button" class="btn btn-accent" onclick="genererApercu()">👁️ Aperçu du portfolio</button>
+      <button type="button" id="btnExportPdf" class="btn btn-success" disabled onclick="exporterPDF()">📄 Télécharger le PDF</button>
+      <button type="button" id="btnDownloadDoc" class="btn btn-primary" disabled onclick="telechargerFichierDocument()">⬇️ Télécharger le document (.html)</button>
+    </div>
+  </div>
+
+  <!-- APERÇU DU DOCUMENT -->
+  <div id="documentPreviewWrapper" class="card">
+    <h2>Aperçu structuré du portfolio (1ère Année)</h2>
+    <div id="pdfContent"></div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY_EXT = 'portfolio_cafop_1ere_annee_kad_v1';
+  const WAVE_PAYMENT_URL_2000 = 'https://pay.wave.com/m/M_ci_D_Q3B2l2RAPm/c/ci/?amount=2000';
+  const WAVE_PAYMENT_MESSAGE = `Veuillez Payer D.Ly Cash 2.000F avec Wave en cliquant sur ce lien ${WAVE_PAYMENT_URL_2000}. Ajoutez cet expéditeur à vos contacts pour rendre le lien cliquable.`;
+  const MONTANT_REQUIS_EXT = 2000;
+
+  const FIELD_IDS = [
+    'nomPrenoms', 'dateLieuNaissance', 'cafopNom', 'anneeFormation',
+    'diplomes', 'qualitesLoisirs', 'ap_biographie', 'ap_cafop',
+    'ap_remerciements', 'ap_sigles', 'intro_contexte', 'fp_theme',
+    'fp_hypotheses', 'fp_plan_action', 'stage_ecole', 'stage_periode',
+    'stage_directeur', 'stage_maitre', 'stage_effectif_ecole',
+    'stage_effectif_classe', 'stage_immersion_dev', 'stage_tutelle_dev',
+    'stage_synthese', 'dp_domaine1', 'dp_domaine2', 'dp_domaine3',
+    'dp_domaine4', 'conclusion_generale', 'bibliographie'
+  ];
+
+  let recuCharge = false;
+  let recuDataUrl = '';
+  let recuOcrText = '';
+  let paiementVerifie = false;
+
+  function setGlobalStatus(msg, isError = false) {
+    const el = document.getElementById('globalStatus');
+    el.style.color = isError ? '#b91c1c' : '#15803d';
+    el.textContent = msg;
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function paragraphsFromText(text, fallback = 'À compléter.') {
+    const clean = String(text || '').trim();
+    if (!clean) return `<p style="color:#555; font-style:italic;">${escapeHtml(fallback)}</p>`;
+    return clean
+      .split(/\n+/)
+      .map(line => line.trim())
+      .filter(Boolean)
+      .map(line => `<p>${escapeHtml(line)}</p>`)
+      .join('');
+  }
+
+  function copierMessageWave() {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(WAVE_PAYMENT_MESSAGE)
+        .then(() => setGlobalStatus('Message et lien Wave (2 000 F) copiés.'))
+        .catch(() => fallbackCopy(WAVE_PAYMENT_MESSAGE));
+    } else {
+      fallbackCopy(WAVE_PAYMENT_MESSAGE);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const tmp = document.createElement('input');
+    tmp.value = text;
+    document.body.appendChild(tmp);
+    tmp.select();
+    try {
+      document.execCommand('copy');
+      setGlobalStatus('Message et lien Wave (2 000 F) copiés.');
+    } catch (e) {
+      setGlobalStatus('Copie manuelle requise.', true);
+    }
+    document.body.removeChild(tmp);
+  }
+
+  function traiterPhoto(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+
+    const preview = document.getElementById('ocrPreview');
+    const progressWrap = document.getElementById('ocrProgressWrap');
+    const progressBar = document.getElementById('ocrProgressBar');
+    const statusEl = document.getElementById('ocrStatus');
+
+    const reader = new FileReader();
+    reader.onload = async function (e) {
+      preview.src = e.target.result;
+      preview.style.display = 'inline-block';
+      progressWrap.style.display = 'block';
+      progressBar.style.width = '10%';
+      statusEl.textContent = 'Lecture du texte sur la photo en cours...';
+
+      try {
+        const worker = await Tesseract.createWorker('fra', 1, {
+          logger: (m) => {
+            if (m.status === 'recognizing text' && typeof m.progress === 'number') {
+              progressBar.style.width = `${Math.min(100, Math.round(m.progress * 100))}%`;
+            }
+          }
+        });
+        const { data } = await worker.recognize(e.target.result);
+        await worker.terminate();
+
+        const cleaned = (data && data.text ? data.text : '')
+          .split(/\r?\n/)
+          .map(l => l.trim())
+          .filter(l => l && /[A-Za-zÀ-ÖØ-öø-ÿ0-9]/.test(l))
+          .join('\n');
+
+        document.getElementById('ocrResultText').value = cleaned;
+        progressBar.style.width = '100%';
+        statusEl.textContent = 'Texte extrait. Vérifiez et cliquez sur « Ajouter dans cette rubrique ».';
+      } catch (err) {
+        statusEl.textContent = 'OCR indisponible sur cette image : vous pouvez saisir le texte manuellement.';
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function transfererTexteOCR() {
+    const text = document.getElementById('ocrResultText').value.trim();
+    const targetId = document.getElementById('targetFieldSelect').value;
+    const targetEl = document.getElementById(targetId);
+
+    if (!text) {
+      setGlobalStatus('Aucun texte à ajouter depuis la zone OCR.', true);
+      return;
+    }
+    if (!targetEl) return;
+
+    targetEl.value = targetEl.value.trim() ? `${targetEl.value.trim()}\n\n${text}` : text;
+    sauvegarderManuellement();
+    setGlobalStatus('Texte ajouté à la rubrique sélectionnée et enregistré.');
+  }
+
+  function handleRecuChange(event) {
+    const file = event.target.files && event.target.files[0];
+    const preview = document.getElementById('recuPreview');
+    const ocrNote = document.getElementById('recuOcrNote');
+
+    if (!file) {
+      recuCharge = false;
+      recuDataUrl = '';
+      recuOcrText = '';
+      preview.style.display = 'none';
+      ocrNote.textContent = '';
+      resetVerif();
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = async function (e) {
+      recuDataUrl = e.target.result;
+      recuCharge = true;
+      recuOcrText = '';
+      preview.src = recuDataUrl;
+      preview.style.display = 'inline-block';
+      ocrNote.textContent = 'Lecture de la date et de la somme sur la capture en cours...';
+      resetVerif();
+
+      if (window.Tesseract && typeof window.Tesseract.recognize === 'function') {
+        try {
+          const res = await window.Tesseract.recognize(recuDataUrl, 'fra');
+          recuOcrText = (res && res.data && res.data.text) || '';
+          const found2000 = /2\s*[.,\s]?\s*000/.test(recuOcrText);
+          const foundDate = /(\d{2}[\/\-]\d{2}[\/\-]\d{4}|\d{4}[\/\-]\d{2}[\/\-]\d{2})/.test(recuOcrText);
+          ocrNote.textContent =
+            `Analyse capture : ${foundDate ? 'date détectée' : 'vérifiez la date'} • ${found2000 ? 'montant 2 000 F détecté' : 'vérifiez la somme 2 000 F'}.`;
+        } catch (err) {
+          ocrNote.textContent = 'Capture jointe : renseignez la date et la somme (2000) puis cliquez sur Vérifier.';
+        }
+      } else {
+        ocrNote.textContent = 'Capture jointe : renseignez la date et la somme (2000) puis cliquez sur Vérifier.';
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function resetVerif() {
+    paiementVerifie = false;
+    const box = document.getElementById('verifBox');
+    const status = document.getElementById('verifStatus');
+    const btnPdf = document.getElementById('btnExportPdf');
+    const btnDoc = document.getElementById('btnDownloadDoc');
+
+    box.classList.remove('verified');
+    status.className = 'verif-status ko';
+    status.textContent = "🔒 En attente : capture d'écran, date et somme de 2 000 FCFA à vérifier.";
+    btnPdf.disabled = true;
+    btnDoc.disabled = true;
+  }
+
+  function verifierRecu() {
+    const dateVal = document.getElementById('recuDate').value.trim();
+    const montantVal = parseInt(document.getElementById('recuMontant').value, 10);
+    const box = document.getElementById('verifBox');
+    const status = document.getElementById('verifStatus');
+    const btnPdf = document.getElementById('btnExportPdf');
+    const btnDoc = document.getElementById('btnDownloadDoc');
+
+    if (!recuCharge) {
+      resetVerif();
+      status.textContent = "❌ Veuillez joindre la capture d'écran du reçu.";
+      return false;
+    }
+    if (!dateVal) {
+      resetVerif();
+      status.textContent = "❌ Veuillez indiquer la date figurant sur le reçu.";
+      return false;
+    }
+    if (isNaN(montantVal) || montantVal !== MONTANT_REQUIS_EXT) {
+      resetVerif();
+      status.textContent = `❌ Somme envoyée (${isNaN(montantVal) ? 'non saisie' : montantVal + ' F'}) différente de 2 000 FCFA.`;
+      return false;
+    }
+
+    paiementVerifie = true;
+    box.classList.add('verified');
+    status.className = 'verif-status ok';
+    status.textContent = `✅ Vérifié : capture jointe, date (${dateVal}) et somme (2 000 FCFA) validées.`;
+    btnPdf.disabled = false;
+    btnDoc.disabled = false;
+    return true;
+  }
+
+  function buildDocumentHtml() {
+    const v = {};
+    FIELD_IDS.forEach(id => {
+      const el = document.getElementById(id);
+      v[id] = el ? el.value : '';
+    });
+
+    return `
+      <h1>PORTFOLIO DE L'ÉLÈVE-MAÎTRE — 1ÈRE ANNÉE CAFOP</h1>
+      <p style="text-align:center;"><strong>${escapeHtml(v.cafopNom || 'CAFOP SUPÉRIEUR')}</strong> — Année de formation : <strong>${escapeHtml(v.anneeFormation || '2026-2027')}</strong></p>
+
+      <h2>Pages liminaires</h2>
+      <p><strong>Nom et Prénoms :</strong> ${escapeHtml(v.nomPrenoms || 'Non renseigné')}</p>
+      <p><strong>Date et lieu de naissance :</strong> ${escapeHtml(v.dateLieuNaissance || 'Non renseigné')}</p>
+      <p><strong>Diplômes obtenus :</strong> ${escapeHtml(v.diplomes || 'Non renseigné')}</p>
+      <p><strong>Qualités personnelles et loisirs :</strong> ${escapeHtml(v.qualitesLoisirs || 'Non renseigné')}</p>
+
+      <h3>Avant-propos</h3>
+      ${paragraphsFromText(v.ap_biographie)}
+
+      <h3>Présentation du CAFOP</h3>
+      ${paragraphsFromText(v.ap_cafop)}
+
+      <h3>Remerciements</h3>
+      ${paragraphsFromText(v.ap_remerciements)}
+
+      <h3>Sigles et abréviations</h3>
+      ${paragraphsFromText(v.ap_sigles)}
+
+      <div class="page-break"></div>
+      <h2>Introduction générale</h2>
+      ${paragraphsFromText(v.intro_contexte)}
+
+      <h2>Première partie : Formation professionnelle</h2>
+      <h3>1.1. Aspects théoriques (Recherche-action)</h3>
+      <p><strong>Thème et problématique :</strong></p>
+      ${paragraphsFromText(v.fp_theme)}
+      <p><strong>Hypothèses et stratégies de collecte :</strong></p>
+      ${paragraphsFromText(v.fp_hypotheses)}
+      <p><strong>Plan d'action :</strong></p>
+      ${paragraphsFromText(v.fp_plan_action)}
+
+      <h3>1.2. Aspects pratiques (Stages)</h3>
+      <table>
+        <tr>
+          <th>IEPP &amp; École d'accueil</th>
+          <td>${escapeHtml(v.stage_ecole)}</td>
+          <th>Période</th>
+          <td>${escapeHtml(v.stage_periode)}</td>
+        </tr>
+        <tr>
+          <th>Directeur(trice)</th>
+          <td>${escapeHtml(v.stage_directeur)}</td>
+          <th>Maître(sse) &amp; Classe</th>
+          <td>${escapeHtml(v.stage_maitre)}</td>
+        </tr>
+        <tr>
+          <th>Effectif école</th>
+          <td>${escapeHtml(v.stage_effectif_ecole)}</td>
+          <th>Effectif classe</th>
+          <td>${escapeHtml(v.stage_effectif_classe)}</td>
+        </tr>
+      </table>
+
+      <p><strong>1.2.1. Stage d'immersion :</strong></p>
+      ${paragraphsFromText(v.stage_immersion_dev)}
+
+      <p><strong>1.2.2. Stage en tutelle :</strong></p>
+      ${paragraphsFromText(v.stage_tutelle_dev)}
+
+      <p><strong>1.2.3. Synthèse des stages :</strong></p>
+      ${paragraphsFromText(v.stage_synthese)}
+
+      <div class="page-break"></div>
+      <h2>Deuxième partie : Développement personnel (1ère année)</h2>
+      <h3>Domaine 1 : Valeurs, éthique et déontologie</h3>
+      ${paragraphsFromText(v.dp_domaine1)}
+
+      <h3>Domaine 2 : Pédagogie et gestion des classes</h3>
+      ${paragraphsFromText(v.dp_domaine2)}
+
+      <h3>Domaine 3 : Évaluation des acquis</h3>
+      ${paragraphsFromText(v.dp_domaine3)}
+
+      <h3>Domaine 4 : Développement personnel et professionnel</h3>
+      ${paragraphsFromText(v.dp_domaine4)}
+
+      <h2>Conclusion partielle (1ère année)</h2>
+      ${paragraphsFromText(v.conclusion_generale)}
+
+      <h3>Bibliographie</h3>
+      ${paragraphsFromText(v.bibliographie)}
+    `;
+  }
+
+  function genererApercu() {
+    document.getElementById('pdfContent').innerHTML = buildDocumentHtml();
+    document.getElementById('documentPreviewWrapper').style.display = 'block';
+    document.getElementById('documentPreviewWrapper').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function exporterPDF() {
+    if (!verifierRecu()) return;
+    genererApercu();
+    const element = document.getElementById('pdfContent');
+    const nom = (document.getElementById('nomPrenoms').value || 'Portfolio_1ere_Annee').trim().replace(/[^a-zA-Z0-9_-]+/g, '_');
+
+    if (typeof html2pdf === 'function') {
+      html2pdf()
+        .set({
+          margin: [15, 15, 15, 15],
+          filename: `${nom}_Portfolio_1ere_Annee.pdf`,
+          image: { type: 'jpeg', quality: 0.96 },
+          html2canvas: { scale: 2, useCORS: true },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        })
+        .from(element)
+        .save();
+    } else {
+      window.print();
+    }
+  }
+
+  function telechargerFichierDocument() {
+    if (!verifierRecu()) return;
+    const nom = (document.getElementById('nomPrenoms').value || 'Portfolio_1ere_Annee').trim().replace(/[^a-zA-Z0-9_-]+/g, '_');
+    const html = `<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>${escapeHtml(nom)} — Portfolio 1ère Année</title>
+  <style>
+    @page { size: A4 portrait; margin: 25mm; }
+    body { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.5; color: #000; max-width: 210mm; margin: 0 auto; padding: 20px; }
+    h1 { font-size: 14pt; text-align: center; border-bottom: 1px solid #000; padding-bottom: 6px; text-transform: uppercase; }
+    h2 { font-size: 13pt; margin-top: 14pt; text-transform: uppercase; }
+    h3 { font-size: 12pt; margin-top: 10pt; text-transform: uppercase; }
+    p { text-align: justify; margin: 0 0 8pt; }
+    table { width: 100%; border-collapse: collapse; margin: 10pt 0; font-size: 11pt; }
+    th, td { border: 1px solid #000; padding: 6px 8px; text-align: left; }
+    .page-break { page-break-before: always; break-before: page; }
+  </style>
+</head>
+<body>
+  ${buildDocumentHtml()}
+</body>
+</html>`;
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${nom}_Portfolio_1ere_Annee.html`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    setGlobalStatus('Document téléchargé avec succès.');
+  }
+
+  function sauvegarderManuellement() {
+    const data = {};
+    FIELD_IDS.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) data[id] = el.value;
+    });
+    localStorage.setItem(STORAGE_KEY_EXT, JSON.stringify(data));
+    setGlobalStatus('Brouillon enregistré sur cet appareil.');
+  }
+
+  function chargerBrouillon() {
+    const raw = localStorage.getItem(STORAGE_KEY_EXT);
+    if (!raw) return;
+    try {
+      const data = JSON.parse(raw);
+      FIELD_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && typeof data[id] === 'string') {
+          el.value = data[id];
+        }
+      });
+      setGlobalStatus('Brouillon chargé.');
+    } catch (e) {
+      setGlobalStatus('Impossible de charger le brouillon.', true);
+    }
+  }
+
+  function viderTout() {
+    FIELD_IDS.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && id !== 'anneeFormation') el.value = '';
+    });
+    localStorage.removeItem(STORAGE_KEY_EXT);
+    document.getElementById('documentPreviewWrapper').style.display = 'none';
+    setGlobalStatus('Tous les champs ont été réinitialisés.');
+  }
+
+  window.addEventListener('DOMContentLoaded', chargerBrouillon);
+</script>
+</body>
+</html>
