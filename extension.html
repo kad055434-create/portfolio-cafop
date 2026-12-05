@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio CAFOP Pro — 1ère Année (KAD)</title>
+  <!-- OCR navigateur pour lire les photos de notes manuscrites -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <!-- Génération PDF propre -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #e67e22;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --success: #15803d;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    header p { margin: 0; font-size: 0.9rem; opacity: 0.92; }
+
+    .top-bar {
+      max-width: 920px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { opacity: 0.92; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-danger { background: #fee2e2; color: #b91c1c; }
+    .btn-success { background: var(--success); color: #fff; }
+
+    .container {
+      max-width: 920px;
+      margin: 14px auto 40px;
+      padding: 0 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      border: 1px solid #e5e7eb;
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.12rem;
+      color: var(--primary);
+      border-bottom: 2px solid #eef2f6;
+      padding-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    /* Zone Photo OCR */
+    .ocr-box {
+      border: 2px dashed var(--primary);
+      background: #f8fbff;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+    .ocr-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin: 10px 0;
+    }
+    #ocrPreview {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 8px;
+      margin-top: 10px;
+      display: none;
+      border: 1px solid var(--border);
+    }
+    .progress-wrap {
+      width: 100%;
+      background: #e5e7eb;
+      border-radius: 99px;
+      height: 10px;
+      margin-top: 10px;
+      overflow: hidden;
+      display: none;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s;
+    }
+
+    /* Formulaire */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 650px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+    }
+    .field small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-bottom: 4px;
+    }
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-family: inherit;
+    }
+    textarea { min-height: 95px; resize: vertical; }
+
+    .target-send {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      align-items: center;
+    }
+
+    /* Tarifs & Wave */
+    .tarif-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 650px) {
+      .tarif-grid { grid-template-columns: 1fr; }
+    }
+    .tarif-card {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tarif-card.active {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+    .tarif-price {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .wave-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+    }
+
+    /* Aperçu document officiel (Times New Roman 12, interligne 1.5) */
+    #documentPreviewWrapper {
+      display: none;
+      margin-top: 20px;
+    }
+    #pdfContent {
+      background: #fff;
+      color: #000;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 12pt;
+      line-height: 1.5;
+      padding: 15mm;
+    }
+    #pdfContent h1, #pdfContent h2, #pdfContent h3 {
+      font-family: "Times New Roman", Times, serif;
+      color: #000;
+      text-transform: uppercase;
+    }
+    #pdfContent h1 { font-size: 14pt; text-align: center; border-bottom: 1px solid #000; padding-bottom: 6px; }
+    #pdfContent h2 { font-size: 13pt; margin-top: 14pt; }
+    #pdfContent h3 { font-size: 12pt; margin-top: 10pt; }
+    #pdfContent p { text-align: justify; margin: 0 0 8pt; }
+    #pdfContent table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10pt 0;
+      font-size: 11pt;
+    }
+    #pdfContent th, #pdfContent td {
+      border: 1px solid #000;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+    .status-msg {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--success);
+      margin-top: 6px;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Portfolio CAFOP Pro — 1ère Année (KAD)</h1>
+  <p>Scan Photo Intelligent • Questionnaire Officiel MENA • Export PDF Normé</p>
+</header>
+
+<div class="top-bar">
+  <a href="index.html" class="btn btn-outline">← Retour à l'accueil</a>
+  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+    <button type="button" class="btn btn-primary" onclick="sauvegarderManuellement()">💾 Enregistrer le brouillon</button>
+    <button type="button" class="btn btn-outline" onclick="chargerBrouillon()">📂 Charger brouillon</button>
+    <button type="button" class="btn btn-danger" onclick="viderTout()">🗑️ Tout vider</button>
+  </div>
+</div>
+
+<div class="container">
+  <div id="globalStatus" class="status-msg"></div>
+
+  <!-- 1. SCAN PHOTO (OCR) -->
+  <div class="card">
+    <span class="badge">GAIN DE TEMPS SUR TÉLÉPHONE</span>
+    <h2>1. Numériser une photo de vos notes (Scan & Recopie automatique)</h2>
+    <p style="font-size:0.9rem; color:var(--muted); margin-top:0;">
+      Prenez en photo votre cahier, votre fiche de stage ou votre brouillon. Le site extrait le texte pour vous éviter de tout taper au clavier.
+    </p>
+    <div class="ocr-box">
+      <div class="ocr-controls">
+        <label class="btn btn-accent" style="cursor:pointer;">
+          📷 Prendre une photo / Choisir une image
+          <input type="file" id="photoInput" accept="image/*" capture="environment" style="display:none;" onchange="traiterPhoto(event)" />
+        </label>
+      </div>
+      <img id="ocrPreview" alt="Aperçu de la photo" />
+      <div class="progress-wrap" id="ocrProgressWrap">
+        <div class="progress-bar" id="ocrProgressBar"></div>
+      </div>
+      <div id="ocrStatus" style="font-size:0.85rem; margin-top:8px; font-weight:600; color:var(--primary);"></div>
+    </div>
+
+    <div class="field" style="margin-top:12px;">
+      <label for="ocrResultText">Texte extrait de la photo (vérifiez ou corrigez si besoin) :</label>
+      <textarea id="ocrResultText" placeholder="Le texte lu sur votre photo apparaîtra ici automatiquement..."></textarea>
+      <div class="target-send">
+        <select id="targetFieldSelect" style="flex:1; min-width:220px;">
+          <option value="ap_biographie">Envoyer vers → Avant-propos (Biographie & Parcours)</option>
+          <option value="ap_cafop">Envoyer vers → Présentation du CAFOP</option>
+          <option value="ap_remerciements">Envoyer vers → Remerciements</option>
+          <option value="intro_contexte">Envoyer vers → Introduction (Contexte & Objectifs)</option>
+          <option value="fp_theme">Envoyer vers → Thème de recherche & Problématique</option>
+          <option value="fp_hypotheses">Envoyer vers → Hypothèses & Stratégies de collecte</option>
+          <option value="fp_plan_action">Envoyer vers → Plan d'action & Activités</option>
+          <option value="stage_immersion_dev">Envoyer vers → Développement Stage d'Immersion</option>
+          <option value="stage_tutelle_dev">Envoyer vers → Développement Stage en Tutelle</option>
+          <option value="stage_synthese">Envoyer vers → Synthèse des deux stages</option>
+          <option value="dp_domaine1">Envoyer vers → Domaine 1 (Valeurs, Éthique, Déontologie)</option>
+          <option value="dp_domaine2">Envoyer vers → Domaine 2 (Pédagogie & Gestion des classes)</option>
+          <option value="dp_domaine3">Envoyer vers → Domaine 3 (Évaluation des acquis)</option>
+          <option value="dp_domaine4">Envoyer vers → Domaine 4 (Recherche & Portfolio)</option>
+          <option value="conclusion_generale">Envoyer vers → Conclusion partielle (1ère année)</option>
+        </select>
+        <button type="button" class="btn btn-success" onclick="transfererTexteOCR()">➕ Ajouter dans cette rubrique</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. IDENTIFICATION & AVANT-PROPOS -->
+  <div class="card">
+    <span class="badge">PAGES LIMINAIRES (NON PAGINÉES)</span>
+    <h2>2. Identification de l'Élève-Maître & Avant-Propos</h2>
+    <div class="grid-2">
+      <div class="field">
+        <label>Nom et Prénoms</label>
+        <input type="text" id="nomPrenoms" placeholder="Ex: KOUAME ANGE DANIEL" />
+      </div>
+      <div class="field">
+        <label>Date et Lieu de naissance</label>
+        <input type="text" id="dateLieuNaissance" placeholder="Ex: Né le 12/05/2002 à..." />
+      </div>
+      <div class="field">
+        <label>CAFOP d'affectation & Promotion</label>
+        <input type="text" id="cafopNom" placeholder="Ex: CAFOP Supérieur de Man — 43ème Promotion" />
+      </div>
+      <div class="field">
+        <label>Année de formation</label>
+        <input type="text" id="anneeFormation" value="2026-2027" />
+      </div>
+      <div class="field">
+        <label>Diplômes obtenus (Parcours scolaire)</label>
+        <input type="text" id="diplomes" placeholder="Ex: CEPE, BEPC, Baccalauréat..." />
+      </div>
+      <div class="field">
+        <label>Qualités personnelles & Loisirs</label>
+        <input type="text" id="qualitesLoisirs" placeholder="Ex: Assidu, sociable ; lecture, art oratoire..." />
+      </div>
+    </div>
+    <div class="field">
+      <label>Biographie rédigée, motivations et ambitions professionnelles (Avant-Propos)</label>
+      <textarea id="ap_biographie" placeholder="Présentez votre parcours scolaire et professionnel, votre motivation pour le métier d'instituteur et vos ambitions..."></textarea>
+    </div>
+    <div class="field">
+      <label>Présentation du CAFOP (Situation géographique, description, infrastructures)</label>
+      <textarea id="ap_cafop" placeholder="Décrivez votre CAFOP (localisation, salles, administration, cadre de formation)..."></textarea>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label>Remerciements (Uniquement les contributeurs pédagogiques)</label>
+        <textarea id="ap_remerciements" placeholder="Directeur du CAFOP, professeurs encadreurs, directeur d'école d'application, maître d'application..."></textarea>
+      </div>
+      <div class="field">
+        <label>Sigles et Abréviations utilisés</label>
+        <textarea id="ap_sigles">CAFOP : Centre d'Animation et de Formation Pédagogique
+MENA : Ministère de l'Éducation Nationale et de l'Alphabétisation
+IEPP : Inspection de l'Enseignement Préscolaire et Primaire
+EPP : École Primaire Publique
+APC : Approche Par les Compétences</textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. INTRODUCTION -->
+  <div class="card">
+    <span class="badge">DÉBUT DE LA PAGINATION</span>
+    <h2>3. Introduction Générale du Portfolio</h2>
+    <div class="field">
+      <label>Contexte, Objectifs et Annonce du plan</label>
+      <textarea id="intro_contexte" placeholder="Expliquez le contexte de la formation initiale en 1ère année de CAFOP, les objectifs du portfolio et annoncez les deux grandes parties (Formation professionnelle et Développement personnel)..."></textarea>
+    </div>
+  </div>
+
+  <!-- 4. PREMIÈRE PARTIE - FORMATION PROFESSIONNELLE -->
+  <div class="card">
+    <span class="badge">PREMIÈRE PARTIE</span>
+    <h2>4. Formation Professionnelle (Aspects Théoriques & Pratiques)</h2>
+
+    <h3>4.1. Aspects Théoriques (Recherche-Action)</h3>
+    <div class="field">
+      <label>1.1.1.1 Thème de recherche & 1.1.1.2 Problématique</label>
+      <small>Formulez le thème observé en stage et le problème précis lié aux compétences du référentiel métier.</small>
+      <textarea id="fp_theme" placeholder="Thème : ...&#10;Problématique : ..."></textarea>
+    </div>
+    <div class="field">
+      <label>1.1.1.3 Hypothèses de recherche (Hypothèse 1, 2, 3) & 1.1.1.4 Stratégies de collecte</label>
+      <textarea id="fp_hypotheses" placeholder="Hypothèse 1 : ...&#10;Hypothèse 2 : ...&#10;Hypothèse 3 : ...&#10;Instruments et techniques : questionnaire, grille d'observation, entretien..."></textarea>
+    </div>
+    <div class="field">
+      <label>1.1.2 Plan d'action (Objectifs, Consignes de travail, Activités et Public-cible)</label>
+      <textarea id="fp_plan_action" placeholder="Objectifs de la recherche-action, consignes, activités prévues, périodes et public-cible..."></textarea>
+    </div>
+
+    <h3>4.2. Aspects Pratiques — Informations Générales (Tableau Officiel)</h3>
+    <div class="grid-2">
+      <div class="field">
+        <label>IEPP & École d'accueil (EPP)</label>
+        <input type="text" id="stage_ecole" placeholder="Ex: IEPP Man Koko — EPP Peraldi 1" />
+      </div>
+      <div class="field">
+        <label>Période du stage</label>
+        <input type="text" id="stage_periode" placeholder="Ex: Du 13 au 20 octobre 2026" />
+      </div>
+      <div class="field">
+        <label>Directeur(trice) de l'école</label>
+        <input type="text" id="stage_directeur" placeholder="Nom et prénoms du directeur" />
+      </div>
+      <div class="field">
+        <label>Maître(sse) d'application & Classe tenue</label>
+        <input type="text" id="stage_maitre" placeholder="Ex: Mme N'Ga Dominique — Classe de CP1" />
+      </div>
+      <div class="field">
+        <label>Effectif de l'école (Classes, Maîtres, Élèves)</label>
+        <input type="text" id="stage_effectif_ecole" placeholder="Ex: 6 classes, 8 maîtres, 167 élèves" />
+      </div>
+      <div class="field">
+        <label>Effectif de la classe (Garçons / Filles / Total)</label>
+        <input type="text" id="stage_effectif_classe" placeholder="Ex: 15 garçons, 17 filles — Total : 32 élèves" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label>1.2.1 Rapport du Stage d'Immersion (Introduction, Développement, Conclusion)</label>
+      <textarea id="stage_immersion_dev" placeholder="Décrivez l'accueil, la tenue de classe observée, les documents pédagogiques et administratifs, les techniques d'enseignement et le bilan..."></textarea>
+    </div>
+    <div class="field">
+      <label>1.2.2 Rapport du Stage en Tutelle (Introduction, Développement, Conclusion)</label>
+      <textarea id="stage_tutelle_dev" placeholder="Présentez vos préparations de fiches, les séances animées, les critiques constructives du maître d'application et vos progrès..."></textarea>
+    </div>
+    <div class="field">
+      <label>1.2.3 Synthèse des rapports d'immersion et en tutelle</label>
+      <textarea id="stage_synthese" placeholder="Comparez les acquis de l'observation (immersion) et de la pratique accompagnée (tutelle)..."></textarea>
+    </div>
+  </div>
+
+  <!-- 5. DEUXIÈME PARTIE - DÉVELOPPEMENT PERSONNEL -->
+  <div class="card">
+    <span class="badge">DEUXIÈME PARTIE</span>
+    <h2>5. Développement Personnel (Les 4 Domaines de 1ère Année)</h2>
+    <p style="font-size:0.86rem; color:var(--muted);">
+      Classez vos acquis théoriques et pratiques des compétences les plus marquantes aux moins marquantes en justifiant vos choix.
+    </p>
+    <div class="field">
+      <label>II.1.1 Domaine 1 : Valeurs, Éthique et Déontologie</label>
+      <textarea id="dp_domaine1" placeholder="Culture civique, devise républicaine, laïcité, conscience professionnelle, ponctualité et assiduité..."></textarea>
+    </div>
+    <div class="field">
+      <label>II.1.2 Domaine 2 : Pédagogie et Gestion des Classes</label>
+      <small>Maîtrise linguistique, Planification des apprentissages, Gestion des apprentissages, Éducation inclusive, Gestion des classes du préscolaire.</small>
+      <textarea id="dp_domaine2" placeholder="Présentez vos compétences acquises dans chacun des 5 modules du Domaine 2..."></textarea>
+    </div>
+    <div class="field">
+      <label>II.1.3 Domaine 3 : Évaluation des Acquis</label>
+      <textarea id="dp_domaine3" placeholder="Évaluation diagnostique, formative et sommative, élaboration des items et remédiation..."></textarea>
+    </div>
+    <div class="field">
+      <label>II.1.4 Domaine 4 : Développement Personnel et Professionnel (Recherche pédagogique et portfolio)</label>
+      <textarea id="dp_domaine4" placeholder="Auto-évaluation, pratique réflexive, tenue du portfolio et recherche pédagogique..."></textarea>
+    </div>
+  </div>
+
+  <!-- 6. CONCLUSION PARTIELLE & BIBLIOGRAPHIE -->
+  <div class="card">
+    <span class="badge">CLÔTURE DU PORTFOLIO</span>
+    <h2>6. Conclusion Partielle (1ère Année) & Bibliographie</h2>
+    <div class="field">
+      <label>Conclusion Partielle (Synthèse des deux parties, implications pédagogiques/administratives et intérêt pour la communauté éducative)</label>
+      <textarea id="conclusion_generale" placeholder="Rédigez la synthèse de votre formation professionnelle et de votre développement personnel en 1ère année..."></textarea>
+    </div>
+    <div class="field">
+      <label>Bibliographie (Références des ouvrages et documents officiels consultés)</label>
+      <textarea id="bibliographie" placeholder="Ex: MENA. (2025). Référentiel métier de l'instituteur, Abidjan."></textarea>
+    </div>
+  </div>
+
+  <!-- 7. TARIFS WAVE & GÉNÉRATION PDF -->
+  <div class="card">
+    <span class="badge">PAIEMENT WAVE & GÉNÉRATION PDF</span>
+    <h2>7. Choisissez votre formule, payez via Wave et générez le PDF</h2>
+    <div class="tarif-grid">
+      <div class="tarif-card" id="plan1500" onclick="choisirTarif(1500)">
+        <div style="font-weight:700;">Formule Module Individuel</div>
+        <div class="tarif-price">1 500 F CFA</div>
+        <small>Avant-propos + Remerciements OU Rapport de stage seul</small>
